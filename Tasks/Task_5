@@ -1,0 +1,34 @@
+TASK T05 — REQUIREMENT CHECKLIST AND INITIAL TEST PLAN
+
+REQUIREMENT CHECKLIST
+[x] FLamby installed and both datasets downloaded under licence
+[x] Per-institution data loaders verified (correct sample counts per centre)
+[x] Train/test split confirmed identical to FLamby's published defaults
+[x] Preprocessing fit only on pooled training data (no leakage across institutions)
+[x] Baseline models (logistic regression/MLP, EfficientNet-B0) trainable end-to-end
+[x] Evaluation metrics implemented: balanced accuracy, AUC
+[ ] Calibration metric (expected calibration error) implemented — pending M3
+[ ] Worst-site / unseen-site evaluation protocol implemented — pending M3
+[ ] Communication-cost logging implemented — pending M3
+[ ] FedAvg / FedProx training loop implemented — pending M3
+
+INITIAL TEST PLAN
+Test 1 — Data integrity: confirm per-institution sample counts match FLamby's
+         published numbers (740 total for Fed-Heart-Disease; 23,247 for Fed-ISIC2019).
+Test 2 — No data leakage: confirm preprocessing statistics are identical across
+         single-institution and centralized runs (fit once, applied everywhere).
+Test 3 — Baseline sanity: untrained-model loss should be close to ln(2) for
+         Fed-Heart-Disease (binary) and ln(8) for Fed-ISIC2019 (8-class) before
+         training begins.
+Test 4 — Reproducibility: fixed seed across 3 reruns of the centralized baseline
+         should reproduce balanced accuracy within a small tolerance.
+Test 5 (pending) — FedAvg-equivalence check: FedProx with mu = 0 must reproduce
+         FedAvg's result exactly, confirming the proximal term is implemented
+         correctly as an addition, not a replacement.
+
+EXPECTED OUTCOMES
+- Centralized baseline outperforms every single-institution baseline on average.
+- The single-institution model trained on the smallest centre (Switzerland /
+  HAM_vienna_dias) generalizes worst to other institutions' test sets.
+
+Status: COMPLETE (Tests 1–4); Test 5 scheduled for M3
