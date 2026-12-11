@@ -3,26 +3,69 @@
 
 ## 1. Project Overview
 
-Healthcare institutions generate large volumes of sensitive patient data, including medical images, clinical text, and structured medical records. Such data is highly valuable for developing accurate and generalizable Artificial Intelligence (AI) models for healthcare diagnostics. However, individual hospitals may not possess sufficient data to train robust models, while directly sharing patient data between institutions creates significant privacy and security concerns.
+Healthcare institutions generate large volumes of sensitive patient data, including
+medical images, clinical text, and structured medical records. Such data is highly
+valuable for developing accurate and generalizable Artificial Intelligence (AI) models
+for healthcare diagnostics. However, individual hospitals may not possess sufficient
+data to train robust models, while directly sharing patient data between institutions
+creates significant privacy and security concerns.
 
-Traditional centralized machine learning addresses the data limitation by collecting data from multiple healthcare institutions at a central server. Although this can improve model performance, transferring sensitive patient information across institutional boundaries introduces privacy risks and creates challenges related to data protection and regulatory requirements.
+Traditional centralized machine learning addresses the data limitation by collecting
+data from multiple healthcare institutions at a central server. Although this can
+improve model performance, transferring sensitive patient information across
+institutional boundaries introduces privacy risks and creates challenges related to
+data protection and regulatory requirements.
 
-This project proposes a **Federated Learning (FL) framework for privacy-preserving healthcare diagnostics**, where multiple healthcare institutions collaboratively train a shared diagnostic model without exchanging their raw patient data.
+This project implements a **Federated Learning (FL) framework for privacy-preserving
+healthcare diagnostics**, where multiple healthcare institutions collaboratively train
+a shared diagnostic model without exchanging their raw patient data.
 
-The proposed framework primarily uses the **Federated Proximal (FedProx)** algorithm as the core optimization approach. FedProx is particularly suitable for healthcare environments because different institutions may have heterogeneous and non-uniform datasets. The proximal term in FedProx constrains local model updates toward the global model and helps reduce excessive local model drift during federated training.
+The proposed framework primarily uses the **Federated Proximal (FedProx)** algorithm
+as the core optimization approach, compared directly against **FedAvg**. FedProx is
+particularly suitable for healthcare environments because different institutions have
+heterogeneous and non-uniform datasets. The proximal term in FedProx constrains local
+model updates toward the global model and helps reduce excessive local model drift
+during federated training.
 
-The project will evaluate the resulting federated model against centralized and single-institution learning baselines to study its diagnostic performance, robustness, and generalizability while preserving patient data privacy.
+Unlike many federated-healthcare studies that simulate institutional splits by
+partitioning a single dataset arbitrarily, this project uses **FLamby**, a benchmark
+that provides two healthcare datasets with their *real, natural* institutional
+partitions already defined. This lets the heterogeneity in the experiments be
+*measured*, not assumed.
 
 
 Rewritten abstract
 
-Accurate healthcare diagnostic models require large, diverse, and representative datasets, yet patient data remain distributed across institutions because of privacy, regulatory, and governance constraints. Federated learning (FL) enables collaborative model development without transferring raw patient data, but current healthcare FL studies often rely on simulated client partitions, single-modality datasets, limited privacy threat models, and internal performance evaluation. Consequently, it remains unclear whether FL can provide reliable diagnostic generalization across genuinely heterogeneous institutions while maintaining acceptable privacy, fairness, calibration, and deployment efficiency.
+Accurate healthcare diagnostic models require large, diverse, and representative
+datasets, yet patient data remain distributed across institutions because of privacy,
+regulatory, and governance constraints. Federated learning (FL) enables collaborative
+model development without transferring raw patient data, but current healthcare FL
+studies often rely on simulated client partitions, single-modality datasets, limited
+privacy threat models, and internal performance evaluation. Consequently, it remains
+unclear whether FL can provide reliable diagnostic generalization across genuinely
+heterogeneous institutions while maintaining acceptable privacy, fairness, calibration,
+and deployment efficiency.
 
-This project proposes and evaluates a privacy-preserving, heterogeneity-aware federated diagnostic framework based on Federated Proximal (FedProx) optimization. Each participating institution trains locally on its available medical images, clinical text, and structured records, while only protected model updates are transmitted for global aggregation. The proximal regularization term constrains local optimization relative to the global model and is designed to improve stability under non-identically distributed data arising from differences in disease prevalence, patient demographics, acquisition protocols, clinical workflows, and data quality. Secure aggregation and an explicit privacy-threat evaluation will be used to assess whether protection extends beyond the absence of raw-data exchange.
+This project proposes and evaluates a privacy-preserving, heterogeneity-aware federated
+diagnostic framework based on Federated Proximal (FedProx) optimization, benchmarked
+against FedAvg. Each participating institution trains locally on its available medical
+data, while only protected model updates are transmitted for global aggregation. The
+proximal regularization term constrains local optimization relative to the global
+model and is designed to improve stability under non-identically distributed data
+arising from differences in disease prevalence, patient demographics, acquisition
+protocols, clinical workflows, and data quality.
 
-The framework will be evaluated against single-institution learning, conventional FedAvg, centralized learning where permissible, and personalized or other heterogeneity-aware federated baselines. Experiments will use controlled non-IID partitions and, where available, institutionally distinct or external test cohorts. Evaluation will extend beyond aggregate accuracy to include AUROC, AUPRC, sensitivity at clinically relevant specificity, calibration, subgroup fairness, worst-site performance, unseen-site generalization, communication cost, convergence, client dropout robustness, and resistance to membership or model-update inference. Ablation studies will examine the contribution of the proximal term, secure aggregation, privacy protection, modality fusion, and personalization.
+The framework is evaluated against single-institution learning, conventional FedAvg,
+and centralized learning, using two FLamby benchmark datasets whose institutional
+splits reflect genuine clinical heterogeneity rather than a synthetic partition.
+Evaluation extends beyond aggregate accuracy to include balanced accuracy, AUC,
+calibration, worst-site performance, unseen-site generalization, communication cost,
+convergence behaviour, and (in a later phase) resistance to membership-inference-style
+privacy attacks.
 
-The study aims to determine the conditions under which FedProx improves the reliability and generalizability of collaborative healthcare diagnosis without imposing unacceptable privacy, computational, communication, or fairness costs. Rather than treating federated learning itself as the novelty, the project will provide an experimentally grounded assessment of its clinical and operational value under realistic multi-institutional heterogeneity.
+The study aims to determine the conditions under which FedProx improves the
+reliability and generalizability of collaborative healthcare diagnosis without
+imposing unacceptable privacy, computational, communication, or fairness costs.
 
 
 
@@ -34,45 +77,59 @@ The main objectives of this project are:
 
 1. To develop a Federated Learning framework for collaborative healthcare diagnosis.
 2. To ensure that raw patient data remains within the respective healthcare institution.
-3. To implement **FedProx as the primary federated optimization algorithm**.
-4. To simulate multiple healthcare institutions using separate local datasets.
-5. To investigate the effect of heterogeneous/non-IID data distributions across institutions.
+3. To implement **FedProx as the primary federated optimization algorithm**, compared
+   against **FedAvg**.
+4. To use FLamby's real multi-institution healthcare datasets rather than a simulated
+   partition.
+5. To investigate the effect of heterogeneous/non-IID data distributions across
+   institutions, measured directly rather than assumed.
 6. To train a global diagnostic model through collaborative federated training.
-7. To compare the federated model with centralized and single-institution learning approaches.
-8. To evaluate the diagnostic performance, robustness, and generalizability of the proposed approach.
-9. To study whether FedProx provides more stable federated training under heterogeneous healthcare data.
+7. To compare the federated model with centralized and single-institution learning
+   approaches.
+8. To evaluate diagnostic performance, calibration, worst-site reliability,
+   unseen-site generalization, communication cost, and robustness.
+9. To study whether FedProx provides more stable federated training under
+   heterogeneous healthcare data than FedAvg.
 
 ---
 
 # 3. Problem Statement
 
-Healthcare AI systems generally require large and diverse datasets to develop reliable diagnostic models. However, patient data is distributed across hospitals and healthcare institutions, and privacy requirements make centralized data collection difficult.
+Healthcare AI systems generally require large and diverse datasets to develop reliable
+diagnostic models. However, patient data is distributed across hospitals and
+healthcare institutions, and privacy requirements make centralized data collection
+difficult.
 
-The problem can therefore be expressed as:
+> **How can multiple healthcare institutions collaboratively train an accurate and
+> generalizable diagnostic AI model using their distributed patient data without
+> sharing raw patient information, particularly when the data distributions across
+> institutions are heterogeneous — and does FedProx's proximal regularization improve
+> this over plain FedAvg?**
 
-> **How can multiple healthcare institutions collaboratively train an accurate and generalizable diagnostic AI model using their distributed patient data without sharing raw patient information, particularly when the data distributions across institutions are heterogeneous?**
-
-This project addresses this problem using Federated Learning with FedProx.
-
+This project addresses this problem using Federated Learning with FedProx, benchmarked
+against FedAvg, on two real multi-institution healthcare datasets.
 ---
 
 # 4. Proposed Solution
 
-The proposed system consists of multiple healthcare institutions and a central aggregation server.
+The system consists of multiple healthcare institutions and a central aggregation
+server.
 
-Each institution maintains its own local patient dataset. Instead of transferring this data to the central server, the server sends the current global model to participating institutions.
+Each institution maintains its own local patient dataset. Instead of transferring this
+data to the central server, the server sends the current global model to participating
+institutions.
 
 Each institution then:
 
 1. Receives the global model.
 2. Trains the model locally using its own data.
-3. Uses the FedProx objective during local optimization.
+3. Uses the FedProx (or FedAvg) objective during local optimization.
 4. Produces an updated local model.
 5. Sends only the model parameters/updates back to the central server.
 
-The server then aggregates the received local model updates to produce a new global model.
-
-This process is repeated for multiple communication rounds until the global model converges or reaches the desired performance.
+The server then aggregates the received local model updates to produce a new global
+model. This process repeats for multiple communication rounds until the global model
+converges or reaches the desired performance.
 
 ---
 
