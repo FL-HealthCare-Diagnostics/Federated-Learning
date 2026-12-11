@@ -1,0 +1,28 @@
+TASK T09 — DETAILED TEST CASES AND EXPECTED OUTCOMES (baseline evaluation)
+
+TEST CASES (baseline phase — executed)
+TC-1: Centralized model (Fed-Heart-Disease) achieves higher balanced accuracy than
+      every single-institution model evaluated on the pooled test set.
+      Expected: PASS. Result: [insert]
+TC-2: Centralized model (Fed-ISIC2019) achieves higher balanced accuracy than every
+      single-institution model evaluated on the pooled test set.
+      Expected: PASS. Result: [insert]
+TC-3: The single-institution model trained on the smallest centre generalizes worse
+      to other institutions' test sets than models trained on larger centres.
+      Expected: PASS (confirms motivation for federated/FedProx approach).
+      Result: [insert]
+TC-4: Class-weighted loss improves minority-class recall relative to unweighted
+      loss, on both datasets.
+      Expected: PASS. Result: [insert]
+
+TEST CASES (federated phase — planned, not yet executed)
+TC-5: FedProx with mu = 0 exactly reproduces FedAvg's result (sanity check that the
+      proximal term is additive, not a separate code path).
+TC-6: FedProx's balanced accuracy on the smallest/most skewed institution is higher
+      than FedAvg's, by an amount to be fixed as a dated prediction before the run.
+TC-7: FedProx's calibration error is lower than FedAvg's under the measured
+      non-IID split.
+TC-8: FedProx's result on a held-out (leave-one-institution-out) test set is no
+      worse than FedAvg's.
+
+Status: COMPLETE (TC-1 to TC-4); TC-5 to TC-8 scheduled for Module 3
