@@ -1,0 +1,29 @@
+TASK T04 — PROJECT BACKGROUND, PROBLEM AND OBJECTIVES (for presentation)
+
+BACKGROUND
+Healthcare diagnostic models need large, diverse datasets, but patient data is
+siloed across hospitals due to privacy regulation (HIPAA, GDPR). Federated Learning
+lets institutions train a shared model without moving raw data. Real institutional
+data is also heterogeneous (non-IID) in ways that plain FedAvg handles poorly.
+
+PROBLEM STATEMENT
+How can multiple healthcare institutions collaboratively train an accurate,
+generalizable diagnostic model without sharing raw patient data, when their data
+distributions are heterogeneous — and does FedProx improve this over FedAvg?
+
+OBJECTIVES (presentation-ready list)
+1. Build a federated framework where institutions never share raw data.
+2. Use FedProx's proximal term to control local-model drift under heterogeneity.
+3. Use FLamby's real institutional splits (not a simulated partition) so
+   heterogeneity is measured, not assumed.
+4. Compare FedProx against FedAvg, single-institution and centralized training.
+5. Evaluate beyond accuracy: calibration, worst-site, unseen-site, communication
+   cost, and (later) privacy-attack robustness.
+
+CLOSEST PRIOR WORK
+Sivakumar et al. (2025) — FedAvg + FedProx brain-tumor MRI classification,
+accuracy/precision/recall/F1 only, simulated 5-client split, 10 rounds. This
+project differs by using two real multi-institution datasets and a broader,
+reliability-focused evaluation.
+
+Status: COMPLETE — source material for Review 1 and Review 2 slides
