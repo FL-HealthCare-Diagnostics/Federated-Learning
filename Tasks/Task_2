@@ -1,0 +1,48 @@
+TASK T02 — SYSTEM ARCHITECTURE AND MODULE DESIGN
+
+1. ARCHITECTURE
+
+                         CENTRAL SERVER
+                              |
+                       Global Model Wt
+                              |
+             ---------------------------------
+             |               |               |
+       Institution 1   Institution 2   Institution 3 ...
+       (local data)     (local data)    (local data)
+             |               |               |
+       FedAvg/FedProx   FedAvg/FedProx  FedAvg/FedProx
+        local training   local training  local training
+             |               |               |
+             ---------------------------------
+                              |
+                     Model updates only
+                              |
+                         Aggregation
+                              |
+                      New Global Model → Next Round
+
+2. MODULE BREAKDOWN
+- data/        : FLamby dataset access (Fed-Heart-Disease, Fed-ISIC2019)
+- preprocessing/: per-dataset normalization, encoding, train/test split handling
+- models/      : logistic regression / MLP (heart disease); EfficientNet-B0 (ISIC)
+- clients/     : local training loop, FedProx proximal-term injection
+- server/      : weighted aggregation (FedAvg rule), round orchestration
+- fedprox/     : proximal-term computation, mu configuration
+- evaluation/  : balanced accuracy, AUC, calibration, worst/unseen-site metrics
+
+3. DATA FLOW
+Raw FLamby data (per institution) → preprocessing → local model training
+(FedAvg objective or FedProx objective) → local update → server aggregation →
+updated global model → next round → final evaluation on each institution's
+held-out test set and on a held-out institution.
+
+4. DESIGN DECISIONS
+- FLamby's native `center` field is used as the client ID — no synthetic partitioning.
+- The same model architecture is used for every comparison (single-institution,
+  centralized, FedAvg, FedProx) per dataset, so results are not confounded by
+  architecture changes.
+- Aggregation rule is identical for FedAvg and FedProx; the only algorithmic
+  difference is the proximal term in the local objective.
+
+Status: COMPLETE
