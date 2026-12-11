@@ -1,0 +1,24 @@
+TASK T07 — PROBLEM STATEMENT, OBJECTIVES AND METHODOLOGY DOCUMENTATION
+
+(See T01 and T04 for problem statement and objectives — reused here without change,
+per the project's single source of truth in the README.)
+
+METHODOLOGY OUTLINE (documented)
+1. Dataset acquisition: FLamby installation, licence acceptance, download of
+   Fed-Heart-Disease and Fed-ISIC2019.
+2. Heterogeneity quantification: label-distribution Jensen–Shannon divergence,
+   feature-mean shift, computed per institution against the pooled distribution.
+3. Preprocessing: fit once on pooled training data; applied identically to every
+   institution's local split and to the global validation/test sets.
+4. Baseline modelling: logistic regression/MLP (heart disease), EfficientNet-B0
+   (ISIC), trained centrally (upper bound) and per-institution (lower bound),
+   with class-weighted loss for imbalance.
+5. (Next) Federated modelling: FedAvg and FedProx, local proximal term
+   h_k(w; w_t) = F_k(w) + (mu/2)||w - w_t||^2, standard FedAvg aggregation.
+6. Evaluation: balanced accuracy, AUC now; calibration, worst-site, unseen-site,
+   communication cost, and a privacy-attack check once federated training runs.
+
+This outline matches README.md sections 9–19 and will be expanded into full report
+prose once Module 3 results are available.
+
+Status: COMPLETE
