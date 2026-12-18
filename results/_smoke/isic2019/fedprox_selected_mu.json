@@ -1,0 +1,68 @@
+{
+  "selected_mu": 0.0001,
+  "grid": [
+    0.0001,
+    0.001,
+    0.01,
+    0.1,
+    1.0,
+    10.0,
+    100.0
+  ],
+  "selection_metric": "val_client_mean_balanced_accuracy",
+  "selection_seeds": [
+    0
+  ],
+  "tie_break": "smaller mu",
+  "data": "validation split held out from each client's training data; test data not used",
+  "summary": {
+    "fedavg|nan": {
+      "val_client_mean_balanced_accuracy_mean": 0.2922721590360741,
+      "val_client_mean_balanced_accuracy_std": NaN,
+      "val_client_worst_balanced_accuracy_mean": 0.09523809523809523,
+      "val_client_worst_balanced_accuracy_std": NaN
+    },
+    "fedprox|0.0001": {
+      "val_client_mean_balanced_accuracy_mean": 0.2922721590360741,
+      "val_client_mean_balanced_accuracy_std": NaN,
+      "val_client_worst_balanced_accuracy_mean": 0.09523809523809523,
+      "val_client_worst_balanced_accuracy_std": NaN
+    },
+    "fedprox|0.001": {
+      "val_client_mean_balanced_accuracy_mean": 0.2922721590360741,
+      "val_client_mean_balanced_accuracy_std": NaN,
+      "val_client_worst_balanced_accuracy_mean": 0.09523809523809523,
+      "val_client_worst_balanced_accuracy_std": NaN
+    },
+    "fedprox|0.01": {
+      "val_client_mean_balanced_accuracy_mean": 0.2922721590360741,
+      "val_client_mean_balanced_accuracy_std": NaN,
+      "val_client_worst_balanced_accuracy_mean": 0.09523809523809523,
+      "val_client_worst_balanced_accuracy_std": NaN
+    },
+    "fedprox|0.1": {
+      "val_client_mean_balanced_accuracy_mean": 0.29221613662711055,
+      "val_client_mean_balanced_accuracy_std": NaN,
+      "val_client_worst_balanced_accuracy_mean": 0.09523809523809523,
+      "val_client_worst_balanced_accuracy_std": NaN
+    },
+    "fedprox|1.0": {
+      "val_client_mean_balanced_accuracy_mean": 0.2909612430584483,
+      "val_client_mean_balanced_accuracy_std": NaN,
+      "val_client_worst_balanced_accuracy_mean": 0.09523809523809523,
+      "val_client_worst_balanced_accuracy_std": NaN
+    },
+    "fedprox|10.0": {
+      "val_client_mean_balanced_accuracy_mean": 0.2665642767214059,
+      "val_client_mean_balanced_accuracy_std": NaN,
+      "val_client_worst_balanced_accuracy_mean": 0.03333333333333333,
+      "val_client_worst_balanced_accuracy_std": NaN
+    },
+    "fedprox|100.0": {
+      "val_client_mean_balanced_accuracy_mean": 0.0965909090909091,
+      "val_client_mean_balanced_accuracy_std": NaN,
+      "val_client_worst_balanced_accuracy_mean": 0.0,
+      "val_client_worst_balanced_accuracy_std": NaN
+    }
+  }
+}

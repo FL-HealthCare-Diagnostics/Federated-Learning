@@ -23,14 +23,18 @@ extraction is running in the background (log: `logs/isic_features.log`). After i
   evaluation tables, communication cost, convergence, statistics, membership inference, figures.
 - **Tests:** 19 pass and 1 skips until ISIC features exist (`python -m pytest tests -q`). The smoke pipeline passes.
 
-## In progress: paused
-- At 10:54 on 2026-12-18, The assistant session stopped `main.py features --dataset isic` because the system was critically
-  low on memory. The process itself was not at fault.
-  - Done: train_clean (18,597) and test (4,650).
-  - train_aug_00: 12,832 of 18,597 rows, resumable from that row.
-  - train_aug_01..09: not started.
-- Awaiting the user's go-ahead to resume. Option to lower memory: set `"num_workers": 1` in configs/isic_config.json
-  (features). It does not change the features, because augmentation is seeded per image.
+## In progress (unattended)
+- `main.py features --dataset isic` was resumed at 11:00 on 2026-12-18 with 1 DataLoader worker. At 11:31,
+  train_clean, test and train_aug_00..02 were complete.
+- `scripts/continue_isic.ps1` runs detached (started 11:32). It waits for extraction, then runs:
+  1. verify_features
+  2. the ISIC smoke pass
+  3. the full mandatory stages (heterogeneity, baselines, select_mu, federated, evaluate, communication, compare,
+     lesion_sensitivity, figures, privacy)
+  4. the optional stages (post-hoc μ sensitivity, LOCO), then refreshes the tables, runs pytest and writes
+     `docs/results_tables.md`.
+
+  Progress is logged in `logs/continue_isic.log`, with stage output in `logs/pipeline_isic_continue.log`.
 
 ## Pending
 - ISIC stages: heterogeneity, baselines, select_mu, federated, loco, sensitivity, evaluate, communication,
@@ -38,12 +42,14 @@ extraction is running in the background (log: `logs/isic_features.log`). After i
 - `docs/final_report.md` covering both datasets. Final git commit.
 
 ## Blockers
-- ISIC feature extraction is paused after a low-memory stop. The user's decision is needed before restarting.
+None.
 
 ## Failed tasks
 None outstanding. All errors were resolved; see `docs/error_log.md`.
 
 ## Resume commands
+**After a restart, crash or usage limit:** run `powershell -ExecutionPolicy Bypass -File scripts\continue_isic.ps1`. It is
+idempotent: it skips completed runs, resumes extraction and refuses to start if another copy is running.
 Check first that no `main.py` process is running:
 `Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Select ProcessId,CommandLine`
 - If features are incomplete, run `.\.venv\Scripts\python.exe -u main.py features --dataset isic *> logs\isic_features.log`.

@@ -11,7 +11,11 @@ Set-Location (Split-Path $PSScriptRoot -Parent)
 $env:PYTHONWARNINGS = "ignore"
 $py = ".\.venv\Scripts\python.exe"
 $log = "logs\continue_isic.log"
-function Write-Log($m) { $line = "$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') $m"; Write-Host $line; Add-Content $log $line }
+function Write-Log($m) {
+  $line = "$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') $m"; Write-Host $line
+  # retry: a reader (e.g. tail -f) can briefly lock the file on Windows
+  for ($i = 0; $i -lt 20; $i++) { try { Add-Content $log $line -ErrorAction Stop; return } catch { Start-Sleep 3 } }
+}
 function Get-MainPy { Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Where-Object { $_.CommandLine -match "main\.py" } }
 
 $others = Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" | Where-Object { $_.CommandLine -match "continue_isic" -and $_.ProcessId -ne $PID }

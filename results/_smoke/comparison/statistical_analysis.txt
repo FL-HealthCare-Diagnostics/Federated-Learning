@@ -44,3 +44,53 @@ held-out balanced accuracy, pooled (a) vs fedavg (b): a=0.6516±0.0595, b=0.4482
    Note: LOCO pairs within a held-out client share that client's test set, so the pairs are not independent across seeds. Treat these p-values as descriptive.
 
 Interpretation guidance: a difference is called significant only if p < 0.05. Even then, with 5 seeds the evidence is weak, and seed-to-seed variance reflects training randomness only. It says nothing about variance across new hospitals or datasets. A non-significant result means no difference was detected at this power, not that the methods are equivalent. Practical significance is judged separately: a difference below 0.01 in a 0-1 metric is negligible even when p < 0.05 (for example, differences of order 1e-6 caused by a tiny mu).
+
+
+=== Fed-ISIC2019: FedAvg (a) vs FedProx mu=0.0001 (b), paired by seed (n=1) ===
+mu was selected on validation data held out from the training sets (see results/isic2019/fedprox_selected_mu.json). Test data was not used for any selection.
+
+Balanced accuracy (pooled test): not computable (fewer than 2 pairs)
+Macro F1 (pooled test): not computable (fewer than 2 pairs)
+ROC-AUC (pooled test): not computable (fewer than 2 pairs)
+ECE (pooled test): not computable (fewer than 2 pairs)
+Mean client balanced accuracy: not computable (fewer than 2 pairs)
+Std of client balanced accuracy (lower = more uniform): not computable (fewer than 2 pairs)
+Worst-client balanced accuracy: not computable (fewer than 2 pairs)
+Worst-client ROC-AUC (clients with defined AUC): not computable (fewer than 2 pairs)
+Run time incl. per-round evaluation (s): not computable (fewer than 2 pairs)
+
+--- Context: Pooled (a) vs FedAvg (b), paired by seed (same initial weights) ---
+Balanced accuracy (pooled test): not computable (fewer than 2 pairs)
+Macro F1 (pooled test): not computable (fewer than 2 pairs)
+ROC-AUC (pooled test): not computable (fewer than 2 pairs)
+ECE (pooled test): not computable (fewer than 2 pairs)
+Mean client balanced accuracy: not computable (fewer than 2 pairs)
+Std of client balanced accuracy (lower = more uniform): not computable (fewer than 2 pairs)
+Worst-client balanced accuracy: not computable (fewer than 2 pairs)
+
+--- Secondary (pre-specified): extended training, R=3 rounds, paired by seed (n=1) ---
+Balanced accuracy (pooled test): not computable (fewer than 2 pairs)
+Macro F1 (pooled test): not computable (fewer than 2 pairs)
+ROC-AUC (pooled test): not computable (fewer than 2 pairs)
+ECE (pooled test): not computable (fewer than 2 pairs)
+Mean client balanced accuracy: not computable (fewer than 2 pairs)
+Std of client balanced accuracy (lower = more uniform): not computable (fewer than 2 pairs)
+Worst-client balanced accuracy: not computable (fewer than 2 pairs)
+Worst-client ROC-AUC (clients with defined AUC): not computable (fewer than 2 pairs)
+   Extended-round values (FedAvg / FedProx means): pooled_balanced_accuracy: 0.316 / 0.316; pooled_macro_f1: 0.237 / 0.237; pooled_roc_auc: 0.758 / 0.758
+
+--- Unseen-client generalisation (leave-one-client-out), paired by (held-out client, seed) ---
+held-out balanced accuracy, fedavg (a) vs fedprox (b): a=0.2547±0.0596, b=0.2509±0.0653, diff(b-a)=-0.0038 [95% CI -0.0135, +0.0060], paired t=-1.000 p=0.3632, Wilcoxon W=0.0 p=1.0000, n=6
+held-out balanced accuracy, pooled (a) vs fedavg (b): a=0.4548±0.1470, b=0.2547±0.0596, diff(b-a)=-0.2001 [95% CI -0.3435, -0.0568], paired t=-3.589 p=0.0157, Wilcoxon W=0.0 p=0.0312, n=6
+   Per held-out client (mean over seeds, balanced accuracy):
+     method             fedavg  fedprox  pooled
+     held_out_client                           
+     BCN                 0.187    0.187   0.272
+     HAM_rosendahl       0.239    0.239   0.311
+     HAM_vidir_modern    0.309    0.309   0.509
+     HAM_vidir_molemax   0.187    0.164   0.545
+     HAM_vienna_dias     0.285    0.285   0.660
+     MSK4                0.321    0.321   0.431
+   Note: LOCO pairs within a held-out client share that client's test set, so the pairs are not independent across seeds. Treat these p-values as descriptive.
+
+Interpretation guidance: a difference is called significant only if p < 0.05. Even then, with 5 seeds the evidence is weak, and seed-to-seed variance reflects training randomness only. It says nothing about variance across new hospitals or datasets. A non-significant result means no difference was detected at this power, not that the methods are equivalent. Practical significance is judged separately: a difference below 0.01 in a 0-1 metric is negligible even when p < 0.05 (for example, differences of order 1e-6 caused by a tiny mu).

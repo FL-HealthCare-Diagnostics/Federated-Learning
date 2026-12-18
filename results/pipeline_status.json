@@ -16,6 +16,11 @@
       "status": "passed",
       "time": "2026-12-18T10:04:55",
       "duration_seconds": 6.6
+    },
+    "isic": {
+      "status": "passed",
+      "time": "2026-12-18T12:33:42",
+      "duration_seconds": 10.3
     }
   },
   "baselines": {
@@ -23,6 +28,10 @@
       "status": "passed",
       "time": "2026-12-18T10:10:23",
       "duration_seconds": 74.8
+    },
+    "isic": {
+      "status": "running",
+      "time": "2026-12-18T12:33:43"
     }
   },
   "select_mu": {
@@ -90,8 +99,16 @@
   },
   "features": {
     "isic": {
-      "status": "running",
-      "time": "2026-12-18T11:01:18"
+      "status": "passed",
+      "time": "2026-12-18T12:30:25",
+      "duration_seconds": 5.0
+    }
+  },
+  "verify_features": {
+    "isic": {
+      "status": "passed",
+      "time": "2026-12-18T12:33:30",
+      "duration_seconds": 5.6
     }
   }
 }
