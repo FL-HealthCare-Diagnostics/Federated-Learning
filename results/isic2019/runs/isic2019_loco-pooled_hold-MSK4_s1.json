@@ -1,0 +1,198 @@
+{
+  "experiment_id": "isic2019_loco-pooled_hold-MSK4_s1",
+  "dataset": "Fed-ISIC2019",
+  "model": "FLamby Baseline (EfficientNet-B0, ImageNet) with frozen backbone; trained head = Dropout(0.2) + Linear(1280, 8)",
+  "loss": "FLamby BaselineLoss (class-weighted focal loss, gamma=2)",
+  "profile": "full",
+  "config_file": "configs\\isic_config.json",
+  "eval_split": "test",
+  "method": "pooled",
+  "mu": null,
+  "seed": 1,
+  "held_out_client": "MSK4",
+  "train_clients": [
+    "BCN",
+    "HAM_vidir_molemax",
+    "HAM_vidir_modern",
+    "HAM_rosendahl",
+    "HAM_vienna_dias"
+  ],
+  "purpose": "unseen-client generalisation (leave-one-client-out)",
+  "hyperparameters": {
+    "optimizer": "Adam",
+    "learning_rate": 0.0005,
+    "batch_size": 64,
+    "epochs": 20
+  },
+  "status": "completed",
+  "environment": {
+    "python": "3.12.4",
+    "os": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "torch": "2.16.0+cpu",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "sklearn": "1.10.0",
+    "scipy": "1.18.1",
+    "flamby_commit": "edacf54d5211520583b0133d55ac39b6fda8324b",
+    "device": "cpu",
+    "torch_threads": 8
+  },
+  "start_time": "2026-12-18T14:30:09",
+  "held_out_metrics": {
+    "n": 164,
+    "n_classes_present": 3,
+    "accuracy": 0.4024390243902439,
+    "balanced_accuracy": 0.37188208616780044,
+    "macro_precision": 0.6508714596949892,
+    "macro_recall": 0.37188208616780044,
+    "macro_f1": 0.41284486657620983,
+    "n_zero_division_classes": 0,
+    "roc_auc": 0.6526390793471539,
+    "auc_n_classes": 3,
+    "ece": 0.06989251622339575,
+    "per_class": {
+      "MEL": {
+        "precision": 0.8333333333333334,
+        "recall": 0.10204081632653061,
+        "f1": 0.18181818181818182,
+        "support": 49,
+        "auc": 0.5637976929902396
+      },
+      "NV": {
+        "precision": 0.6470588235294118,
+        "recall": 0.6666666666666666,
+        "f1": 0.6567164179104478,
+        "support": 66,
+        "auc": 0.7504638218923935
+      },
+      "BCC": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0,
+        "auc": NaN
+      },
+      "AK": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0,
+        "auc": NaN
+      },
+      "BKL": {
+        "precision": 0.4722222222222222,
+        "recall": 0.3469387755102041,
+        "f1": 0.4,
+        "support": 49,
+        "auc": 0.6436557231588288
+      },
+      "DF": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0,
+        "auc": NaN
+      },
+      "VASC": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0,
+        "auc": NaN
+      },
+      "SCC": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0,
+        "auc": NaN
+      }
+    },
+    "confusion_matrix": [
+      [
+        5,
+        14,
+        2,
+        0,
+        11,
+        16,
+        1,
+        0
+      ],
+      [
+        1,
+        44,
+        3,
+        1,
+        8,
+        5,
+        4,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        10,
+        1,
+        1,
+        17,
+        18,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "loss": 6.46475887298584
+  },
+  "end_time": "2026-12-18T14:30:37",
+  "duration_seconds": 27.457
+}

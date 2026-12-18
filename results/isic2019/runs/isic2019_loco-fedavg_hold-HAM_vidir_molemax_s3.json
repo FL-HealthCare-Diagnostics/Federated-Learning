@@ -1,0 +1,200 @@
+{
+  "experiment_id": "isic2019_loco-fedavg_hold-HAM_vidir_molemax_s3",
+  "dataset": "Fed-ISIC2019",
+  "model": "FLamby Baseline (EfficientNet-B0, ImageNet) with frozen backbone; trained head = Dropout(0.2) + Linear(1280, 8)",
+  "loss": "FLamby BaselineLoss (class-weighted focal loss, gamma=2)",
+  "profile": "full",
+  "config_file": "configs\\isic_config.json",
+  "eval_split": "test",
+  "method": "fedavg",
+  "mu": null,
+  "seed": 3,
+  "held_out_client": "HAM_vidir_molemax",
+  "train_clients": [
+    "BCN",
+    "HAM_vidir_modern",
+    "HAM_rosendahl",
+    "MSK4",
+    "HAM_vienna_dias"
+  ],
+  "purpose": "unseen-client generalisation (leave-one-client-out)",
+  "hyperparameters": {
+    "optimizer": "SGD",
+    "learning_rate": 0.01,
+    "batch_size": 64,
+    "num_updates": 100,
+    "nrounds": 9,
+    "participation": "all clients every round"
+  },
+  "status": "completed",
+  "environment": {
+    "python": "3.12.4",
+    "os": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "torch": "2.16.0+cpu",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "sklearn": "1.10.0",
+    "scipy": "1.18.1",
+    "flamby_commit": "edacf54d5211520583b0133d55ac39b6fda8324b",
+    "device": "cpu",
+    "torch_threads": 8
+  },
+  "start_time": "2026-12-18T13:52:19",
+  "held_out_metrics": {
+    "n": 791,
+    "n_classes_present": 5,
+    "accuracy": 0.5461441213653603,
+    "balanced_accuracy": 0.5629718643850541,
+    "macro_precision": 0.35198629532994863,
+    "macro_recall": 0.5629718643850541,
+    "macro_f1": 0.3457582910044006,
+    "n_zero_division_classes": 0,
+    "roc_auc": 0.8687095243462784,
+    "auc_n_classes": 5,
+    "ece": 0.11046330723087347,
+    "per_class": {
+      "MEL": {
+        "precision": 0.007407407407407408,
+        "recall": 0.25,
+        "f1": 0.014388489208633094,
+        "support": 4,
+        "auc": 0.7137865311308769
+      },
+      "NV": {
+        "precision": 0.9877149877149877,
+        "recall": 0.5410497981157469,
+        "f1": 0.6991304347826087,
+        "support": 743,
+        "auc": 0.8263234634365185
+      },
+      "BCC": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0,
+        "auc": NaN
+      },
+      "AK": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0,
+        "auc": NaN
+      },
+      "BKL": {
+        "precision": 0.3157894736842105,
+        "recall": 0.6428571428571429,
+        "f1": 0.4235294117647059,
+        "support": 28,
+        "auc": 0.9375117019284778
+      },
+      "DF": {
+        "precision": 0.049019607843137254,
+        "recall": 0.7142857142857143,
+        "f1": 0.09174311926605505,
+        "support": 7,
+        "auc": 0.8912172011661808
+      },
+      "VASC": {
+        "precision": 0.4,
+        "recall": 0.6666666666666666,
+        "f1": 0.5,
+        "support": 9,
+        "auc": 0.9747087240693378
+      },
+      "SCC": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0,
+        "auc": NaN
+      }
+    },
+    "confusion_matrix": [
+      [
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        130,
+        402,
+        53,
+        0,
+        37,
+        97,
+        8,
+        16
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        3,
+        2,
+        0,
+        18,
+        0,
+        0,
+        2
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        1,
+        5,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        0,
+        1,
+        0,
+        6,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "loss": 2.840074300765991
+  },
+  "end_time": "2026-12-18T13:52:41",
+  "duration_seconds": 22.309
+}

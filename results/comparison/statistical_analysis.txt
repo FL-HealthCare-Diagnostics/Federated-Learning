@@ -44,3 +44,53 @@ held-out balanced accuracy, pooled (a) vs fedavg (b): a=0.7391±0.0693, b=0.7328
    Note: LOCO pairs within a held-out client share that client's test set, so the pairs are not independent across seeds. Treat these p-values as descriptive.
 
 Interpretation guidance: a difference is called significant only if p < 0.05. Even then, with 5 seeds the evidence is weak, and seed-to-seed variance reflects training randomness only. It says nothing about variance across new hospitals or datasets. A non-significant result means no difference was detected at this power, not that the methods are equivalent. Practical significance is judged separately: a difference below 0.01 in a 0-1 metric is negligible even when p < 0.05 (for example, differences of order 1e-6 caused by a tiny mu).
+
+
+=== Fed-ISIC2019: FedAvg (a) vs FedProx mu=1 (b), paired by seed (n=5) ===
+mu was selected on validation data held out from the training sets (see results/isic2019/fedprox_selected_mu.json). Test data was not used for any selection.
+
+Balanced accuracy (pooled test): a=0.4874±0.0223, b=0.4809±0.0233, diff(b-a)=-0.0065 [95% CI -0.0150, +0.0019], paired t=-2.141 p=0.0989, Wilcoxon W=1.0 p=0.1250, n=5
+Macro F1 (pooled test): a=0.3917±0.0307, b=0.3861±0.0364, diff(b-a)=-0.0055 [95% CI -0.0143, +0.0033], paired t=-1.747 p=0.1556, Wilcoxon W=2.0 p=0.1875, n=5
+ROC-AUC (pooled test): a=0.8684±0.0035, b=0.8630±0.0035, diff(b-a)=-0.0054 [95% CI -0.0066, -0.0042], paired t=-12.498 p=0.0002, Wilcoxon W=0.0 p=0.0625, n=5
+ECE (pooled test): a=0.0766±0.0230, b=0.0822±0.0281, diff(b-a)=+0.0056 [95% CI -0.0061, +0.0172], paired t=1.325 p=0.2557, Wilcoxon W=3.0 p=0.3125, n=5
+Mean client balanced accuracy: a=0.5398±0.0318, b=0.5421±0.0247, diff(b-a)=+0.0023 [95% CI -0.0194, +0.0240], paired t=0.296 p=0.7819, Wilcoxon W=6.0 p=0.8125, n=5
+Std of client balanced accuracy (lower = more uniform): a=0.1039±0.0076, b=0.1164±0.0111, diff(b-a)=+0.0125 [95% CI +0.0002, +0.0247], paired t=2.829 p=0.0474, Wilcoxon W=1.0 p=0.1250, n=5
+Worst-client balanced accuracy: a=0.4062±0.0399, b=0.3900±0.0355, diff(b-a)=-0.0162 [95% CI -0.0543, +0.0219], paired t=-1.178 p=0.3042, Wilcoxon W=3.0 p=0.3125, n=5
+Worst-client ROC-AUC (clients with defined AUC): a=0.6961±0.0201, b=0.6894±0.0181, diff(b-a)=-0.0067 [95% CI -0.0141, +0.0008], paired t=-2.482 p=0.0681, Wilcoxon W=1.0 p=0.1250, n=5
+Run time incl. per-round evaluation (s): a=33.1780±6.7130, b=28.5184±0.5167, diff(b-a)=-4.6596 [95% CI -13.3931, +4.0739], paired t=-1.481 p=0.2126, Wilcoxon W=3.0 p=0.3125, n=5
+
+--- Context: Pooled (a) vs FedAvg (b), paired by seed (same initial weights) ---
+Balanced accuracy (pooled test): a=0.5484±0.0069, b=0.4874±0.0223, diff(b-a)=-0.0609 [95% CI -0.0955, -0.0264], paired t=-4.891 p=0.0081, Wilcoxon W=0.0 p=0.0625, n=5
+Macro F1 (pooled test): a=0.4362±0.0110, b=0.3917±0.0307, diff(b-a)=-0.0445 [95% CI -0.0944, +0.0055], paired t=-2.472 p=0.0688, Wilcoxon W=0.0 p=0.0625, n=5
+ROC-AUC (pooled test): a=0.8912±0.0020, b=0.8684±0.0035, diff(b-a)=-0.0229 [95% CI -0.0286, -0.0171], paired t=-11.029 p=0.0004, Wilcoxon W=0.0 p=0.0625, n=5
+ECE (pooled test): a=0.1092±0.0097, b=0.0766±0.0230, diff(b-a)=-0.0325 [95% CI -0.0704, +0.0053], paired t=-2.386 p=0.0755, Wilcoxon W=1.0 p=0.1250, n=5
+Mean client balanced accuracy: a=0.5649±0.0084, b=0.5398±0.0318, diff(b-a)=-0.0252 [95% CI -0.0689, +0.0186], paired t=-1.598 p=0.1854, Wilcoxon W=2.0 p=0.1875, n=5
+Std of client balanced accuracy (lower = more uniform): a=0.0974±0.0035, b=0.1039±0.0076, diff(b-a)=+0.0065 [95% CI -0.0042, +0.0172], paired t=1.688 p=0.1667, Wilcoxon W=2.0 p=0.1875, n=5
+Worst-client balanced accuracy: a=0.4496±0.0216, b=0.4062±0.0399, diff(b-a)=-0.0434 [95% CI -0.0914, +0.0045], paired t=-2.516 p=0.0657, Wilcoxon W=1.0 p=0.1250, n=5
+
+--- Secondary (pre-specified): extended training, R=50 rounds, paired by seed (n=5) ---
+Balanced accuracy (pooled test): a=0.5160±0.0099, b=0.5131±0.0109, diff(b-a)=-0.0029 [95% CI -0.0125, +0.0068], paired t=-0.826 p=0.4551, Wilcoxon W=5.0 p=0.6250, n=5
+Macro F1 (pooled test): a=0.4272±0.0119, b=0.4256±0.0123, diff(b-a)=-0.0016 [95% CI -0.0084, +0.0052], paired t=-0.651 p=0.5505, Wilcoxon W=4.0 p=0.4375, n=5
+ROC-AUC (pooled test): a=0.8825±0.0028, b=0.8809±0.0027, diff(b-a)=-0.0017 [95% CI -0.0022, -0.0011], paired t=-7.773 p=0.0015, Wilcoxon W=0.0 p=0.0625, n=5
+ECE (pooled test): a=0.0625±0.0098, b=0.0712±0.0082, diff(b-a)=+0.0087 [95% CI +0.0062, +0.0112], paired t=9.669 p=0.0006, Wilcoxon W=0.0 p=0.0625, n=5
+Mean client balanced accuracy: a=0.5609±0.0076, b=0.5604±0.0132, diff(b-a)=-0.0005 [95% CI -0.0209, +0.0199], paired t=-0.068 p=0.9489, Wilcoxon W=6.0 p=0.8125, n=5
+Std of client balanced accuracy (lower = more uniform): a=0.1231±0.0104, b=0.1243±0.0074, diff(b-a)=+0.0012 [95% CI -0.0138, +0.0162], paired t=0.216 p=0.8393, Wilcoxon W=6.0 p=0.8125, n=5
+Worst-client balanced accuracy: a=0.4155±0.0207, b=0.4113±0.0209, diff(b-a)=-0.0043 [95% CI -0.0104, +0.0018], paired t=-1.956 p=0.1222, Wilcoxon W=2.0 p=0.1875, n=5
+Worst-client ROC-AUC (clients with defined AUC): a=0.6951±0.0156, b=0.6945±0.0145, diff(b-a)=-0.0007 [95% CI -0.0029, +0.0016], paired t=-0.828 p=0.4540, Wilcoxon W=6.0 p=0.8125, n=5
+   Extended-round values (FedAvg / FedProx means): pooled_balanced_accuracy: 0.516 / 0.513; pooled_macro_f1: 0.427 / 0.426; pooled_roc_auc: 0.883 / 0.881
+
+--- Unseen-client generalisation (leave-one-client-out), paired by (held-out client, seed) ---
+held-out balanced accuracy, fedavg (a) vs fedprox (b): a=0.4670±0.1368, b=0.4630±0.1376, diff(b-a)=-0.0040 [95% CI -0.0096, +0.0017], paired t=-1.437 p=0.1615, Wilcoxon W=78.0 p=0.1924, n=30
+held-out balanced accuracy, pooled (a) vs fedavg (b): a=0.4894±0.1525, b=0.4670±0.1368, diff(b-a)=-0.0224 [95% CI -0.0483, +0.0035], paired t=-1.769 p=0.0875, Wilcoxon W=108.0 p=0.0093, n=30
+   Per held-out client (mean over seeds, balanced accuracy):
+     method             fedavg  fedprox  pooled
+     held_out_client                           
+     BCN                 0.274    0.274   0.319
+     HAM_rosendahl       0.375    0.373   0.395
+     HAM_vidir_modern    0.594    0.588   0.579
+     HAM_vidir_molemax   0.541    0.541   0.572
+     HAM_vienna_dias     0.634    0.634   0.723
+     MSK4                0.384    0.368   0.349
+   Note: LOCO pairs within a held-out client share that client's test set, so the pairs are not independent across seeds. Treat these p-values as descriptive.
+
+Interpretation guidance: a difference is called significant only if p < 0.05. Even then, with 5 seeds the evidence is weak, and seed-to-seed variance reflects training randomness only. It says nothing about variance across new hospitals or datasets. A non-significant result means no difference was detected at this power, not that the methods are equivalent. Practical significance is judged separately: a difference below 0.01 in a 0-1 metric is negligible even when p < 0.05 (for example, differences of order 1e-6 caused by a tiny mu).

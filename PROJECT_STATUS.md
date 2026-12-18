@@ -1,11 +1,6 @@
 # PROJECT_STATUS
 
-_Last updated: 2026-12-18 (session 2)_
-
-## Current phase
-Fed-HeartDisease has completed every phase (0-11). Fed-ISIC2019 has passed Phase 3. Frozen-backbone feature
-extraction is running in the background (log: `logs/isic_features.log`). After it finishes, the ISIC phases
-4-10 run with the same code.
+_Last updated: 2026-12-18 14:55 (session 2)_
 
 ## Completed (verified)
 - **Phases 0-2:**
@@ -21,25 +16,21 @@ extraction is running in the background (log: `logs/isic_features.log`). After i
 - **Heart Phases 4-10:** heterogeneity, baselines (5 seeds), μ selection (selected μ = 0.001; validation scores are
   flat for μ ≤ 0.1), FedAvg/FedProx with 5 seeds plus extended 100 rounds, LOCO, post-hoc μ sensitivity,
   evaluation tables, communication cost, convergence, statistics, membership inference, figures.
-- **Tests:** 19 pass and 1 skips until ISIC features exist (`python -m pytest tests -q`). The smoke pipeline passes.
+- **Tests:** 23 pass (`python -m pytest tests -q`). The smoke pipeline passes for both datasets.
 
-## In progress (unattended)
-- `main.py features --dataset isic` was resumed at 11:00 on 2026-12-18 with 1 DataLoader worker. At 11:31,
-  train_clean, test and train_aug_00..02 were complete.
-- `scripts/continue_isic.ps1` runs detached (started 11:32). It waits for extraction, then runs:
-  1. verify_features
-  2. the ISIC smoke pass
-  3. the full mandatory stages (heterogeneity, baselines, select_mu, federated, evaluate, communication, compare,
-     lesion_sensitivity, figures, privacy)
-  4. the optional stages (post-hoc μ sensitivity, LOCO), then refreshes the tables, runs pytest and writes
-     `docs/results_tables.md`.
+## ISIC (complete, full profile, 2026-12-18)
+- Features (12 files) extracted and verified.
+- Heterogeneity, baselines, μ selection (μ = 1, validation, lesion-grouped split), FedAvg/FedProx with 5 seeds
+  plus extended 50 rounds, evaluation, communication, statistics, lesion-disjoint sensitivity, membership
+  inference, post-hoc μ sensitivity, LOCO, figures.
+- Run unattended by `scripts/continue_isic.ps1`, 12:30–14:47.
 
-  Progress is logged in `logs/continue_isic.log`, with stage output in `logs/pipeline_isic_continue.log`.
+## Current phase
+**Complete.** Results and interpretation: `FINAL_PROJECT_REPORT.md`. Status per requirement:
+`FINAL_COMPLETION_CHECKLIST.md`. Tests: 23 passed. Nothing has been pushed or published.
 
-## Pending
-- ISIC stages: heterogeneity, baselines, select_mu, federated, loco, sensitivity, evaluate, communication,
-  compare, privacy, figures.
-- `docs/final_report.md` covering both datasets. Final git commit.
+## Next action
+None required. Optional future work is listed in FINAL_PROJECT_REPORT.md section 10.
 
 ## Blockers
 None.

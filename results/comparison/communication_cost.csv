@@ -1,5 +1,10 @@
 dataset,analysis,strategy,rounds_R,clients_per_round_K,transmitted_parameters_d,bytes_per_parameter_b,estimated_total_bytes,estimated_total_MB,per_client_per_round_upload_bytes,serialized_payload_bytes_measured_in_memory,estimated_total_MB_serialized_payload,local_updates_per_round,note
-Fed-HeartDisease,primary (FLamby budget),FedAvg,15,4,14,4,6720,0.00672,56,1957,0.23484,100,"estimated, not measured network traffic"
-Fed-HeartDisease,primary (FLamby budget),FedProx(mu=0.001),15,4,14,4,6720,0.00672,56,1957,0.23484,100,"estimated, not measured network traffic"
-Fed-HeartDisease,secondary (extended rounds),FedAvg,100,4,14,4,44800,0.0448,56,1957,1.5656,100,"estimated, not measured network traffic"
-Fed-HeartDisease,secondary (extended rounds),FedProx(mu=0.001),100,4,14,4,44800,0.0448,56,1957,1.5656,100,"estimated, not measured network traffic"
+Fed-HeartDisease,primary (FLamby budget),FedAvg,15,4,14,4,6720,0.00672,56,1957.0,0.23484,100.0,"estimated, not measured network traffic"
+Fed-HeartDisease,primary (FLamby budget),FedProx(mu=0.001),15,4,14,4,6720,0.00672,56,1957.0,0.23484,100.0,"estimated, not measured network traffic"
+Fed-HeartDisease,secondary (extended rounds),FedAvg,100,4,14,4,44800,0.0448,56,1957.0,1.5656,100.0,"estimated, not measured network traffic"
+Fed-HeartDisease,secondary (extended rounds),FedProx(mu=0.001),100,4,14,4,44800,0.0448,56,1957.0,1.5656,100.0,"estimated, not measured network traffic"
+Fed-ISIC2019,primary (FLamby budget),FedAvg,9,6,10248,4,4427136,4.427136,40992,42853.0,4.628124,100.0,"estimated, not measured network traffic"
+Fed-ISIC2019,primary (FLamby budget),FedProx(mu=1),9,6,10248,4,4427136,4.427136,40992,42853.0,4.628124,100.0,"estimated, not measured network traffic"
+Fed-ISIC2019,secondary (extended rounds),FedAvg,50,6,10248,4,24595200,24.5952,40992,42853.0,25.7118,100.0,"estimated, not measured network traffic"
+Fed-ISIC2019,secondary (extended rounds),FedProx(mu=1),50,6,10248,4,24595200,24.5952,40992,42853.0,25.7118,100.0,"estimated, not measured network traffic"
+Fed-ISIC2019,hypothetical: full EfficientNet-B0 fine-tuning (not run),FedAvg or FedProx,9,6,4017796,4,1735687872,1735.687872,16071184,,,,reference only: what transmitting the whole model would cost

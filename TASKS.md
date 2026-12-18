@@ -24,35 +24,38 @@ Legend: [x] done and verified, [~] in progress, [ ] pending. H = Fed-HeartDiseas
 
 ## Phase 4: Heterogeneity
 - [x] H: label JSD, feature SMD and MMD; heterogeneity_report.csv; heart_heterogeneity.png
-- [ ] I: label JSD, embedding MMD; heterogeneity_report.csv; isic_heterogeneity.png
+- [x] I: label JSD, embedding MMD (noise floor 0.0005); heterogeneity_report.csv; isic_heterogeneity.png
 
 ## Phase 5: Baselines
 - [x] H: pooled, local, cross-client (5 seeds); baseline_results.csv
-- [~] I: frozen EfficientNet-B0 features (extraction running); then pooled, local, cross-client
+- [x] I: frozen EfficientNet-B0 features (12 files, verified: feature_integrity_report.json); pooled, local, cross-client (5 seeds)
 
 ## Phase 6: FedAvg and FedProx
 - [x] FLamby strategies driven round by round; tests (weighted aggregation, μ=0 equals FedAvg, prox norm, determinism)
 - [x] Pilot, then μ range from the training-only pilot, then validation μ selection (boundary rule)
 - [x] H: fedavg_log.csv, fedprox_log.csv (5 seeds) and extended-rounds secondary analysis
-- [ ] I: the same
+- [x] I: lesion-grouped validation split; μ = 1 selected; fedavg_log.csv, fedprox_log.csv (5 seeds); extended 50 rounds
 
 ## Phase 7: Evaluation
 - [x] H: extended metrics, client-wise, worst-client, cross-client, LOCO, confusion matrices, ECE
-- [ ] I: the same, plus per-class metrics
+- [x] I: the same, plus per-class metrics; lesion-disjoint sensitivity analysis
+- [x] I: LOCO (μ re-selected per held-out centre, 5 seeds)
 
 ## Phase 8: Communication and convergence
 - [x] H: communication_cost.csv, convergence_log.csv, heart_convergence.png
-- [ ] I: the same; client_wise_comparison.png covering both datasets
+- [x] I: the same; client_wise_comparison.png covering both datasets
 
 ## Phase 9: Final comparison and statistics
 - [x] H: final_comparison.csv, statistical_analysis.txt (paired t, Wilcoxon, CI, power caveats)
-- [ ] I: the same
+- [x] I: the same
 
 ## Phase 10: Optional privacy experiment
 - [x] H: loss-threshold membership inference
-- [ ] I: the same
+- [x] I: the same
+- [x] Post-hoc μ sensitivity on test, descriptive only (both datasets)
 
 ## Phase 11: Documentation
 - [x] README, docs/methodology.md, docs/architecture.md, docs/error_log.md, docs/flamby_modifications.md
-- [ ] docs/final_report.md (both datasets; distinguishes completed, smoke-tested and incomplete work)
+- [x] FINAL_PROJECT_REPORT.md and FINAL_COMPLETION_CHECKLIST.md
+- [x] docs/results_tables.md (generated) and docs/deliverables_check.md (generated)
 - [x] Automation scripts (setup, download, smoke, pipeline) and resumable orchestrator

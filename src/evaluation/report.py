@@ -1,5 +1,5 @@
 """Generates docs/results_tables.md directly from result files, so that every number in
-the report traces to a saved output. Interpretation lives in docs/final_report.md.
+the report traces to a saved output. Interpretation lives in FINAL_PROJECT_REPORT.md.
 
 Usage: .venv\\Scripts\\python.exe -m src.evaluation.report
 """

@@ -15,3 +15,20 @@
 | 2026-12-18 | ISIC integrity: 13,232 images without a reproduced centre | pandas 3 `astype(str)` keeps NaN, whereas FLamby-era pandas gave "nan" | NaN mapped to "nan" explicitly; all 23,247 images then map one-to-one |
 | 2026-12-18 | Paired t-test p = 0.002 on ECE differences of about 2e-6 | A real but negligible systematic effect of μ = 0.001 | Kept the test and added a practical-significance rule (|diff| < 0.01 is negligible) |
 | 2026-12-18 | Smoke script exited with code 1 at the figures stage | The figures stage requires heterogeneity, which was missing from the smoke list | Added heterogeneity to `smoke_test.ps1` (the prerequisite guard worked as intended) |
+
+## 2026-12-18: ISIC post-hoc μ-sensitivity runs do not reproduce the primary runs exactly (explained, not a bug in pairing)
+- **Observation:** at the same seeds, the sensitivity run with μ = 0 (FedAvg) gives pooled-test balanced accuracy
+  0.481 vs 0.487 in the primary FedAvg runs. With μ = 1 it gives 0.478 vs 0.481.
+- **Cause (verified):**
+  - Iterating any torch DataLoader, even an unshuffled one, draws a base seed from torch's global RNG.
+  - Primary runs evaluate after every round (log_every = 1). The sensitivity runs evaluate only at the end.
+  - The global RNG therefore advances differently, and the ISIC head's Dropout(0.2) masks differ.
+  - Heart's model has no dropout and is unaffected.
+- **Impact:**
+  - Every comparison stays exactly paired, because both arms of each analysis use the same evaluation schedule.
+  - The gap (0.003–0.006) is an empirical estimate of ISIC training-noise sensitivity.
+- **Action:**
+  - Documented in FINAL_PROJECT_REPORT.md section 6.5.
+  - Code not changed, so completed runs stay reproducible.
+  - For future work, wrapping evaluation in `torch.random.fork_rng()` would make training independent of the
+    logging schedule.
