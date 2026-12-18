@@ -78,7 +78,10 @@ def _run(task, out_dir, exp_id, info, fn, log):
                                           "loss": task.meta["loss"], "profile": task.hp["profile"],
                                           "config_file": task.hp["_config_path"],
                                           "eval_split": task.eval_split, **info}).start()
-    log(f"[run] {exp_id}")
+    import psutil
+    vm = psutil.virtual_memory()
+    log(f"[run] {exp_id} [RAM available {vm.available / 2**20:.0f} MB; process "
+        f"{psutil.Process().memory_info().rss / 2**20:.0f} MB]")
     try:
         return rec.finish(**fn())
     except Exception as exc:

@@ -6,6 +6,7 @@ Usage (PowerShell, repository root):
 Stages, in order (`all` runs them in sequence):
     integrity      Phase 3: data validation (and ISIC preprocessing). Writes results/data_integrity_report.json
     features       ISIC only: frozen EfficientNet-B0 feature extraction (long; resumable)
+    verify_features ISIC only: integrity of every feature file, index, partition and validation split
     heterogeneity  Phase 4: JSD and feature heterogeneity
     baselines      Phase 5: pooled, local and cross-client baselines
     select_mu      Phase 6: training-only mu range pilot, then validation-based FedProx mu selection
@@ -16,6 +17,7 @@ Stages, in order (`all` runs them in sequence):
     communication  Phase 8: estimated communication cost and convergence logs/plots
     compare        Phase 9: final comparison table and paired statistics
     privacy        Phase 10: loss-threshold membership-inference evaluation
+    lesion_sensitivity  ISIC only: re-score the trained models on the lesion-disjoint test subset
     figures        Phase 11: remaining figures (confusion matrices, distributions)
 
 Each stage refuses to run if a prerequisite stage has not passed. Completed experiment runs
@@ -29,13 +31,14 @@ import time
 
 from src.common.config import LOGS, load_config, results_dir, results_root, write_json
 
-STAGES = ["integrity", "features", "heterogeneity", "baselines", "select_mu", "federated", "loco",
-          "sensitivity", "evaluate", "communication", "compare", "privacy", "figures"]
-PREREQ = {"features": ["integrity"], "heterogeneity": ["integrity", "features"],
-          "baselines": ["integrity", "features"], "select_mu": ["integrity", "features"],
+STAGES = ["integrity", "features", "verify_features", "heterogeneity", "baselines", "select_mu", "federated", "loco",
+          "sensitivity", "evaluate", "communication", "compare", "privacy", "lesion_sensitivity", "figures"]
+PREREQ = {"features": ["integrity"], "verify_features": ["features"],
+          "heterogeneity": ["integrity", "verify_features"],
+          "baselines": ["integrity", "verify_features"], "select_mu": ["integrity", "verify_features"],
           "federated": ["select_mu"], "loco": ["select_mu"], "sensitivity": ["select_mu"], "evaluate": ["baselines", "federated"],
           "communication": ["federated"], "compare": ["evaluate"], "privacy": ["federated", "baselines"],
-          "figures": ["evaluate", "heterogeneity"]}
+          "figures": ["evaluate", "heterogeneity"], "lesion_sensitivity": ["federated", "baselines"]}
 DS = {"heart": "heart_disease", "isic": "isic2019"}
 
 
@@ -49,6 +52,13 @@ class Log:
         print(line, flush=True)
         self.f.write(line + "\n")
         self.f.flush()
+
+
+def mem():
+    import psutil
+    vm = psutil.virtual_memory()
+    return (f"[RAM available {vm.available / 2**20:.0f} MB of {vm.total / 2**20:.0f} MB; "
+            f"this process {psutil.Process().memory_info().rss / 2**20:.0f} MB]")
 
 
 def status_path(profile):
@@ -66,7 +76,7 @@ def set_status(profile, stage, ds, state, **extra):
     write_json(status_path(profile), st)
 
 
-SHARED = ("integrity", "features")  # data stages are profile-independent: status kept in the full profile
+SHARED = ("integrity", "features", "verify_features")  # data stages are profile-independent: status kept in the full profile
 
 
 def stage_profile(stage, profile):
@@ -75,7 +85,7 @@ def stage_profile(stage, profile):
 
 def check_prereq(profile, stage, ds):
     for pre in PREREQ.get(stage, []):
-        if pre == "features" and ds == "heart":
+        if pre in ("features", "verify_features") and ds == "heart":
             continue
         s = read_status(stage_profile(pre, profile)).get(pre, {}).get(ds, {}).get("status")
         if s != "passed":
@@ -130,6 +140,19 @@ def stage_features(ds, cfg, profile, log):
         return True
     from src.isic2019.feature_extraction import run_all
     run_all(cfg, threads=6, log=log)
+    return True
+
+
+def stage_verify_features(ds, cfg, profile, log):
+    if ds == "heart":
+        return True
+    from src.isic2019.feature_verification import verify
+    return verify(cfg, log=log)
+
+
+def stage_lesion_sensitivity(ds, cfg, profile, log):
+    from src.evaluation.lesion_sensitivity import run_lesion_sensitivity
+    run_lesion_sensitivity(ds, cfg, profile, build, log)
     return True
 
 
@@ -262,7 +285,7 @@ def main():
                 log(f"[skip] {stage}/{ds} already passed")
                 continue
             check_prereq(a.profile, stage, ds)
-            log(f"=== {stage} / {ds} / profile={a.profile} ===")
+            log(f"=== {stage} / {ds} / profile={a.profile} === {mem()}")
             set_status(sp, stage, ds, "running")
             t0 = time.time()
             try:

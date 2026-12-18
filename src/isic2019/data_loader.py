@@ -2,16 +2,19 @@
 
 Partitions: FLamby's shipped train_test_split (6 acquisition centres, fixed
 train/test membership), unchanged. Client k's data is the subset of rows with center == k.
-In "validation" mode (FedProx mu selection only), a stratified 20 % of each
-client's training images is held out. Validation uses the unaugmented features, and
-those images are removed from the training pool.
+In "validation" mode (FedProx mu selection only), about 20 % of each client's training
+images are held out. The split is grouped by lesion_id, so every image of a lesion falls on
+the same side, and stratified by label where possible. Validation uses unaugmented features.
+The rows held out for validation are removed from the training pool entirely, together with
+all of their augmented views: a view is addressed by the same row index as its image, so a
+row is in exactly one partition.
 """
 import json
 
 import numpy as np
 import pandas as pd
 import torch
-from sklearn.model_selection import train_test_split
+from sklearn.model_selection import StratifiedGroupKFold
 from torch import nn
 from torch.utils.data import Dataset
 
@@ -39,6 +42,13 @@ class FeatureDataset(Dataset):
     def __getitem__(self, i):
         return torch.from_numpy(np.array(self.arr[self.rows[i]])), torch.tensor(self.labels[i], dtype=torch.int64)
 
+    def __getitems__(self, idx):
+        """Batched fetch (used by torch's DataLoader): one vectorised read per batch."""
+        idx = np.asarray(idx)
+        X = torch.from_numpy(np.asarray(self.arr[self.rows[idx]], dtype=np.float32))
+        y = torch.from_numpy(self.labels[idx].astype(np.int64))
+        return list(zip(X, y))
+
 
 class AugmentedFeatureDataset(FeatureDataset):
     """Each access returns one of the K pre-computed augmented views, chosen at random."""
@@ -54,8 +64,21 @@ class AugmentedFeatureDataset(FeatureDataset):
         self.rng = np.random.default_rng([self.base_seed, run_seed])
 
     def __getitem__(self, i):
-        v = self.views[self.rng.integers(len(self.views))]
-        return torch.from_numpy(np.array(v[self.rows[i]])), torch.tensor(self.labels[i], dtype=torch.int64)
+        return self.__getitems__([i])[0]
+
+    def __getitems__(self, idx):
+        """Batched fetch: draw one view per sample, then one vectorised read per view."""
+        idx = np.asarray(idx)
+        v = self.rng.integers(len(self.views), size=len(idx))
+        X = np.empty((len(idx), FEAT_DIM), dtype=np.float32)
+        rows = self.rows[idx]
+        for k in np.unique(v):
+            m = v == k
+            order = np.argsort(rows[m])  # sorted reads are faster on memmaps
+            sel = np.flatnonzero(m)[order]
+            X[sel] = self.views[k][rows[m][order]]
+        y = torch.from_numpy(self.labels[idx].astype(np.int64))
+        return list(zip(torch.from_numpy(X), y))
 
 
 class Head(nn.Module):
@@ -81,25 +104,36 @@ def load_features(n_views: int):
     return tr_idx, te_idx, clean, test, views
 
 
+def lesion_ids(images):
+    """lesion_id for each image, from the official ISIC 2019 metadata."""
+    from .preprocessing import RAW
+    meta = pd.read_csv(RAW / "ISIC_2019_Training_Metadata.csv", usecols=["image", "lesion_id"])
+    lid = pd.Series(images).map(meta.set_index("image").lesion_id)
+    assert lid.notna().all(), "every FLamby ISIC image has a lesion_id"
+    return lid.values
+
+
 def validation_split(cfg, tr_idx):
     if VAL_SPLIT_FILE.exists():
         d = json.loads(VAL_SPLIT_FILE.read_text())["clients"]
         return {int(k): v for k, v in d.items()}
     vcfg, split = cfg["validation"], {}
+    lid = lesion_ids(tr_idx.image.values)
+    n_folds = int(round(1 / vcfg["fraction"]))  # 0.2 -> 5 folds, one of them held out
     for c in range(6):
         rows = np.where(tr_idx.center.values == c)[0]
         y = tr_idx.target.values[rows]
-        counts = np.bincount(y, minlength=8)
-        # stratify on the label; classes with < 2 images in this client are pooled into one
-        # stratum so that stratification stays possible
-        strat = np.where(counts[y] >= 2, y, -1)
-        if (strat == -1).sum() == 1:
-            strat[strat == -1] = np.bincount(y).argmax()
-        fit, val = train_test_split(rows, test_size=vcfg["fraction"], random_state=vcfg["seed"],
-                                    shuffle=True, stratify=strat)
-        split[c] = {"fit": sorted(fit.tolist()), "val": sorted(val.tolist())}
+        sgkf = StratifiedGroupKFold(n_splits=n_folds, shuffle=True, random_state=vcfg["seed"])
+        fit_i, val_i = next(sgkf.split(rows, y, groups=lid[rows]))
+        fit, val = rows[fit_i], rows[val_i]
+        assert not set(lid[fit]) & set(lid[val]), "a lesion is on both sides of the validation split"
+        split[c] = {"fit": sorted(fit.tolist()), "val": sorted(val.tolist()),
+                    "val_fraction": len(val) / len(rows),
+                    "val_class_counts": np.bincount(tr_idx.target.values[val], minlength=8).tolist()}
     write_json(VAL_SPLIT_FILE, {"description": "Validation split (row positions in train_index.csv) of "
-                                "FLamby Fed-ISIC2019 training sets, used only for FedProx mu selection.",
+                                "FLamby Fed-ISIC2019 training sets, used only for FedProx mu selection. "
+                                "Lesion-grouped (StratifiedGroupKFold on lesion_id, one of 5 folds held out) "
+                                "and label-stratified.",
                                 "fraction": vcfg["fraction"], "seed": vcfg["seed"], "clients": split})
     return split
 

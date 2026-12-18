@@ -22,7 +22,7 @@
     "image_size": 200,
     "n_augmented_views": 10,
     "batch_size": 32,
-    "num_workers": 3,
+    "num_workers": 1,
     "base_seed": 12345,
     "train_transform": "FLamby FedIsic2019 train augmentations (albumentations 1.3.1)",
     "eval_transform": "FLamby test transform: CenterCrop(200) + Normalize"

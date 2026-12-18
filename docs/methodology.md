@@ -40,7 +40,22 @@ differential privacy and does not prevent leakage through model updates. Nothing
   - chol = 0 (a missing-value code) for every Switzerland record and 33 Long Beach VA records.
   - One duplicate Heart record, which appears in both Long Beach VA train and test.
   - 2,302 ISIC lesions have images in both train and test (3,066 test images), so ISIC test scores may be optimistic.
+    The official-split results stay the primary results. A **lesion-disjoint sensitivity analysis** re-scores the same
+    trained models (no retraining) on the test images whose lesion_id occurs in no training image
+    (`results/isic2019/lesion_disjoint_sensitivity.csv`). Retraining on a lesion-disjoint split was not done, because it
+    would replace the official benchmark partition.
   - 98 byte-identical ISIC images.
+- **ISIC feature files** are checked before any training (`results/isic2019/feature_integrity_report.json`). The
+  checks cover:
+  - shape, dtype, finiteness and completeness of every file
+  - row-for-row agreement of image IDs, labels and centres with FLamby's split
+  - no image in both the train and test indexes
+  - no augmented training feature identical to a test feature
+  - recomputation of sampled features with the same seeded pipeline
+  - augmented views that really differ from the clean features
+  - the validation split's disjointness
+
+  Augmented features exist only for training images. Test images get the deterministic test transform only.
 
 ## 3. Heterogeneity (Phase 4), training data only
 - **Label:** Jensen-Shannon divergence, log base 2 (range [0, 1], not a percentage), between each client's
@@ -96,8 +111,12 @@ We tuned none of them except the FedProx μ.
   conclusions depend on incomplete convergence.
 
 ## 6. FedProx μ selection (validation only)
-1. A stratified 20% of each client's **training** set is held out as validation data (seed 2026;
+1. 20% of each client's **training** set is held out as validation data (seed 2026;
    `data/partitions/*_validation_split.json`). Heart standardisation is refit on the remaining 80%.
+   - Heart: split stratified by label.
+   - ISIC: split **grouped by lesion_id** and stratified by label (StratifiedGroupKFold, one of 5 folds held out), so
+     no lesion appears on both sides. The held-out images are removed from the training pool together with all
+     their augmented views: views share the image's row index, so they never cross the partition.
 2. **Range pilot (training data only):** FedAvg is run on the 80% fit split, giving the median squared
    end-of-round drift D and training loss L. At μ_ref = 2L/D the proximal term equals the loss. The grid is the
    powers of ten from 10^(⌊log μ_ref⌋−2) to 10^(⌈log μ_ref⌉+1), capped at μ ≤ 1/lr. Above that cap, SGD's proximal

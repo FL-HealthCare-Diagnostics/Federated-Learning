@@ -87,6 +87,26 @@ def weighted_train_loss(task: Task, model, clients=None):
     return tot / n, per
 
 
+class BatchedConcat(ConcatDataset):
+    """ConcatDataset that keeps the members' batched __getitems__ (same samples, same order)."""
+
+    def __getitems__(self, idx):
+        import bisect
+        out = [None] * len(idx)
+        groups = {}
+        for pos, i in enumerate(idx):
+            d = bisect.bisect_right(self.cumulative_sizes, i)
+            local = i - (self.cumulative_sizes[d - 1] if d else 0)
+            groups.setdefault(d, []).append((pos, local))
+        for d, items in groups.items():
+            ds = self.datasets[d]
+            locs = [l for _, l in items]
+            got = ds.__getitems__(locs) if hasattr(ds, "__getitems__") else [ds[l] for l in locs]
+            for (pos, _), sample in zip(items, got):
+                out[pos] = sample
+        return out
+
+
 def pooled_train(task: Task, clients=None) -> Dataset:
     clients = range(task.n_clients) if clients is None else clients
-    return ConcatDataset([task.train[k] for k in clients])
+    return BatchedConcat([task.train[k] for k in clients])
