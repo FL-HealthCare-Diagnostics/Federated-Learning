@@ -23,8 +23,14 @@ extraction is running in the background (log: `logs/isic_features.log`). After i
   evaluation tables, communication cost, convergence, statistics, membership inference, figures.
 - **Tests:** 19 pass and 1 skips until ISIC features exist (`python -m pytest tests -q`). The smoke pipeline passes.
 
-## In progress
-- `main.py features --dataset isic`: views train_clean, test and train_aug_00..09, at about 30 img/s (about 2 h).
+## In progress: paused
+- At 10:54 on 2026-12-18, The assistant session stopped `main.py features --dataset isic` because the system was critically
+  low on memory. The process itself was not at fault.
+  - Done: train_clean (18,597) and test (4,650).
+  - train_aug_00: 12,832 of 18,597 rows, resumable from that row.
+  - train_aug_01..09: not started.
+- Awaiting the user's go-ahead to resume. Option to lower memory: set `"num_workers": 1` in configs/isic_config.json
+  (features). It does not change the features, because augmentation is seeded per image.
 
 ## Pending
 - ISIC stages: heterogeneity, baselines, select_mu, federated, loco, sensitivity, evaluate, communication,
@@ -32,7 +38,7 @@ extraction is running in the background (log: `logs/isic_features.log`). After i
 - `docs/final_report.md` covering both datasets. Final git commit.
 
 ## Blockers
-None.
+- ISIC feature extraction is paused after a low-memory stop. The user's decision is needed before restarting.
 
 ## Failed tasks
 None outstanding. All errors were resolved; see `docs/error_log.md`.
