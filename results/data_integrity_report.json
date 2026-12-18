@@ -1,0 +1,583 @@
+{
+  "heart_disease": {
+    "dataset_path": "data/raw/heart",
+    "clients": {
+      "Cleveland": {
+        "train": {
+          "n": 199,
+          "n_negative": 108,
+          "n_positive": 91,
+          "positive_rate": 0.457286432160804,
+          "matches_reference": true
+        },
+        "test": {
+          "n": 104,
+          "n_negative": 56,
+          "n_positive": 48,
+          "positive_rate": 0.46153846153846156,
+          "matches_reference": true
+        },
+        "n_total_kept_raw": 303,
+        "train_test_sum_matches_raw": true
+      },
+      "Hungary": {
+        "train": {
+          "n": 172,
+          "n_negative": 107,
+          "n_positive": 65,
+          "positive_rate": 0.37790697674418605,
+          "matches_reference": true
+        },
+        "test": {
+          "n": 89,
+          "n_negative": 56,
+          "n_positive": 33,
+          "positive_rate": 0.3707865168539326,
+          "matches_reference": true
+        },
+        "n_total_kept_raw": 261,
+        "train_test_sum_matches_raw": true
+      },
+      "Switzerland": {
+        "train": {
+          "n": 30,
+          "n_negative": 0,
+          "n_positive": 30,
+          "positive_rate": 1.0,
+          "matches_reference": true
+        },
+        "test": {
+          "n": 16,
+          "n_negative": 1,
+          "n_positive": 15,
+          "positive_rate": 0.9375,
+          "matches_reference": true
+        },
+        "n_total_kept_raw": 46,
+        "train_test_sum_matches_raw": true
+      },
+      "LongBeachVA": {
+        "train": {
+          "n": 85,
+          "n_negative": 19,
+          "n_positive": 66,
+          "positive_rate": 0.7764705882352941,
+          "matches_reference": true
+        },
+        "test": {
+          "n": 45,
+          "n_negative": 10,
+          "n_positive": 35,
+          "positive_rate": 0.7777777777777778,
+          "matches_reference": true
+        },
+        "n_total_kept_raw": 130,
+        "train_test_sum_matches_raw": true
+      }
+    },
+    "checks": {
+      "raw_records": 920,
+      "records_after_flamby_filtering": 740,
+      "missing_values_raw_by_column": {
+        "age": 0,
+        "sex": 0,
+        "cp": 0,
+        "trestbps": 59,
+        "chol": 30,
+        "fbs": 90,
+        "restecg": 2,
+        "thalach": 55,
+        "exang": 55,
+        "oldpeak": 62,
+        "slope": 309,
+        "ca": 611,
+        "thal": 486,
+        "num": 0
+      },
+      "missing_rate_dropped_columns_by_center": {
+        "Cleveland": {
+          "slope": 0.0,
+          "ca": 0.013201320132013201,
+          "thal": 0.006600660066006601
+        },
+        "Hungary": {
+          "slope": 0.6462585034013606,
+          "ca": 0.9897959183673469,
+          "thal": 0.9047619047619048
+        },
+        "Switzerland": {
+          "slope": 0.13821138211382114,
+          "ca": 0.959349593495935,
+          "thal": 0.42276422764227645
+        },
+        "LongBeachVA": {
+          "slope": 0.51,
+          "ca": 0.99,
+          "thal": 0.83
+        }
+      },
+      "rows_dropped_by_center": {
+        "Cleveland": 0,
+        "Hungary": 33,
+        "Switzerland": 77,
+        "LongBeachVA": 70
+      },
+      "dtypes_after_filtering": {
+        "age": "float64",
+        "sex": "float64",
+        "cp": "float64",
+        "trestbps": "float64",
+        "chol": "float64",
+        "fbs": "float64",
+        "restecg": "float64",
+        "thalach": "float64",
+        "exang": "float64",
+        "oldpeak": "float64",
+        "num": "int64",
+        "center": "int64"
+      },
+      "duplicate_rows_within_dataset": 1,
+      "zero_values_by_center": {
+        "Cleveland": {
+          "chol": 0,
+          "trestbps": 0
+        },
+        "Hungary": {
+          "chol": 0,
+          "trestbps": 0
+        },
+        "Switzerland": {
+          "chol": 46,
+          "trestbps": 0
+        },
+        "LongBeachVA": {
+          "chol": 33,
+          "trestbps": 1
+        }
+      },
+      "feature_ranges": {
+        "age": [
+          28.0,
+          77.0
+        ],
+        "sex": [
+          0.0,
+          1.0
+        ],
+        "cp": [
+          1.0,
+          4.0
+        ],
+        "trestbps": [
+          0.0,
+          200.0
+        ],
+        "chol": [
+          0.0,
+          603.0
+        ],
+        "fbs": [
+          0.0,
+          1.0
+        ],
+        "restecg": [
+          0.0,
+          2.0
+        ],
+        "thalach": [
+          60.0,
+          202.0
+        ],
+        "exang": [
+          0.0,
+          1.0
+        ],
+        "oldpeak": [
+          -1.0,
+          6.2
+        ]
+      },
+      "target_raw_values": {
+        "0": 357,
+        "1": 204,
+        "2": 79,
+        "3": 78,
+        "4": 22
+      },
+      "n_features": 13,
+      "feature_names": [
+        "age",
+        "sex",
+        "trestbps",
+        "chol",
+        "fbs",
+        "thalach",
+        "exang",
+        "oldpeak",
+        "cp_2",
+        "cp_3",
+        "cp_4",
+        "restecg_1",
+        "restecg_2"
+      ],
+      "pandas_encoded_columns": [
+        "age",
+        "sex",
+        "trestbps",
+        "chol",
+        "fbs",
+        "thalach",
+        "exang",
+        "oldpeak",
+        "cp_2.0",
+        "cp_3.0",
+        "cp_4.0",
+        "restecg_1.0",
+        "restecg_2.0"
+      ],
+      "design_matrix_matches_flamby": true,
+      "normalisation_max_abs_diff_vs_flamby": 0.0,
+      "normalisation_fit_on": "each client's own training split only",
+      "train_test_identical_feature_rows": {
+        "Cleveland": 0,
+        "Hungary": 0,
+        "Switzerland": 0,
+        "LongBeachVA": 1
+      }
+    },
+    "totals": {
+      "train": 486,
+      "test": 254
+    },
+    "warnings": [
+      "Switzerland training split contains only positive cases (single class), so a model trained only there cannot learn a decision boundary. Its test split has 1 negative and 15 positive cases, so its ROC-AUC rests on a single negative case and is very unstable.",
+      "1 exact duplicate record(s) (features and label). Identical train/test feature rows per client: {'Cleveland': 0, 'Hungary': 0, 'Switzerland': 0, 'LongBeachVA': 1}. Kept, to preserve FLamby's official split.",
+      "Switzerland: 46 records with chol == 0 (UCI encodes some missing cholesterol as 0). Kept as in the FLamby protocol.",
+      "LongBeachVA: 33 records with chol == 0 (UCI encodes some missing cholesterol as 0). Kept as in the FLamby protocol."
+    ],
+    "passed": true,
+    "validated_at": "2026-12-18T10:04:46"
+  },
+  "isic2019": {
+    "raw_path": "data/raw/isic2019",
+    "processed_path": "data/processed/isic2019",
+    "checks": {
+      "raw_file_extensions": {
+        ".txt": 2,
+        ".jpg": 25331
+      },
+      "raw_image_files": 25331,
+      "ground_truth_rows": 25331,
+      "metadata_rows": 25331,
+      "split_rows": 23247,
+      "ground_truth_columns": [
+        "image",
+        "MEL",
+        "NV",
+        "BCC",
+        "AK",
+        "BKL",
+        "DF",
+        "VASC",
+        "SCC",
+        "UNK"
+      ],
+      "duplicate_ids": {
+        "ground_truth": 0,
+        "metadata": 0,
+        "split": 0
+      },
+      "ground_truth_ids_missing_image": 0,
+      "images_without_ground_truth": 0,
+      "ground_truth_rows_not_one_hot": 0,
+      "ground_truth_class_counts": {
+        "MEL": 4522,
+        "NV": 12875,
+        "BCC": 3323,
+        "AK": 867,
+        "BKL": 2624,
+        "DF": 239,
+        "VASC": 253,
+        "SCC": 628,
+        "UNK": 0
+      },
+      "split_ids_in_ground_truth": 23247,
+      "split_target_matches_ground_truth_argmax": true,
+      "split_unk_labels": 0,
+      "n_classes": 8,
+      "split_ids_missing_raw_image": 0,
+      "metadata_rows_without_lesion_id": 2084,
+      "fl_metadata_rows": 23247,
+      "split_images_without_reproduced_centre": 0,
+      "centre_vs_metadata_dataset_crosstab": {
+        "0": {
+          "BCN_nan": 12413
+        },
+        "1": {
+          "HAM_vidir_molemax": 3954
+        },
+        "2": {
+          "HAM_vidir_modern": 3363
+        },
+        "3": {
+          "HAM_rosendahl": 2259
+        },
+        "4": {
+          "MSK4nan": 819
+        },
+        "5": {
+          "HAM_vienna_dias": 439
+        }
+      },
+      "centre_mapping_one_to_one": true,
+      "centre_names": {
+        "0": "BCN_nan",
+        "1": "HAM_vidir_molemax",
+        "2": "HAM_vidir_modern",
+        "3": "HAM_rosendahl",
+        "4": "MSK4nan",
+        "5": "HAM_vienna_dias"
+      },
+      "fl_images_not_in_split": 0,
+      "lesions_total": 11847,
+      "lesions_with_multiple_images": 5059,
+      "lesions_in_both_train_and_test": 2302,
+      "test_images_sharing_lesion_with_train": 3066,
+      "raw_unreadable_images": [],
+      "raw_image_modes": {
+        "RGB": 23247
+      },
+      "raw_image_size_top10": {
+        "1024x1024": 12413,
+        "600x450": 10015,
+        "1024x680": 676,
+        "1024x685": 125,
+        "1024x682": 15,
+        "1007x704": 1,
+        "639x602": 1,
+        "1017x717": 1
+      },
+      "raw_distinct_sizes": 8,
+      "raw_exact_duplicate_files": 98,
+      "raw_exact_duplicate_examples": [
+        "ISIC_0061121",
+        "ISIC_0062368",
+        "ISIC_0071101",
+        "ISIC_0067341",
+        "ISIC_0053738",
+        "ISIC_0073198",
+        "ISIC_0064285",
+        "ISIC_0054986",
+        "ISIC_0064670",
+        "ISIC_0066220"
+      ],
+      "preprocessed_missing": 0,
+      "preprocessed_unreadable": 0,
+      "preprocessed_shorter_side_counts": {
+        "224": 23247
+      }
+    },
+    "clients": {
+      "0": {
+        "name": "BCN_nan",
+        "train": {
+          "n": 9930,
+          "matches_reference": true,
+          "class_counts": {
+            "MEL": 2279,
+            "NV": 3363,
+            "BCC": 2245,
+            "AK": 606,
+            "BKL": 923,
+            "DF": 97,
+            "VASC": 87,
+            "SCC": 330
+          }
+        },
+        "test": {
+          "n": 2483,
+          "matches_reference": true,
+          "class_counts": {
+            "MEL": 578,
+            "NV": 843,
+            "BCC": 564,
+            "AK": 131,
+            "BKL": 215,
+            "DF": 27,
+            "VASC": 24,
+            "SCC": 101
+          }
+        }
+      },
+      "1": {
+        "name": "HAM_vidir_molemax",
+        "train": {
+          "n": 3163,
+          "matches_reference": true,
+          "class_counts": {
+            "MEL": 20,
+            "NV": 2977,
+            "BCC": 2,
+            "AK": 0,
+            "BKL": 96,
+            "DF": 23,
+            "VASC": 45,
+            "SCC": 0
+          }
+        },
+        "test": {
+          "n": 791,
+          "matches_reference": true,
+          "class_counts": {
+            "MEL": 4,
+            "NV": 743,
+            "BCC": 0,
+            "AK": 0,
+            "BKL": 28,
+            "DF": 7,
+            "VASC": 9,
+            "SCC": 0
+          }
+        }
+      },
+      "2": {
+        "name": "HAM_vidir_modern",
+        "train": {
+          "n": 2691,
+          "matches_reference": true,
+          "class_counts": {
+            "MEL": 533,
+            "NV": 1470,
+            "BCC": 174,
+            "AK": 20,
+            "BKL": 379,
+            "DF": 40,
+            "VASC": 64,
+            "SCC": 11
+          }
+        },
+        "test": {
+          "n": 672,
+          "matches_reference": true,
+          "class_counts": {
+            "MEL": 147,
+            "NV": 362,
+            "BCC": 37,
+            "AK": 1,
+            "BKL": 96,
+            "DF": 11,
+            "VASC": 18,
+            "SCC": 0
+          }
+        }
+      },
+      "3": {
+        "name": "HAM_rosendahl",
+        "train": {
+          "n": 1807,
+          "matches_reference": true,
+          "class_counts": {
+            "MEL": 276,
+            "NV": 649,
+            "BCC": 223,
+            "AK": 86,
+            "BKL": 406,
+            "DF": 20,
+            "VASC": 3,
+            "SCC": 144
+          }
+        },
+        "test": {
+          "n": 452,
+          "matches_reference": true,
+          "class_counts": {
+            "MEL": 66,
+            "NV": 154,
+            "BCC": 73,
+            "AK": 23,
+            "BKL": 84,
+            "DF": 10,
+            "VASC": 0,
+            "SCC": 42
+          }
+        }
+      },
+      "4": {
+        "name": "MSK4nan",
+        "train": {
+          "n": 655,
+          "matches_reference": true,
+          "class_counts": {
+            "MEL": 166,
+            "NV": 349,
+            "BCC": 0,
+            "AK": 0,
+            "BKL": 140,
+            "DF": 0,
+            "VASC": 0,
+            "SCC": 0
+          }
+        },
+        "test": {
+          "n": 164,
+          "matches_reference": true,
+          "class_counts": {
+            "MEL": 49,
+            "NV": 66,
+            "BCC": 0,
+            "AK": 0,
+            "BKL": 49,
+            "DF": 0,
+            "VASC": 0,
+            "SCC": 0
+          }
+        }
+      },
+      "5": {
+        "name": "HAM_vienna_dias",
+        "train": {
+          "n": 351,
+          "matches_reference": true,
+          "class_counts": {
+            "MEL": 58,
+            "NV": 276,
+            "BCC": 5,
+            "AK": 0,
+            "BKL": 6,
+            "DF": 4,
+            "VASC": 2,
+            "SCC": 0
+          }
+        },
+        "test": {
+          "n": 88,
+          "matches_reference": true,
+          "class_counts": {
+            "MEL": 9,
+            "NV": 74,
+            "BCC": 0,
+            "AK": 0,
+            "BKL": 4,
+            "DF": 0,
+            "VASC": 1,
+            "SCC": 0
+          }
+        }
+      }
+    },
+    "warnings": [
+      "2302 lesions have images in both train and test of the official FLamby split (3066 test images). This lesion-level overlap is a property of the benchmark split. It is kept unchanged, and test scores may be optimistic because of it.",
+      "98 split images are byte-identical to another image. They are kept as in the benchmark."
+    ],
+    "totals": {
+      "train": 18597,
+      "test": 4650
+    },
+    "passed": true,
+    "preprocessing": {
+      "n_expected": 23247,
+      "n_preprocessed": 23247
+    },
+    "validated_at": "2026-12-18T10:36:16"
+  }
+}

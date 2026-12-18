@@ -1,0 +1,347 @@
+{
+  "experiment_id": "heart_disease_val-loco-Switzerland_fedprox_mu1000_s2",
+  "dataset": "Fed-HeartDisease",
+  "model": "FLamby Baseline: logistic regression, Linear(13,1)+sigmoid",
+  "loss": "BCELoss",
+  "profile": "full",
+  "config_file": "configs\\heart_config.json",
+  "eval_split": "val",
+  "method": "fedprox",
+  "mu": 1000.0,
+  "seed": 2,
+  "purpose": "mu selection (validation only)",
+  "train_clients": [
+    "Cleveland",
+    "Hungary",
+    "LongBeachVA"
+  ],
+  "hyperparameters": {
+    "optimizer": "SGD",
+    "learning_rate": 0.001,
+    "batch_size": 4,
+    "num_updates": 100,
+    "nrounds": 15,
+    "participation": "all clients every round",
+    "mu": 1000.0
+  },
+  "status": "completed",
+  "environment": {
+    "python": "3.12.4",
+    "os": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "torch": "2.16.0+cpu",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "sklearn": "1.10.0",
+    "scipy": "1.18.1",
+    "flamby_commit": "edacf54d5211520583b0133d55ac39b6fda8324b",
+    "device": "cpu",
+    "torch_threads": 8
+  },
+  "start_time": "2026-12-18T10:25:36",
+  "round_log": [
+    {
+      "round": 0,
+      "train_loss": 0.762236781500198,
+      "val_pooled_balanced_accuracy": 0.5416666666666666,
+      "val_pooled_roc_auc": 0.4654356060606061,
+      "val_pooled_loss_mean_clients": 0.7149563233057658,
+      "val_client_mean_balanced_accuracy": 0.5967042217042217,
+      "val_client_worst_balanced_accuracy": 0.4982517482517483,
+      "val_bacc_Cleveland": 0.5707070707070707,
+      "val_bacc_Hungary": 0.4982517482517483,
+      "val_bacc_LongBeachVA": 0.7211538461538461
+    },
+    {
+      "round": 1,
+      "train_loss": 0.7619122437068394,
+      "val_pooled_balanced_accuracy": 0.5416666666666666,
+      "val_pooled_roc_auc": 0.4678030303030303,
+      "val_pooled_loss_mean_clients": 0.7146687308947245,
+      "val_client_mean_balanced_accuracy": 0.5967042217042217,
+      "val_client_worst_balanced_accuracy": 0.4982517482517483,
+      "val_bacc_Cleveland": 0.5707070707070707,
+      "val_bacc_Hungary": 0.4982517482517483,
+      "val_bacc_LongBeachVA": 0.7211538461538461
+    },
+    {
+      "round": 2,
+      "train_loss": 0.7617614003983173,
+      "val_pooled_balanced_accuracy": 0.5416666666666666,
+      "val_pooled_roc_auc": 0.46827651515151514,
+      "val_pooled_loss_mean_clients": 0.7145430246988932,
+      "val_client_mean_balanced_accuracy": 0.5967042217042217,
+      "val_client_worst_balanced_accuracy": 0.4982517482517483,
+      "val_bacc_Cleveland": 0.5707070707070707,
+      "val_bacc_Hungary": 0.4982517482517483,
+      "val_bacc_LongBeachVA": 0.7211538461538461
+    },
+    {
+      "round": 3,
+      "train_loss": 0.761197139437382,
+      "val_pooled_balanced_accuracy": 0.5416666666666666,
+      "val_pooled_roc_auc": 0.46875,
+      "val_pooled_loss_mean_clients": 0.7140442927678426,
+      "val_client_mean_balanced_accuracy": 0.5967042217042217,
+      "val_client_worst_balanced_accuracy": 0.4982517482517483,
+      "val_bacc_Cleveland": 0.5707070707070707,
+      "val_bacc_Hungary": 0.4982517482517483,
+      "val_bacc_LongBeachVA": 0.7211538461538461
+    },
+    {
+      "round": 4,
+      "train_loss": 0.7608161560454212,
+      "val_pooled_balanced_accuracy": 0.5416666666666666,
+      "val_pooled_roc_auc": 0.47017045454545453,
+      "val_pooled_loss_mean_clients": 0.7136452794075012,
+      "val_client_mean_balanced_accuracy": 0.5967042217042217,
+      "val_client_worst_balanced_accuracy": 0.4982517482517483,
+      "val_bacc_Cleveland": 0.5707070707070707,
+      "val_bacc_Hungary": 0.4982517482517483,
+      "val_bacc_LongBeachVA": 0.7211538461538461
+    },
+    {
+      "round": 5,
+      "train_loss": 0.760721933383208,
+      "val_pooled_balanced_accuracy": 0.5416666666666666,
+      "val_pooled_roc_auc": 0.47017045454545453,
+      "val_pooled_loss_mean_clients": 0.713537315527598,
+      "val_client_mean_balanced_accuracy": 0.5967042217042217,
+      "val_client_worst_balanced_accuracy": 0.4982517482517483,
+      "val_bacc_Cleveland": 0.5707070707070707,
+      "val_bacc_Hungary": 0.4982517482517483,
+      "val_bacc_LongBeachVA": 0.7211538461538461
+    },
+    {
+      "round": 6,
+      "train_loss": 0.7604219491010183,
+      "val_pooled_balanced_accuracy": 0.5416666666666666,
+      "val_pooled_roc_auc": 0.47017045454545453,
+      "val_pooled_loss_mean_clients": 0.7132615049680074,
+      "val_client_mean_balanced_accuracy": 0.5967042217042217,
+      "val_client_worst_balanced_accuracy": 0.4982517482517483,
+      "val_bacc_Cleveland": 0.5707070707070707,
+      "val_bacc_Hungary": 0.4982517482517483,
+      "val_bacc_LongBeachVA": 0.7211538461538461
+    },
+    {
+      "round": 7,
+      "train_loss": 0.7602182125652229,
+      "val_pooled_balanced_accuracy": 0.5416666666666666,
+      "val_pooled_roc_auc": 0.47017045454545453,
+      "val_pooled_loss_mean_clients": 0.7131266593933105,
+      "val_client_mean_balanced_accuracy": 0.5967042217042217,
+      "val_client_worst_balanced_accuracy": 0.4982517482517483,
+      "val_bacc_Cleveland": 0.5707070707070707,
+      "val_bacc_Hungary": 0.4982517482517483,
+      "val_bacc_LongBeachVA": 0.7211538461538461
+    },
+    {
+      "round": 8,
+      "train_loss": 0.7598013584757899,
+      "val_pooled_balanced_accuracy": 0.5416666666666666,
+      "val_pooled_roc_auc": 0.47159090909090906,
+      "val_pooled_loss_mean_clients": 0.7127070426940918,
+      "val_client_mean_balanced_accuracy": 0.5967042217042217,
+      "val_client_worst_balanced_accuracy": 0.4982517482517483,
+      "val_bacc_Cleveland": 0.5707070707070707,
+      "val_bacc_Hungary": 0.4982517482517483,
+      "val_bacc_LongBeachVA": 0.7211538461538461
+    },
+    {
+      "round": 9,
+      "train_loss": 0.7595678264950658,
+      "val_pooled_balanced_accuracy": 0.5416666666666666,
+      "val_pooled_roc_auc": 0.4720643939393939,
+      "val_pooled_loss_mean_clients": 0.7125003536542257,
+      "val_client_mean_balanced_accuracy": 0.5967042217042217,
+      "val_client_worst_balanced_accuracy": 0.4982517482517483,
+      "val_bacc_Cleveland": 0.5707070707070707,
+      "val_bacc_Hungary": 0.4982517482517483,
+      "val_bacc_LongBeachVA": 0.7211538461538461
+    },
+    {
+      "round": 10,
+      "train_loss": 0.7593591318025694,
+      "val_pooled_balanced_accuracy": 0.5416666666666666,
+      "val_pooled_roc_auc": 0.4725378787878788,
+      "val_pooled_loss_mean_clients": 0.7123368183771769,
+      "val_client_mean_balanced_accuracy": 0.5967042217042217,
+      "val_client_worst_balanced_accuracy": 0.4982517482517483,
+      "val_bacc_Cleveland": 0.5707070707070707,
+      "val_bacc_Hungary": 0.4982517482517483,
+      "val_bacc_LongBeachVA": 0.7211538461538461
+    },
+    {
+      "round": 11,
+      "train_loss": 0.7591885002432289,
+      "val_pooled_balanced_accuracy": 0.5416666666666666,
+      "val_pooled_roc_auc": 0.47301136363636365,
+      "val_pooled_loss_mean_clients": 0.7122236092885336,
+      "val_client_mean_balanced_accuracy": 0.5967042217042217,
+      "val_client_worst_balanced_accuracy": 0.4982517482517483,
+      "val_bacc_Cleveland": 0.5707070707070707,
+      "val_bacc_Hungary": 0.4982517482517483,
+      "val_bacc_LongBeachVA": 0.7211538461538461
+    },
+    {
+      "round": 12,
+      "train_loss": 0.7586424416238136,
+      "val_pooled_balanced_accuracy": 0.5416666666666666,
+      "val_pooled_roc_auc": 0.47490530303030304,
+      "val_pooled_loss_mean_clients": 0.7117196917533875,
+      "val_client_mean_balanced_accuracy": 0.5967042217042217,
+      "val_client_worst_balanced_accuracy": 0.4982517482517483,
+      "val_bacc_Cleveland": 0.5707070707070707,
+      "val_bacc_Hungary": 0.4982517482517483,
+      "val_bacc_LongBeachVA": 0.7211538461538461
+    },
+    {
+      "round": 13,
+      "train_loss": 0.7583563647099903,
+      "val_pooled_balanced_accuracy": 0.5416666666666666,
+      "val_pooled_roc_auc": 0.47490530303030304,
+      "val_pooled_loss_mean_clients": 0.7114769021670023,
+      "val_client_mean_balanced_accuracy": 0.5967042217042217,
+      "val_client_worst_balanced_accuracy": 0.4982517482517483,
+      "val_bacc_Cleveland": 0.5707070707070707,
+      "val_bacc_Hungary": 0.4982517482517483,
+      "val_bacc_LongBeachVA": 0.7211538461538461
+    },
+    {
+      "round": 14,
+      "train_loss": 0.758071270945308,
+      "val_pooled_balanced_accuracy": 0.5416666666666666,
+      "val_pooled_roc_auc": 0.47679924242424243,
+      "val_pooled_loss_mean_clients": 0.7111388643582662,
+      "val_client_mean_balanced_accuracy": 0.5967042217042217,
+      "val_client_worst_balanced_accuracy": 0.4982517482517483,
+      "val_bacc_Cleveland": 0.5707070707070707,
+      "val_bacc_Hungary": 0.4982517482517483,
+      "val_bacc_LongBeachVA": 0.7211538461538461
+    },
+    {
+      "round": 15,
+      "train_loss": 0.7579072715489419,
+      "val_pooled_balanced_accuracy": 0.5416666666666666,
+      "val_pooled_roc_auc": 0.4796401515151516,
+      "val_pooled_loss_mean_clients": 0.7109468976656595,
+      "val_client_mean_balanced_accuracy": 0.5967042217042217,
+      "val_client_worst_balanced_accuracy": 0.4982517482517483,
+      "val_bacc_Cleveland": 0.5707070707070707,
+      "val_bacc_Hungary": 0.4982517482517483,
+      "val_bacc_LongBeachVA": 0.7211538461538461
+    }
+  ],
+  "per_client": {
+    "Cleveland": {
+      "n": 40,
+      "n_classes_present": 2,
+      "accuracy": 0.55,
+      "balanced_accuracy": 0.5707070707070707,
+      "precision": 0.5,
+      "recall": 0.7777777777777778,
+      "f1": 0.6086956521739131,
+      "macro_f1": 0.5396419437340154,
+      "roc_auc": 0.5429292929292929,
+      "ece": 0.14692016169428826,
+      "tn": 8,
+      "fp": 14,
+      "fn": 4,
+      "tp": 14,
+      "confusion_matrix": [
+        [
+          8,
+          14
+        ],
+        [
+          4,
+          14
+        ]
+      ],
+      "loss": 0.7192777395248413
+    },
+    "Hungary": {
+      "n": 35,
+      "n_classes_present": 2,
+      "accuracy": 0.42857142857142855,
+      "balanced_accuracy": 0.4982517482517483,
+      "precision": 0.37037037037037035,
+      "recall": 0.7692307692307693,
+      "f1": 0.5,
+      "macro_f1": 0.41666666666666663,
+      "roc_auc": 0.2902097902097902,
+      "ece": 0.34943708351680214,
+      "tn": 5,
+      "fp": 17,
+      "fn": 3,
+      "tp": 10,
+      "confusion_matrix": [
+        [
+          5,
+          17
+        ],
+        [
+          3,
+          10
+        ]
+      ],
+      "loss": 0.8053609728813171
+    },
+    "LongBeachVA": {
+      "n": 17,
+      "n_classes_present": 2,
+      "accuracy": 0.7058823529411765,
+      "balanced_accuracy": 0.7211538461538461,
+      "precision": 0.9,
+      "recall": 0.6923076923076923,
+      "f1": 0.782608695652174,
+      "macro_f1": 0.6640316205533596,
+      "roc_auc": 0.7692307692307693,
+      "ece": 0.2510823607444763,
+      "tn": 3,
+      "fp": 1,
+      "fn": 4,
+      "tp": 9,
+      "confusion_matrix": [
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          9
+        ]
+      ],
+      "loss": 0.6082019805908203
+    }
+  },
+  "pooled": {
+    "n": 92,
+    "n_classes_present": 2,
+    "accuracy": 0.532608695652174,
+    "balanced_accuracy": 0.5416666666666666,
+    "precision": 0.5076923076923077,
+    "recall": 0.75,
+    "f1": 0.6055045871559633,
+    "macro_f1": 0.516085626911315,
+    "roc_auc": 0.4796401515151516,
+    "ece": 0.17285670890756277,
+    "tn": 16,
+    "fp": 32,
+    "fn": 11,
+    "tp": 33,
+    "confusion_matrix": [
+      [
+        16,
+        32
+      ],
+      [
+        11,
+        33
+      ]
+    ]
+  },
+  "end_time": "2026-12-18T10:25:39",
+  "duration_seconds": 2.641
+}

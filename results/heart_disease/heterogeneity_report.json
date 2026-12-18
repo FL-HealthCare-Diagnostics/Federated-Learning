@@ -1,0 +1,73 @@
+{
+  "meta": {
+    "pooled_train_class_distribution": [
+      0.48148148148148145,
+      0.5185185185185185
+    ],
+    "jsd_log_base": 2,
+    "feature_measure": "SMD on pooled-train-standardised features. Secondary: unbiased MMD^2, Gaussian kernel, median-heuristic bandwidth sigma=5.0217",
+    "data": "training splits only"
+  },
+  "clients": [
+    {
+      "client_id": 0,
+      "client": "Cleveland",
+      "n_train": 199,
+      "n_negative": 108,
+      "n_positive": 91,
+      "class_distribution": "neg=0.543; pos=0.457",
+      "jsd_vs_pooled": 0.0027078803942843822,
+      "jsd_vs_rest": 0.007772101374934955,
+      "feature_mean_abs_smd": 0.21293852493713555,
+      "feature_max_abs_smd": 0.6116539516938985,
+      "feature_max_abs_smd_feature": "restecg_2",
+      "feature_mmd2_vs_pooled": 0.020688968739530855,
+      "notes": ""
+    },
+    {
+      "client_id": 1,
+      "client": "Hungary",
+      "n_train": 172,
+      "n_negative": 107,
+      "n_positive": 65,
+      "class_distribution": "neg=0.622; pos=0.378",
+      "jsd_vs_pooled": 0.014467403637611072,
+      "jsd_vs_rest": 0.034466701168864425,
+      "feature_mean_abs_smd": 0.22834686871861049,
+      "feature_max_abs_smd": 0.5664662393160967,
+      "feature_max_abs_smd_feature": "age",
+      "feature_mmd2_vs_pooled": 0.02445952114307648,
+      "notes": ""
+    },
+    {
+      "client_id": 2,
+      "client": "Switzerland",
+      "n_train": 30,
+      "n_negative": 0,
+      "n_positive": 30,
+      "class_distribution": "neg=0.000; pos=1.000",
+      "jsd_vs_pooled": 0.29676480144219763,
+      "jsd_vs_rest": 0.32178975524386466,
+      "feature_mean_abs_smd": 0.5608429124947549,
+      "feature_max_abs_smd": 2.3470764992225783,
+      "feature_max_abs_smd_feature": "chol",
+      "feature_mmd2_vs_pooled": 0.18565622208903876,
+      "notes": "single-class training data (all positive); chol recorded as 0 for every patient (missing-value code)"
+    },
+    {
+      "client_id": 3,
+      "client": "LongBeachVA",
+      "n_train": 85,
+      "n_negative": 19,
+      "n_positive": 66,
+      "class_distribution": "neg=0.224; pos=0.776",
+      "jsd_vs_pooled": 0.05350064410382423,
+      "jsd_vs_rest": 0.07654015333645374,
+      "feature_mean_abs_smd": 0.4519641190811789,
+      "feature_max_abs_smd": 0.8405508873965175,
+      "feature_max_abs_smd_feature": "restecg_1",
+      "feature_mmd2_vs_pooled": 0.07224354666622967,
+      "notes": ""
+    }
+  ]
+}

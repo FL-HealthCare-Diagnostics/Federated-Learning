@@ -1,0 +1,5 @@
+dataset,analysis,strategy,rounds_R,clients_per_round_K,transmitted_parameters_d,bytes_per_parameter_b,estimated_total_bytes,estimated_total_MB,per_client_per_round_upload_bytes,serialized_payload_bytes_measured_in_memory,estimated_total_MB_serialized_payload,local_updates_per_round,note
+Fed-HeartDisease,primary (FLamby budget),FedAvg,15,4,14,4,6720,0.00672,56,1957,0.23484,100,"estimated, not measured network traffic"
+Fed-HeartDisease,primary (FLamby budget),FedProx(mu=0.001),15,4,14,4,6720,0.00672,56,1957,0.23484,100,"estimated, not measured network traffic"
+Fed-HeartDisease,secondary (extended rounds),FedAvg,100,4,14,4,44800,0.0448,56,1957,1.5656,100,"estimated, not measured network traffic"
+Fed-HeartDisease,secondary (extended rounds),FedProx(mu=0.001),100,4,14,4,44800,0.0448,56,1957,1.5656,100,"estimated, not measured network traffic"

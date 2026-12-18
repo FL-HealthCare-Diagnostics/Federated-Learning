@@ -1,0 +1,97 @@
+{
+  "integrity": {
+    "heart": {
+      "status": "passed",
+      "time": "2026-12-18T10:04:46",
+      "duration_seconds": 11.9
+    },
+    "isic": {
+      "status": "passed",
+      "time": "2026-12-18T10:36:16",
+      "duration_seconds": 32.0
+    }
+  },
+  "heterogeneity": {
+    "heart": {
+      "status": "passed",
+      "time": "2026-12-18T10:04:55",
+      "duration_seconds": 6.6
+    }
+  },
+  "baselines": {
+    "heart": {
+      "status": "passed",
+      "time": "2026-12-18T10:10:23",
+      "duration_seconds": 74.8
+    }
+  },
+  "select_mu": {
+    "heart": {
+      "status": "passed",
+      "time": "2026-12-18T10:14:07",
+      "duration_seconds": 82.0
+    }
+  },
+  "federated": {
+    "heart": {
+      "status": "passed",
+      "time": "2026-12-18T10:19:47",
+      "duration_seconds": 318.0
+    }
+  },
+  "loco": {
+    "heart": {
+      "status": "passed",
+      "time": "2026-12-18T10:28:04",
+      "duration_seconds": 495.0
+    }
+  },
+  "evaluate": {
+    "heart": {
+      "status": "passed",
+      "time": "2026-12-18T10:28:27",
+      "duration_seconds": 1.1
+    }
+  },
+  "communication": {
+    "heart": {
+      "status": "passed",
+      "time": "2026-12-18T10:28:33",
+      "duration_seconds": 6.2
+    }
+  },
+  "compare": {
+    "heart": {
+      "status": "passed",
+      "time": "2026-12-18T10:36:39",
+      "duration_seconds": 1.2
+    }
+  },
+  "privacy": {
+    "heart": {
+      "status": "passed",
+      "time": "2026-12-18T10:28:47",
+      "duration_seconds": 8.9
+    }
+  },
+  "figures": {
+    "heart": {
+      "status": "passed",
+      "time": "2026-12-18T10:36:42",
+      "duration_seconds": 2.0
+    }
+  },
+  "sensitivity": {
+    "heart": {
+      "status": "passed",
+      "time": "2026-12-18T10:36:37",
+      "duration_seconds": 5.2
+    }
+  },
+  "features": {
+    "isic": {
+      "status": "running",
+      "time": "2026-12-18T10:36:29"
+    }
+  }
+}

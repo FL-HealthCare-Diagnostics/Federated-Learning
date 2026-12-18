@@ -1,0 +1,377 @@
+{
+  "experiment_id": "heart_disease_local_LongBeachVA_s4",
+  "dataset": "Fed-HeartDisease",
+  "model": "FLamby Baseline: logistic regression, Linear(13,1)+sigmoid",
+  "loss": "BCELoss",
+  "profile": "full",
+  "config_file": "configs\\heart_config.json",
+  "eval_split": "test",
+  "method": "local",
+  "seed": 4,
+  "train_clients": [
+    "LongBeachVA"
+  ],
+  "hyperparameters": {
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "batch_size": 4,
+    "epochs": 50
+  },
+  "status": "completed",
+  "environment": {
+    "python": "3.12.4",
+    "os": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "torch": "2.16.0+cpu",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "sklearn": "1.10.0",
+    "scipy": "1.18.1",
+    "flamby_commit": "edacf54d5211520583b0133d55ac39b6fda8324b",
+    "device": "cpu",
+    "torch_threads": 8
+  },
+  "start_time": "2026-12-18T10:10:22",
+  "n_train_samples": 85,
+  "epoch_history": [
+    {
+      "epoch": 1,
+      "train_batch_loss_mean": 0.8123794726350091
+    },
+    {
+      "epoch": 2,
+      "train_batch_loss_mean": 0.7573183476924896
+    },
+    {
+      "epoch": 3,
+      "train_batch_loss_mean": 0.7357703758911653
+    },
+    {
+      "epoch": 4,
+      "train_batch_loss_mean": 0.7340173111720518
+    },
+    {
+      "epoch": 5,
+      "train_batch_loss_mean": 0.7165674404664473
+    },
+    {
+      "epoch": 6,
+      "train_batch_loss_mean": 0.7118505916812203
+    },
+    {
+      "epoch": 7,
+      "train_batch_loss_mean": 0.7111332226883281
+    },
+    {
+      "epoch": 8,
+      "train_batch_loss_mean": 0.6988086537881331
+    },
+    {
+      "epoch": 9,
+      "train_batch_loss_mean": 0.6778095337477598
+    },
+    {
+      "epoch": 10,
+      "train_batch_loss_mean": 0.6805003407326612
+    },
+    {
+      "epoch": 11,
+      "train_batch_loss_mean": 0.6630546599626541
+    },
+    {
+      "epoch": 12,
+      "train_batch_loss_mean": 0.6613514220172708
+    },
+    {
+      "epoch": 13,
+      "train_batch_loss_mean": 0.6369193115017631
+    },
+    {
+      "epoch": 14,
+      "train_batch_loss_mean": 0.6407065039331262
+    },
+    {
+      "epoch": 15,
+      "train_batch_loss_mean": 0.6432724418965253
+    },
+    {
+      "epoch": 16,
+      "train_batch_loss_mean": 0.6260336217555132
+    },
+    {
+      "epoch": 17,
+      "train_batch_loss_mean": 0.6087224632501602
+    },
+    {
+      "epoch": 18,
+      "train_batch_loss_mean": 0.6086745763366873
+    },
+    {
+      "epoch": 19,
+      "train_batch_loss_mean": 0.6194141195579008
+    },
+    {
+      "epoch": 20,
+      "train_batch_loss_mean": 0.5930260812694376
+    },
+    {
+      "epoch": 21,
+      "train_batch_loss_mean": 0.5832494632764296
+    },
+    {
+      "epoch": 22,
+      "train_batch_loss_mean": 0.6031423766504634
+    },
+    {
+      "epoch": 23,
+      "train_batch_loss_mean": 0.5898879861289804
+    },
+    {
+      "epoch": 24,
+      "train_batch_loss_mean": 0.5678937787359412
+    },
+    {
+      "epoch": 25,
+      "train_batch_loss_mean": 0.5686271881515329
+    },
+    {
+      "epoch": 26,
+      "train_batch_loss_mean": 0.591971599242904
+    },
+    {
+      "epoch": 27,
+      "train_batch_loss_mean": 0.5723779770460996
+    },
+    {
+      "epoch": 28,
+      "train_batch_loss_mean": 0.5519350591030988
+    },
+    {
+      "epoch": 29,
+      "train_batch_loss_mean": 0.5668867853554812
+    },
+    {
+      "epoch": 30,
+      "train_batch_loss_mean": 0.545383324677294
+    },
+    {
+      "epoch": 31,
+      "train_batch_loss_mean": 0.5423509194092317
+    },
+    {
+      "epoch": 32,
+      "train_batch_loss_mean": 0.5531322671608492
+    },
+    {
+      "epoch": 33,
+      "train_batch_loss_mean": 0.5467494306239215
+    },
+    {
+      "epoch": 34,
+      "train_batch_loss_mean": 0.5323731750249863
+    },
+    {
+      "epoch": 35,
+      "train_batch_loss_mean": 0.5405789153142408
+    },
+    {
+      "epoch": 36,
+      "train_batch_loss_mean": 0.5286239019849084
+    },
+    {
+      "epoch": 37,
+      "train_batch_loss_mean": 0.5215209722518921
+    },
+    {
+      "epoch": 38,
+      "train_batch_loss_mean": 0.5158896574919875
+    },
+    {
+      "epoch": 39,
+      "train_batch_loss_mean": 0.5290759856050665
+    },
+    {
+      "epoch": 40,
+      "train_batch_loss_mean": 0.5293840942057696
+    },
+    {
+      "epoch": 41,
+      "train_batch_loss_mean": 0.5266342515295203
+    },
+    {
+      "epoch": 42,
+      "train_batch_loss_mean": 0.5137728561054576
+    },
+    {
+      "epoch": 43,
+      "train_batch_loss_mean": 0.5036900483749129
+    },
+    {
+      "epoch": 44,
+      "train_batch_loss_mean": 0.5165941593321887
+    },
+    {
+      "epoch": 45,
+      "train_batch_loss_mean": 0.5050531273538416
+    },
+    {
+      "epoch": 46,
+      "train_batch_loss_mean": 0.4940706193447113
+    },
+    {
+      "epoch": 47,
+      "train_batch_loss_mean": 0.5003803054040129
+    },
+    {
+      "epoch": 48,
+      "train_batch_loss_mean": 0.4965876056389375
+    },
+    {
+      "epoch": 49,
+      "train_batch_loss_mean": 0.5184569453651254
+    },
+    {
+      "epoch": 50,
+      "train_batch_loss_mean": 0.4958549060604789
+    }
+  ],
+  "per_client": {
+    "Cleveland": {
+      "n": 104,
+      "n_classes_present": 2,
+      "accuracy": 0.5769230769230769,
+      "balanced_accuracy": 0.6056547619047619,
+      "precision": 0.5222222222222223,
+      "recall": 0.9791666666666666,
+      "f1": 0.6811594202898551,
+      "macro_f1": 0.5262939958592132,
+      "roc_auc": 0.8147321428571429,
+      "ece": 0.1382562798949388,
+      "tn": 13,
+      "fp": 43,
+      "fn": 1,
+      "tp": 47,
+      "confusion_matrix": [
+        [
+          13,
+          43
+        ],
+        [
+          1,
+          47
+        ]
+      ],
+      "loss": 0.6496427059173584
+    },
+    "Hungary": {
+      "n": 89,
+      "n_classes_present": 2,
+      "accuracy": 0.48314606741573035,
+      "balanced_accuracy": 0.5706168831168831,
+      "precision": 0.410958904109589,
+      "recall": 0.9090909090909091,
+      "f1": 0.5660377358490566,
+      "macro_f1": 0.4635744234800838,
+      "roc_auc": 0.7873376623376623,
+      "ece": 0.1835407849108235,
+      "tn": 13,
+      "fp": 43,
+      "fn": 3,
+      "tp": 30,
+      "confusion_matrix": [
+        [
+          13,
+          43
+        ],
+        [
+          3,
+          30
+        ]
+      ],
+      "loss": 0.7074573636054993
+    },
+    "Switzerland": {
+      "n": 16,
+      "n_classes_present": 2,
+      "accuracy": 0.875,
+      "balanced_accuracy": 0.4666666666666667,
+      "precision": 0.9333333333333333,
+      "recall": 0.9333333333333333,
+      "f1": 0.9333333333333333,
+      "macro_f1": 0.4666666666666667,
+      "roc_auc": 0.8,
+      "ece": 0.27995630726218224,
+      "tn": 0,
+      "fp": 1,
+      "fn": 1,
+      "tp": 14,
+      "confusion_matrix": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          14
+        ]
+      ],
+      "loss": 0.42822328209877014
+    },
+    "LongBeachVA": {
+      "n": 45,
+      "n_classes_present": 2,
+      "accuracy": 0.6666666666666666,
+      "balanced_accuracy": 0.5357142857142857,
+      "precision": 0.7941176470588235,
+      "recall": 0.7714285714285715,
+      "f1": 0.782608695652174,
+      "macro_f1": 0.5341614906832298,
+      "roc_auc": 0.6342857142857143,
+      "ece": 0.06164570252100625,
+      "tn": 3,
+      "fp": 7,
+      "fn": 8,
+      "tp": 27,
+      "confusion_matrix": [
+        [
+          3,
+          7
+        ],
+        [
+          8,
+          27
+        ]
+      ],
+      "loss": 0.6020084023475647
+    }
+  },
+  "pooled": {
+    "n": 254,
+    "n_classes_present": 2,
+    "accuracy": 0.5787401574803149,
+    "balanced_accuracy": 0.5682678582511016,
+    "precision": 0.5566037735849056,
+    "recall": 0.9007633587786259,
+    "f1": 0.6880466472303207,
+    "macro_f1": 0.5197808993727361,
+    "roc_auc": 0.7456091354806677,
+    "ece": 0.1007080195456978,
+    "tn": 29,
+    "fp": 94,
+    "fn": 13,
+    "tp": 118,
+    "confusion_matrix": [
+      [
+        29,
+        94
+      ],
+      [
+        13,
+        118
+      ]
+    ]
+  },
+  "checkpoint": "checkpoints\\heart_disease\\heart_disease_local_LongBeachVA_s4.pt",
+  "end_time": "2026-12-18T10:10:23",
+  "duration_seconds": 0.6
+}

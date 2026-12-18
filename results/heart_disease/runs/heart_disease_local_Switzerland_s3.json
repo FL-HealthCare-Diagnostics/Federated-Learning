@@ -1,0 +1,377 @@
+{
+  "experiment_id": "heart_disease_local_Switzerland_s3",
+  "dataset": "Fed-HeartDisease",
+  "model": "FLamby Baseline: logistic regression, Linear(13,1)+sigmoid",
+  "loss": "BCELoss",
+  "profile": "full",
+  "config_file": "configs\\heart_config.json",
+  "eval_split": "test",
+  "method": "local",
+  "seed": 3,
+  "train_clients": [
+    "Switzerland"
+  ],
+  "hyperparameters": {
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "batch_size": 4,
+    "epochs": 50
+  },
+  "status": "completed",
+  "environment": {
+    "python": "3.12.4",
+    "os": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "torch": "2.16.0+cpu",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "sklearn": "1.10.0",
+    "scipy": "1.18.1",
+    "flamby_commit": "edacf54d5211520583b0133d55ac39b6fda8324b",
+    "device": "cpu",
+    "torch_threads": 8
+  },
+  "start_time": "2026-12-18T10:10:05",
+  "n_train_samples": 30,
+  "epoch_history": [
+    {
+      "epoch": 1,
+      "train_batch_loss_mean": 0.7918144688010216
+    },
+    {
+      "epoch": 2,
+      "train_batch_loss_mean": 0.7379838898777962
+    },
+    {
+      "epoch": 3,
+      "train_batch_loss_mean": 0.740396074950695
+    },
+    {
+      "epoch": 4,
+      "train_batch_loss_mean": 0.7441913932561874
+    },
+    {
+      "epoch": 5,
+      "train_batch_loss_mean": 0.7388586327433586
+    },
+    {
+      "epoch": 6,
+      "train_batch_loss_mean": 0.7388608381152153
+    },
+    {
+      "epoch": 7,
+      "train_batch_loss_mean": 0.71080681681633
+    },
+    {
+      "epoch": 8,
+      "train_batch_loss_mean": 0.7490779682993889
+    },
+    {
+      "epoch": 9,
+      "train_batch_loss_mean": 0.7131146863102913
+    },
+    {
+      "epoch": 10,
+      "train_batch_loss_mean": 0.7106472104787827
+    },
+    {
+      "epoch": 11,
+      "train_batch_loss_mean": 0.6986405551433563
+    },
+    {
+      "epoch": 12,
+      "train_batch_loss_mean": 0.7164291217923164
+    },
+    {
+      "epoch": 13,
+      "train_batch_loss_mean": 0.6849254220724106
+    },
+    {
+      "epoch": 14,
+      "train_batch_loss_mean": 0.6955283544957638
+    },
+    {
+      "epoch": 15,
+      "train_batch_loss_mean": 0.690843865275383
+    },
+    {
+      "epoch": 16,
+      "train_batch_loss_mean": 0.6965688914060593
+    },
+    {
+      "epoch": 17,
+      "train_batch_loss_mean": 0.6785498708486557
+    },
+    {
+      "epoch": 18,
+      "train_batch_loss_mean": 0.7110719494521618
+    },
+    {
+      "epoch": 19,
+      "train_batch_loss_mean": 0.6781472340226173
+    },
+    {
+      "epoch": 20,
+      "train_batch_loss_mean": 0.69233088940382
+    },
+    {
+      "epoch": 21,
+      "train_batch_loss_mean": 0.6678762696683407
+    },
+    {
+      "epoch": 22,
+      "train_batch_loss_mean": 0.6663385257124901
+    },
+    {
+      "epoch": 23,
+      "train_batch_loss_mean": 0.6713996380567551
+    },
+    {
+      "epoch": 24,
+      "train_batch_loss_mean": 0.6761843003332615
+    },
+    {
+      "epoch": 25,
+      "train_batch_loss_mean": 0.641504317522049
+    },
+    {
+      "epoch": 26,
+      "train_batch_loss_mean": 0.6375279724597931
+    },
+    {
+      "epoch": 27,
+      "train_batch_loss_mean": 0.6322501040995121
+    },
+    {
+      "epoch": 28,
+      "train_batch_loss_mean": 0.6439623758196831
+    },
+    {
+      "epoch": 29,
+      "train_batch_loss_mean": 0.6629153788089752
+    },
+    {
+      "epoch": 30,
+      "train_batch_loss_mean": 0.628665991127491
+    },
+    {
+      "epoch": 31,
+      "train_batch_loss_mean": 0.6159106530249119
+    },
+    {
+      "epoch": 32,
+      "train_batch_loss_mean": 0.6100745387375355
+    },
+    {
+      "epoch": 33,
+      "train_batch_loss_mean": 0.6068186089396477
+    },
+    {
+      "epoch": 34,
+      "train_batch_loss_mean": 0.6419990882277489
+    },
+    {
+      "epoch": 35,
+      "train_batch_loss_mean": 0.6193322241306305
+    },
+    {
+      "epoch": 36,
+      "train_batch_loss_mean": 0.6114328131079674
+    },
+    {
+      "epoch": 37,
+      "train_batch_loss_mean": 0.5975624769926071
+    },
+    {
+      "epoch": 38,
+      "train_batch_loss_mean": 0.5932928994297981
+    },
+    {
+      "epoch": 39,
+      "train_batch_loss_mean": 0.5993701815605164
+    },
+    {
+      "epoch": 40,
+      "train_batch_loss_mean": 0.5893105939030647
+    },
+    {
+      "epoch": 41,
+      "train_batch_loss_mean": 0.585487924516201
+    },
+    {
+      "epoch": 42,
+      "train_batch_loss_mean": 0.5839307941496372
+    },
+    {
+      "epoch": 43,
+      "train_batch_loss_mean": 0.5818686001002789
+    },
+    {
+      "epoch": 44,
+      "train_batch_loss_mean": 0.576088834553957
+    },
+    {
+      "epoch": 45,
+      "train_batch_loss_mean": 0.5705609247088432
+    },
+    {
+      "epoch": 46,
+      "train_batch_loss_mean": 0.5741464383900166
+    },
+    {
+      "epoch": 47,
+      "train_batch_loss_mean": 0.5668844431638718
+    },
+    {
+      "epoch": 48,
+      "train_batch_loss_mean": 0.568033155053854
+    },
+    {
+      "epoch": 49,
+      "train_batch_loss_mean": 0.5761871039867401
+    },
+    {
+      "epoch": 50,
+      "train_batch_loss_mean": 0.5561740398406982
+    }
+  ],
+  "per_client": {
+    "Cleveland": {
+      "n": 104,
+      "n_classes_present": 2,
+      "accuracy": 0.5576923076923077,
+      "balanced_accuracy": 0.5818452380952381,
+      "precision": 0.5119047619047619,
+      "recall": 0.8958333333333334,
+      "f1": 0.6515151515151515,
+      "macro_f1": 0.5231259968102073,
+      "roc_auc": 0.6350446428571429,
+      "ece": 0.07402652974885242,
+      "tn": 15,
+      "fp": 41,
+      "fn": 5,
+      "tp": 43,
+      "confusion_matrix": [
+        [
+          15,
+          41
+        ],
+        [
+          5,
+          43
+        ]
+      ],
+      "loss": 0.7132259011268616
+    },
+    "Hungary": {
+      "n": 89,
+      "n_classes_present": 2,
+      "accuracy": 0.5168539325842697,
+      "balanced_accuracy": 0.5787337662337663,
+      "precision": 0.421875,
+      "recall": 0.8181818181818182,
+      "f1": 0.5567010309278351,
+      "macro_f1": 0.5129184166984855,
+      "roc_auc": 0.6482683982683983,
+      "ece": 0.13219746126887502,
+      "tn": 19,
+      "fp": 37,
+      "fn": 6,
+      "tp": 27,
+      "confusion_matrix": [
+        [
+          19,
+          37
+        ],
+        [
+          6,
+          27
+        ]
+      ],
+      "loss": 0.7224184274673462
+    },
+    "Switzerland": {
+      "n": 16,
+      "n_classes_present": 2,
+      "accuracy": 0.8125,
+      "balanced_accuracy": 0.43333333333333335,
+      "precision": 0.9285714285714286,
+      "recall": 0.8666666666666667,
+      "f1": 0.896551724137931,
+      "macro_f1": 0.4482758620689655,
+      "roc_auc": 0.4666666666666667,
+      "ece": 0.2759976414963603,
+      "tn": 0,
+      "fp": 1,
+      "fn": 2,
+      "tp": 13,
+      "confusion_matrix": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          13
+        ]
+      ],
+      "loss": 0.5986725687980652
+    },
+    "LongBeachVA": {
+      "n": 45,
+      "n_classes_present": 2,
+      "accuracy": 0.7111111111111111,
+      "balanced_accuracy": 0.6000000000000001,
+      "precision": 0.8235294117647058,
+      "recall": 0.8,
+      "f1": 0.8115942028985508,
+      "macro_f1": 0.5962732919254659,
+      "roc_auc": 0.4942857142857143,
+      "ece": 0.12631847196155122,
+      "tn": 4,
+      "fp": 6,
+      "fn": 7,
+      "tp": 28,
+      "confusion_matrix": [
+        [
+          4,
+          6
+        ],
+        [
+          7,
+          28
+        ]
+      ],
+      "loss": 0.6553214192390442
+    }
+  },
+  "pooled": {
+    "n": 254,
+    "n_classes_present": 2,
+    "accuracy": 0.5866141732283464,
+    "balanced_accuracy": 0.5781356668528517,
+    "precision": 0.5663265306122449,
+    "recall": 0.8473282442748091,
+    "f1": 0.6788990825688074,
+    "macro_f1": 0.5493942926656191,
+    "roc_auc": 0.6021845714640354,
+    "ece": 0.07419038141571628,
+    "tn": 38,
+    "fp": 85,
+    "fn": 20,
+    "tp": 111,
+    "confusion_matrix": [
+      [
+        38,
+        85
+      ],
+      [
+        20,
+        111
+      ]
+    ]
+  },
+  "checkpoint": "checkpoints\\heart_disease\\heart_disease_local_Switzerland_s3.pt",
+  "end_time": "2026-12-18T10:10:06",
+  "duration_seconds": 0.379
+}
