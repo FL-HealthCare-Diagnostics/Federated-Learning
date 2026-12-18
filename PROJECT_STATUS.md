@@ -1,38 +1,45 @@
 # PROJECT_STATUS
 
-_Last updated: 2026-12-18_
+_Last updated: 2026-12-18 (session 2)_
 
 ## Current phase
-Stage A, environment and data acquisition. Everything that does not depend on the methodology is done or in progress.
-
-## BLOCKER: master specification missing
-`MASTER_IMPLEMENTATION_PROMPT.md` was not found in the workspace or anywhere on C:\Users\myagn or D:\.
-It defines Phases 0 to 11, the models, the algorithms beyond FedAvg and FedProx, the hyperparameters, the seeds,
-the heterogeneity measures and the deliverables. Work that depends on it (Stage C onward) is on hold until the
-user supplies the file or approves a fallback protocol.
+Fed-HeartDisease has completed every phase (0-11). Fed-ISIC2019 has passed Phase 3. Frozen-backbone feature
+extraction is running in the background (log: `logs/isic_features.log`). After it finishes, the ISIC phases
+4-10 run with the same code.
 
 ## Completed (verified)
-- Workspace structure created and `git init` run.
-- `.venv`: Python 3.12.4, torch 2.16.0+cpu, torchvision, numpy 2.5.5, pandas, scikit-learn, scipy, matplotlib, seaborn,
-  albumentations, efficientnet-pytorch and pytest. All imports pass.
-- FLamby cloned at commit edacf54 and installed `--no-deps -e`. One NumPy-2 fix is logged in `docs/flamby_modifications.md`.
-- Fed-HeartDisease: 4 UCI files downloaded, all MD5s match FLamby's published hashes, manifest written.
-  The FLamby loader reports 740 samples. Train per centre: [199, 172, 30, 85]. Test per centre: [104, 89, 16, 45].
+- **Phases 0-2:**
+  - Environment: Python 3.12.4 `.venv`, torch 2.16.0+cpu, albumentations 1.3.1, FLamby edacf54.
+    Pins are in requirements.txt and requirements.lock.txt.
+  - Hardware: i5-1335U, 7.7 GB RAM, CPU only.
+- **Phase 3:**
+  - Heart: 740 records, train [199, 172, 30, 85], test [104, 89, 16, 45]. Passed with 4 warnings.
+  - ISIC: 25,331 raw images; split of 23,247; train [9930, 3163, 2691, 1807, 655, 351],
+    test [2483, 791, 672, 452, 164, 88]. Centres reproduced one-to-one. Passed with 2 warnings
+    (lesion overlap and 98 duplicate files).
+  - Report: `results/data_integrity_report.json`.
+- **Heart Phases 4-10:** heterogeneity, baselines (5 seeds), μ selection (selected μ = 0.001; validation scores are
+  flat for μ ≤ 0.1), FedAvg/FedProx with 5 seeds plus extended 100 rounds, LOCO, post-hoc μ sensitivity,
+  evaluation tables, communication cost, convergence, statistics, membership inference, figures.
+- **Tests:** 19 pass and 1 skips until ISIC features exist (`python -m pytest tests -q`). The smoke pipeline passes.
 
 ## In progress
-- ISIC 2019 download and extraction (9.77 GB zip, resumable). Log: `logs/download_isic2019.log`.
+- `main.py features --dataset isic`: views train_clean, test and train_aug_00..09, at about 30 img/s (about 2 h).
 
 ## Pending
-- ISIC preprocessing (FLamby color constancy and resize), building `ISIC_2019_Training_Metadata_FL.csv`, loader validation (expect 23,247 images over 6 centres).
-- Stages B to H, once the spec is available.
+- ISIC stages: heterogeneity, baselines, select_mu, federated, loco, sensitivity, evaluate, communication,
+  compare, privacy, figures.
+- `docs/final_report.md` covering both datasets. Final git commit.
 
-## Environment differences from the specification
-- RAM is 7.7 GB, not 16 GB. CPU is an i5-1335U, not an i5-1135G7.
-- Old dataset folders under C:\Users\venki\... do not exist, so all data was downloaded fresh.
-
-## Failed tasks
+## Blockers
 None.
 
-## Next action and resume command
-If the ISIC download was interrupted, rerun it. It resumes from the `.part` file:
-`.\.venv\Scripts\python.exe -u scripts\download_isic2019.py *> logs\download_isic2019.log`
+## Failed tasks
+None outstanding. All errors were resolved; see `docs/error_log.md`.
+
+## Resume commands
+Check first that no `main.py` process is running:
+`Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Select ProcessId,CommandLine`
+- If features are incomplete, run `.\.venv\Scripts\python.exe -u main.py features --dataset isic *> logs\isic_features.log`.
+  It resumes from the `.progress.json` files.
+- Then run `.\scripts\run_pipeline.ps1 -Dataset isic`. It skips stages that already passed and completed runs.

@@ -1,0 +1,46 @@
+=== Fed-HeartDisease: FedAvg (a) vs FedProx mu=0.001 (b), paired by seed (n=1) ===
+mu was selected on validation data held out from the training sets (see results/heart_disease/fedprox_selected_mu.json). Test data was not used for any selection.
+
+Balanced accuracy (pooled test): not computable (fewer than 2 pairs)
+Macro F1 (pooled test): not computable (fewer than 2 pairs)
+ROC-AUC (pooled test): not computable (fewer than 2 pairs)
+ECE (pooled test): not computable (fewer than 2 pairs)
+Mean client balanced accuracy: not computable (fewer than 2 pairs)
+Std of client balanced accuracy (lower = more uniform): not computable (fewer than 2 pairs)
+Worst-client balanced accuracy: not computable (fewer than 2 pairs)
+Worst-client ROC-AUC (clients with defined AUC): not computable (fewer than 2 pairs)
+Run time incl. per-round evaluation (s): not computable (fewer than 2 pairs)
+
+--- Context: Pooled (a) vs FedAvg (b), paired by seed (same initial weights) ---
+Balanced accuracy (pooled test): not computable (fewer than 2 pairs)
+Macro F1 (pooled test): not computable (fewer than 2 pairs)
+ROC-AUC (pooled test): not computable (fewer than 2 pairs)
+ECE (pooled test): not computable (fewer than 2 pairs)
+Mean client balanced accuracy: not computable (fewer than 2 pairs)
+Std of client balanced accuracy (lower = more uniform): not computable (fewer than 2 pairs)
+Worst-client balanced accuracy: not computable (fewer than 2 pairs)
+
+--- Secondary (pre-specified): extended training, R=3 rounds, paired by seed (n=1) ---
+Balanced accuracy (pooled test): not computable (fewer than 2 pairs)
+Macro F1 (pooled test): not computable (fewer than 2 pairs)
+ROC-AUC (pooled test): not computable (fewer than 2 pairs)
+ECE (pooled test): not computable (fewer than 2 pairs)
+Mean client balanced accuracy: not computable (fewer than 2 pairs)
+Std of client balanced accuracy (lower = more uniform): not computable (fewer than 2 pairs)
+Worst-client balanced accuracy: not computable (fewer than 2 pairs)
+Worst-client ROC-AUC (clients with defined AUC): not computable (fewer than 2 pairs)
+   Extended-round values (FedAvg / FedProx means): pooled_balanced_accuracy: 0.516 / 0.516; pooled_macro_f1: 0.506 / 0.506; pooled_roc_auc: 0.519 / 0.519
+
+--- Unseen-client generalisation (leave-one-client-out), paired by (held-out client, seed) ---
+held-out balanced accuracy, fedavg (a) vs fedprox (b): a=0.4482±0.1880, b=0.4482±0.1880, diff(b-a)=+0.0000 (identical in every pair to within 1e-6; no test)
+held-out balanced accuracy, pooled (a) vs fedavg (b): a=0.6516±0.0595, b=0.4482±0.1880, diff(b-a)=-0.2034 [95% CI -0.5893, +0.1825], paired t=-1.677 p=0.1921, Wilcoxon W=0.0 p=0.1250, n=4
+   Per held-out client (mean over seeds, balanced accuracy):
+     method           fedavg  fedprox  pooled
+     held_out_client                         
+     Cleveland         0.533    0.533   0.601
+     Hungary           0.536    0.536   0.615
+     LongBeachVA       0.557    0.557   0.657
+     Switzerland       0.167    0.167   0.733
+   Note: LOCO pairs within a held-out client share that client's test set, so the pairs are not independent across seeds. Treat these p-values as descriptive.
+
+Interpretation guidance: a difference is called significant only if p < 0.05. Even then, with 5 seeds the evidence is weak, and seed-to-seed variance reflects training randomness only. It says nothing about variance across new hospitals or datasets. A non-significant result means no difference was detected at this power, not that the methods are equivalent. Practical significance is judged separately: a difference below 0.01 in a 0-1 metric is negligible even when p < 0.05 (for example, differences of order 1e-6 caused by a tiny mu).

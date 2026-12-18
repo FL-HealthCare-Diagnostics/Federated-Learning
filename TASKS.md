@@ -1,29 +1,58 @@
-# TASKS
+# TASKS: checklist mapped to MASTER_IMPLEMENTATION_PROMPT.md phases
 
-Provisional checklist based on the automation prompt. The phase-by-phase list from
-`MASTER_IMPLEMENTATION_PROMPT.md` (Phases 0 to 11) is merged in once that file is available.
+Legend: [x] done and verified, [~] in progress, [ ] pending. H = Fed-HeartDisease, I = Fed-ISIC2019.
 
-## Stage A: Environment and data
-- [x] Inspect hardware, OS, Python, disk
-- [x] Project structure and git init
-- [x] .venv with CPU PyTorch and dependencies
-- [x] FLamby clone (edacf54), install, import check
-- [x] Heart download script with MD5/SHA-256 and manifest
-- [x] Fed-HeartDisease loader validated (740 samples, 4 centres)
-- [ ] ISIC 2019 download, verification, extraction
-- [ ] ISIC preprocessing (FLamby resize and color constancy) and FL metadata CSV
-- [ ] Fed-ISIC2019 loader validated (23,247 images, 6 centres, 8 classes)
-- [ ] Dependency lock (`requirements.lock.txt`)
+## Phase 0: Environment and dataset inspection
+- [x] Python, OS, CPU, RAM, disk checked (i5-1335U, 7.7 GB, CPU only)
+- [x] Old dataset paths checked (absent), so data downloaded fresh from official sources
+- [x] Installation approach chosen: venv rather than Conda; FLamby installed `--no-deps` with pinned compatible versions
 
-## Stage B: Dataset preparation and validation
-- [ ] Client assignment and train/test split checks against FLamby
-- [ ] Missing values, duplicates, leakage, unreadable images
-- [ ] Dataset statistics (CSV/JSON)
+## Phase 1: Project folders
+- [x] Structure following the spec (src/common, heart_disease, isic2019, evaluation, visualization; results/*; configs JSON; main.py)
+- [x] git repository, .gitignore (no data, venv, checkpoints or credentials)
 
-## Stage C: Heterogeneity analysis (measures per spec)
-## Stage D: Baselines (local-only per centre, pooled/centralized)
-## Stage E: FedAvg, FedProx, other algorithms in the spec, with checkpoint and resume
-## Stage F: Experiments (smoke, dev, full configs; seeds per spec)
-## Stage G: Evaluation metrics
-## Stage H: Figures, tables, reports, final completion report
-## Cross-cutting: tests, orchestration script, reproducibility records
+## Phase 2: Environment
+- [x] CPU PyTorch check (CUDA False, as expected)
+- [x] Core imports; FLamby API inspected; Windows-compatible fixes recorded (docs/flamby_modifications.md)
+
+## Phase 3: Data integrity and preprocessing
+- [x] H: records, features, target, missing values, duplicates, dtypes, class distribution, centres, split, scaling
+- [x] H: training-only per-client standardisation (matches FLamby exactly)
+- [x] I: image count, ground truth, IDs, missing or duplicate IDs, corrupted images, labels, classes, centre metadata, split, dimensions, extensions
+- [x] I: FLamby resize and colour constancy; train augmentation; no test augmentation
+- [x] results/data_integrity_report.json (both passed)
+
+## Phase 4: Heterogeneity
+- [x] H: label JSD, feature SMD and MMD; heterogeneity_report.csv; heart_heterogeneity.png
+- [ ] I: label JSD, embedding MMD; heterogeneity_report.csv; isic_heterogeneity.png
+
+## Phase 5: Baselines
+- [x] H: pooled, local, cross-client (5 seeds); baseline_results.csv
+- [~] I: frozen EfficientNet-B0 features (extraction running); then pooled, local, cross-client
+
+## Phase 6: FedAvg and FedProx
+- [x] FLamby strategies driven round by round; tests (weighted aggregation, μ=0 equals FedAvg, prox norm, determinism)
+- [x] Pilot, then μ range from the training-only pilot, then validation μ selection (boundary rule)
+- [x] H: fedavg_log.csv, fedprox_log.csv (5 seeds) and extended-rounds secondary analysis
+- [ ] I: the same
+
+## Phase 7: Evaluation
+- [x] H: extended metrics, client-wise, worst-client, cross-client, LOCO, confusion matrices, ECE
+- [ ] I: the same, plus per-class metrics
+
+## Phase 8: Communication and convergence
+- [x] H: communication_cost.csv, convergence_log.csv, heart_convergence.png
+- [ ] I: the same; client_wise_comparison.png covering both datasets
+
+## Phase 9: Final comparison and statistics
+- [x] H: final_comparison.csv, statistical_analysis.txt (paired t, Wilcoxon, CI, power caveats)
+- [ ] I: the same
+
+## Phase 10: Optional privacy experiment
+- [x] H: loss-threshold membership inference
+- [ ] I: the same
+
+## Phase 11: Documentation
+- [x] README, docs/methodology.md, docs/architecture.md, docs/error_log.md, docs/flamby_modifications.md
+- [ ] docs/final_report.md (both datasets; distinguishes completed, smoke-tested and incomplete work)
+- [x] Automation scripts (setup, download, smoke, pipeline) and resumable orchestrator

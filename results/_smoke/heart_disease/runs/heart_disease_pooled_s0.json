@@ -1,0 +1,184 @@
+{
+  "experiment_id": "heart_disease_pooled_s0",
+  "dataset": "Fed-HeartDisease",
+  "model": "FLamby Baseline: logistic regression, Linear(13,1)+sigmoid",
+  "loss": "BCELoss",
+  "profile": "smoke",
+  "config_file": "configs\\heart_config.json",
+  "eval_split": "test",
+  "method": "pooled",
+  "seed": 0,
+  "train_clients": [
+    "Cleveland",
+    "Hungary",
+    "Switzerland",
+    "LongBeachVA"
+  ],
+  "hyperparameters": {
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "batch_size": 4,
+    "epochs": 1
+  },
+  "status": "completed",
+  "environment": {
+    "python": "3.12.4",
+    "os": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "torch": "2.16.0+cpu",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "sklearn": "1.10.0",
+    "scipy": "1.18.1",
+    "flamby_commit": "edacf54d5211520583b0133d55ac39b6fda8324b",
+    "device": "cpu",
+    "torch_threads": 10
+  },
+  "start_time": "2026-12-18T10:39:14",
+  "n_train_samples": 486,
+  "epoch_history": [
+    {
+      "epoch": 1,
+      "train_batch_loss_mean": 0.7060828436104978
+    }
+  ],
+  "per_client": {
+    "Cleveland": {
+      "n": 104,
+      "n_classes_present": 2,
+      "accuracy": 0.6923076923076923,
+      "balanced_accuracy": 0.6860119047619048,
+      "precision": 0.6904761904761905,
+      "recall": 0.6041666666666666,
+      "f1": 0.6444444444444445,
+      "macro_f1": 0.6866290018832392,
+      "roc_auc": 0.7648809523809523,
+      "ece": 0.104761270662913,
+      "tn": 43,
+      "fp": 13,
+      "fn": 19,
+      "tp": 29,
+      "confusion_matrix": [
+        [
+          43,
+          13
+        ],
+        [
+          19,
+          29
+        ]
+      ],
+      "loss": 0.6039201021194458
+    },
+    "Hungary": {
+      "n": 89,
+      "n_classes_present": 2,
+      "accuracy": 0.7191011235955056,
+      "balanced_accuracy": 0.6958874458874459,
+      "precision": 0.625,
+      "recall": 0.6060606060606061,
+      "f1": 0.6153846153846154,
+      "macro_f1": 0.697072838665759,
+      "roc_auc": 0.7489177489177489,
+      "ece": 0.12321197492687892,
+      "tn": 44,
+      "fp": 12,
+      "fn": 13,
+      "tp": 20,
+      "confusion_matrix": [
+        [
+          44,
+          12
+        ],
+        [
+          13,
+          20
+        ]
+      ],
+      "loss": 0.6121706962585449
+    },
+    "Switzerland": {
+      "n": 16,
+      "n_classes_present": 2,
+      "accuracy": 0.5625,
+      "balanced_accuracy": 0.7666666666666666,
+      "precision": 1.0,
+      "recall": 0.5333333333333333,
+      "f1": 0.6956521739130435,
+      "macro_f1": 0.45893719806763283,
+      "roc_auc": 0.5333333333333333,
+      "ece": 0.2601495208218694,
+      "tn": 1,
+      "fp": 0,
+      "fn": 7,
+      "tp": 8,
+      "confusion_matrix": [
+        [
+          1,
+          0
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "loss": 0.7949838042259216
+    },
+    "LongBeachVA": {
+      "n": 45,
+      "n_classes_present": 2,
+      "accuracy": 0.4666666666666667,
+      "balanced_accuracy": 0.6571428571428571,
+      "precision": 1.0,
+      "recall": 0.3142857142857143,
+      "f1": 0.4782608695652174,
+      "macro_f1": 0.46640316205533594,
+      "roc_auc": 0.6428571428571429,
+      "ece": 0.18732137613826327,
+      "tn": 10,
+      "fp": 0,
+      "fn": 24,
+      "tp": 11,
+      "confusion_matrix": [
+        [
+          10,
+          0
+        ],
+        [
+          24,
+          11
+        ]
+      ],
+      "loss": 0.8093026280403137
+    }
+  },
+  "pooled": {
+    "n": 254,
+    "n_classes_present": 2,
+    "accuracy": 0.6535433070866141,
+    "balanced_accuracy": 0.6579159684726619,
+    "precision": 0.7311827956989247,
+    "recall": 0.5190839694656488,
+    "f1": 0.6071428571428571,
+    "macro_f1": 0.6486418511066399,
+    "roc_auc": 0.6904983553652332,
+    "ece": 0.09771275476325214,
+    "tn": 98,
+    "fp": 25,
+    "fn": 63,
+    "tp": 68,
+    "confusion_matrix": [
+      [
+        98,
+        25
+      ],
+      [
+        63,
+        68
+      ]
+    ]
+  },
+  "checkpoint": "checkpoints\\_smoke\\heart_disease\\heart_disease_pooled_s0.pt",
+  "end_time": "2026-12-18T10:39:17",
+  "duration_seconds": 2.896
+}
