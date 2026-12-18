@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/raw/
+data/processed/
+checkpoints/
+logs/*.log
+third_party/
+*.part
+*.zip
+.env
+credentials*
