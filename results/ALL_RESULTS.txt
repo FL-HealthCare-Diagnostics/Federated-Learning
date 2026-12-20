@@ -1,0 +1,419 @@
+FEDERATED LEARNING FOR PRIVACY-PRESERVING HEALTHCARE DIAGNOSTICS - RESULTS (TEXT)
+Generated 2026-12-20 from the files in results/ (full profile, 5 seeds; mean +/- SD over seeds).
+Simulation on one machine; not a hospital deployment; no clinical or formal-privacy claims.
+
+====================================================================================================
+PART 1. MAIN COMPARISON  (source: results/comparison/final_comparison.csv)
+====================================================================================================
+
+Fed-HeartDisease
+Method                 Pooled-test bal. acc.                 ROC-AUC   Mean client bal. acc.               Client SD            Worst client   Worst client is usually
+Pooled                         0.727 ± 0.002           0.803 ± 0.000           0.771 ± 0.001           0.070 ± 0.000           0.671 ± 0.000   LongBeachVA
+FedAvg                         0.722 ± 0.017           0.789 ± 0.013           0.748 ± 0.017           0.066 ± 0.019           0.659 ± 0.044   LongBeachVA
+FedProx(mu=0.001)              0.722 ± 0.017           0.789 ± 0.013           0.748 ± 0.017           0.066 ± 0.019           0.659 ± 0.044   LongBeachVA
+Local (own client)            Not applicable          Not applicable           0.628 ± 0.014           0.134 ± 0.021           0.433 ± 0.062   Switzerland
+
+Fed-ISIC2019
+Method                 Pooled-test bal. acc.                 ROC-AUC   Mean client bal. acc.               Client SD            Worst client   Worst client is usually
+Pooled                         0.548 ± 0.007           0.891 ± 0.002           0.565 ± 0.008           0.097 ± 0.004           0.450 ± 0.022   HAM_rosendahl
+FedAvg                         0.487 ± 0.022           0.868 ± 0.003           0.540 ± 0.032           0.104 ± 0.008           0.406 ± 0.040   HAM_rosendahl
+FedProx(mu=1)                  0.481 ± 0.023           0.863 ± 0.004           0.542 ± 0.025           0.116 ± 0.011           0.390 ± 0.035   HAM_rosendahl
+Local (own client)            Not applicable          Not applicable           0.533 ± 0.004           0.121 ± 0.008           0.345 ± 0.022   HAM_vienna_dias
+
+
+====================================================================================================
+PART 2. STATISTICAL TESTS, FedAvg vs FedProx and Pooled vs FedAvg  (source: results/comparison/statistical_analysis.txt)
+====================================================================================================
+
+=== Fed-HeartDisease: FedAvg (a) vs FedProx mu=0.001 (b), paired by seed (n=5) ===
+mu was selected on validation data held out from the training sets (see results/heart_disease/fedprox_selected_mu.json). Test data was not used for any selection.
+
+Balanced accuracy (pooled test): a=0.7219±0.0167, b=0.7219±0.0167, diff(b-a)=+0.0000 (identical in every pair to within 1e-6; no test)
+Macro F1 (pooled test): a=0.7204±0.0163, b=0.7204±0.0163, diff(b-a)=+0.0000 (identical in every pair to within 1e-6; no test)
+ROC-AUC (pooled test): a=0.7892±0.0130, b=0.7892±0.0130, diff(b-a)=+0.0000 (identical in every pair to within 1e-6; no test)
+ECE (pooled test): a=0.0779±0.0146, b=0.0779±0.0146, diff(b-a)=+2.532e-06 [95% CI +1.557e-06, +3.506e-06], paired t=7.213 p=0.0020, Wilcoxon W=0.0 p=0.0625, n=5
+Mean client balanced accuracy: a=0.7478±0.0172, b=0.7478±0.0172, diff(b-a)=+0.0000 (identical in every pair to within 1e-6; no test)
+Std of client balanced accuracy (lower = more uniform): a=0.0663±0.0195, b=0.0663±0.0195, diff(b-a)=+0.0000 (identical in every pair to within 1e-6; no test)
+Worst-client balanced accuracy: a=0.6586±0.0439, b=0.6586±0.0439, diff(b-a)=+0.0000 (identical in every pair to within 1e-6; no test)
+Worst-client ROC-AUC (clients with defined AUC): a=0.7189±0.0160, b=0.7189±0.0160, diff(b-a)=+0.0000 (identical in every pair to within 1e-6; no test)
+Run time incl. per-round evaluation (s): a=3.1254±0.6021, b=4.9584±0.7203, diff(b-a)=+1.8330 [95% CI +0.9183, +2.7477], paired t=5.564 p=0.0051, Wilcoxon W=0.0 p=0.0625, n=5
+   Summary: identical in every seed pair (to within 1e-6): Balanced accuracy (pooled test); Macro F1 (pooled test); ROC-AUC (pooled test); Mean client balanced accuracy; Std of client balanced accuracy (lower = more uniform); Worst-client balanced accuracy; Worst-client ROC-AUC (clients with defined AUC).
+   ECE (pooled test) has a very small numerical difference: mean diff(b-a)=+2.532e-06, 95% CI [+1.557e-06, +3.506e-06] (entirely above zero: FedProx is higher); paired t p=0.0020; exact Wilcoxon p=0.0625 (the smallest attainable with n=5 is 0.0625). This is far below the 0.01 practical-significance threshold.
+
+--- Context: Pooled (a) vs FedAvg (b), paired by seed (same initial weights) ---
+Balanced accuracy (pooled test): a=0.7269±0.0017, b=0.7219±0.0167, diff(b-a)=-0.0050 [95% CI -0.0271, +0.0170], paired t=-0.632 p=0.5619, Wilcoxon W=5.0 p=0.6250, n=5
+Macro F1 (pooled test): a=0.7271±0.0017, b=0.7204±0.0163, diff(b-a)=-0.0067 [95% CI -0.0281, +0.0147], paired t=-0.869 p=0.4338, Wilcoxon W=5.0 p=0.6250, n=5
+ROC-AUC (pooled test): a=0.8031±0.0003, b=0.7892±0.0130, diff(b-a)=-0.0139 [95% CI -0.0299, +0.0022], paired t=-2.399 p=0.0745, Wilcoxon W=1.0 p=0.1250, n=5
+ECE (pooled test): a=0.0557±0.0033, b=0.0779±0.0146, diff(b-a)=+0.0222 [95% CI +0.0070, +0.0374], paired t=4.064 p=0.0153, Wilcoxon W=0.0 p=0.0625, n=5
+Mean client balanced accuracy: a=0.7707±0.0012, b=0.7478±0.0172, diff(b-a)=-0.0229 [95% CI -0.0441, -0.0016], paired t=-2.992 p=0.0403, Wilcoxon W=1.0 p=0.1250, n=5
+Std of client balanced accuracy (lower = more uniform): a=0.0696±0.0002, b=0.0663±0.0195, diff(b-a)=-0.0033 [95% CI -0.0274, +0.0209], paired t=-0.379 p=0.7241, Wilcoxon W=6.0 p=0.8125, n=5
+Worst-client balanced accuracy: a=0.6714±0.0000, b=0.6586±0.0439, diff(b-a)=-0.0129 [95% CI -0.0673, +0.0416], paired t=-0.656 p=0.5479, Wilcoxon W=3.0 p=0.6250, n=5
+
+--- Secondary (pre-specified): extended training, R=100 rounds, paired by seed (n=5) ---
+Balanced accuracy (pooled test): a=0.7424±0.0021, b=0.7424±0.0021, diff(b-a)=+0.0000 (identical in every pair to within 1e-6; no test)
+Macro F1 (pooled test): a=0.7423±0.0021, b=0.7423±0.0021, diff(b-a)=+0.0000 (identical in every pair to within 1e-6; no test)
+ROC-AUC (pooled test): a=0.8076±0.0017, b=0.8076±0.0017, diff(b-a)=+0.0000 (identical in every pair to within 1e-6; no test)
+ECE (pooled test): a=0.0596±0.0105, b=0.0596±0.0105, diff(b-a)=-1.006e-07 (identical in every pair to within 1e-6; no test)
+Mean client balanced accuracy: a=0.7771±0.0041, b=0.7771±0.0041, diff(b-a)=+0.0000 (identical in every pair to within 1e-6; no test)
+Std of client balanced accuracy (lower = more uniform): a=0.0596±0.0057, b=0.0596±0.0057, diff(b-a)=+0.0000 (identical in every pair to within 1e-6; no test)
+Worst-client balanced accuracy: a=0.6886±0.0064, b=0.6886±0.0064, diff(b-a)=+0.0000 (identical in every pair to within 1e-6; no test)
+Worst-client ROC-AUC (clients with defined AUC): a=0.7429±0.0076, b=0.7429±0.0076, diff(b-a)=+0.0000 (identical in every pair to within 1e-6; no test)
+   Extended-round values (FedAvg / FedProx means): pooled_balanced_accuracy: 0.742 / 0.742; pooled_macro_f1: 0.742 / 0.742; pooled_roc_auc: 0.808 / 0.808
+
+--- Unseen-client generalisation (leave-one-client-out), paired by (held-out client, seed) ---
+held-out balanced accuracy, fedavg (a) vs fedprox (b): a=0.7328±0.0743, b=0.7328±0.0743, diff(b-a)=+0.0000 (identical in every pair to within 1e-6; no test)
+held-out balanced accuracy, pooled (a) vs fedavg (b): a=0.7391±0.0693, b=0.7328±0.0743, diff(b-a)=-0.0063 [95% CI -0.0238, +0.0113], paired t=-0.746 p=0.4647, Wilcoxon W=76.0 p=0.4653, n=20
+   Per held-out client (mean over seeds, balanced accuracy):
+     method           fedavg  fedprox  pooled
+     held_out_client                         
+     Cleveland         0.737    0.737   0.742
+     Hungary           0.733    0.733   0.738
+     LongBeachVA       0.641    0.641   0.643
+     Switzerland       0.820    0.820   0.833
+   Note: LOCO pairs within a held-out client share that client's test set, so the pairs are not independent across seeds. Treat these p-values as descriptive.
+
+Interpretation guidance: a difference is called significant only if p < 0.05. Even then, with 5 seeds the evidence is weak, and seed-to-seed variance reflects training randomness only. It says nothing about variance across new hospitals or datasets. A non-significant result means no difference was detected at this power, not that the methods are equivalent. Practical significance is judged separately: a difference below 0.01 in a 0-1 metric is negligible even when p < 0.05 (for example, differences of order 1e-6 caused by a tiny mu).
+
+
+=== Fed-ISIC2019: FedAvg (a) vs FedProx mu=1 (b), paired by seed (n=5) ===
+mu was selected on validation data held out from the training sets (see results/isic2019/fedprox_selected_mu.json). Test data was not used for any selection.
+
+Balanced accuracy (pooled test): a=0.4874±0.0223, b=0.4809±0.0233, diff(b-a)=-0.0065 [95% CI -0.0150, +0.0019], paired t=-2.141 p=0.0989, Wilcoxon W=1.0 p=0.1250, n=5
+Macro F1 (pooled test): a=0.3917±0.0307, b=0.3861±0.0364, diff(b-a)=-0.0055 [95% CI -0.0143, +0.0033], paired t=-1.747 p=0.1556, Wilcoxon W=2.0 p=0.1875, n=5
+ROC-AUC (pooled test): a=0.8684±0.0035, b=0.8630±0.0035, diff(b-a)=-0.0054 [95% CI -0.0066, -0.0042], paired t=-12.498 p=0.0002, Wilcoxon W=0.0 p=0.0625, n=5
+ECE (pooled test): a=0.0766±0.0230, b=0.0822±0.0281, diff(b-a)=+0.0056 [95% CI -0.0061, +0.0172], paired t=1.325 p=0.2557, Wilcoxon W=3.0 p=0.3125, n=5
+Mean client balanced accuracy: a=0.5398±0.0318, b=0.5421±0.0247, diff(b-a)=+0.0023 [95% CI -0.0194, +0.0240], paired t=0.296 p=0.7819, Wilcoxon W=6.0 p=0.8125, n=5
+Std of client balanced accuracy (lower = more uniform): a=0.1039±0.0076, b=0.1164±0.0111, diff(b-a)=+0.0125 [95% CI +0.0002, +0.0247], paired t=2.829 p=0.0474, Wilcoxon W=1.0 p=0.1250, n=5
+Worst-client balanced accuracy: a=0.4062±0.0399, b=0.3900±0.0355, diff(b-a)=-0.0162 [95% CI -0.0543, +0.0219], paired t=-1.178 p=0.3042, Wilcoxon W=3.0 p=0.3125, n=5
+Worst-client ROC-AUC (clients with defined AUC): a=0.6961±0.0201, b=0.6894±0.0181, diff(b-a)=-0.0067 [95% CI -0.0141, +0.0008], paired t=-2.482 p=0.0681, Wilcoxon W=1.0 p=0.1250, n=5
+Run time incl. per-round evaluation (s): a=33.1780±6.7130, b=28.5184±0.5167, diff(b-a)=-4.6596 [95% CI -13.3931, +4.0739], paired t=-1.481 p=0.2126, Wilcoxon W=3.0 p=0.3125, n=5
+
+--- Context: Pooled (a) vs FedAvg (b), paired by seed (same initial weights) ---
+Balanced accuracy (pooled test): a=0.5484±0.0069, b=0.4874±0.0223, diff(b-a)=-0.0609 [95% CI -0.0955, -0.0264], paired t=-4.891 p=0.0081, Wilcoxon W=0.0 p=0.0625, n=5
+Macro F1 (pooled test): a=0.4362±0.0110, b=0.3917±0.0307, diff(b-a)=-0.0445 [95% CI -0.0944, +0.0055], paired t=-2.472 p=0.0688, Wilcoxon W=0.0 p=0.0625, n=5
+ROC-AUC (pooled test): a=0.8912±0.0020, b=0.8684±0.0035, diff(b-a)=-0.0229 [95% CI -0.0286, -0.0171], paired t=-11.029 p=0.0004, Wilcoxon W=0.0 p=0.0625, n=5
+ECE (pooled test): a=0.1092±0.0097, b=0.0766±0.0230, diff(b-a)=-0.0325 [95% CI -0.0704, +0.0053], paired t=-2.386 p=0.0755, Wilcoxon W=1.0 p=0.1250, n=5
+Mean client balanced accuracy: a=0.5649±0.0084, b=0.5398±0.0318, diff(b-a)=-0.0252 [95% CI -0.0689, +0.0186], paired t=-1.598 p=0.1854, Wilcoxon W=2.0 p=0.1875, n=5
+Std of client balanced accuracy (lower = more uniform): a=0.0974±0.0035, b=0.1039±0.0076, diff(b-a)=+0.0065 [95% CI -0.0042, +0.0172], paired t=1.688 p=0.1667, Wilcoxon W=2.0 p=0.1875, n=5
+Worst-client balanced accuracy: a=0.4496±0.0216, b=0.4062±0.0399, diff(b-a)=-0.0434 [95% CI -0.0914, +0.0045], paired t=-2.516 p=0.0657, Wilcoxon W=1.0 p=0.1250, n=5
+
+--- Secondary (pre-specified): extended training, R=50 rounds, paired by seed (n=5) ---
+Balanced accuracy (pooled test): a=0.5160±0.0099, b=0.5131±0.0109, diff(b-a)=-0.0029 [95% CI -0.0125, +0.0068], paired t=-0.826 p=0.4551, Wilcoxon W=5.0 p=0.6250, n=5
+Macro F1 (pooled test): a=0.4272±0.0119, b=0.4256±0.0123, diff(b-a)=-0.0016 [95% CI -0.0084, +0.0052], paired t=-0.651 p=0.5505, Wilcoxon W=4.0 p=0.4375, n=5
+ROC-AUC (pooled test): a=0.8825±0.0028, b=0.8809±0.0027, diff(b-a)=-0.0017 [95% CI -0.0022, -0.0011], paired t=-7.773 p=0.0015, Wilcoxon W=0.0 p=0.0625, n=5
+ECE (pooled test): a=0.0625±0.0098, b=0.0712±0.0082, diff(b-a)=+0.0087 [95% CI +0.0062, +0.0112], paired t=9.669 p=0.0006, Wilcoxon W=0.0 p=0.0625, n=5
+Mean client balanced accuracy: a=0.5609±0.0076, b=0.5604±0.0132, diff(b-a)=-0.0005 [95% CI -0.0209, +0.0199], paired t=-0.068 p=0.9489, Wilcoxon W=6.0 p=0.8125, n=5
+Std of client balanced accuracy (lower = more uniform): a=0.1231±0.0104, b=0.1243±0.0074, diff(b-a)=+0.0012 [95% CI -0.0138, +0.0162], paired t=0.216 p=0.8393, Wilcoxon W=6.0 p=0.8125, n=5
+Worst-client balanced accuracy: a=0.4155±0.0207, b=0.4113±0.0209, diff(b-a)=-0.0043 [95% CI -0.0104, +0.0018], paired t=-1.956 p=0.1222, Wilcoxon W=2.0 p=0.1875, n=5
+Worst-client ROC-AUC (clients with defined AUC): a=0.6951±0.0156, b=0.6945±0.0145, diff(b-a)=-0.0007 [95% CI -0.0029, +0.0016], paired t=-0.828 p=0.4540, Wilcoxon W=6.0 p=0.8125, n=5
+   Extended-round values (FedAvg / FedProx means): pooled_balanced_accuracy: 0.516 / 0.513; pooled_macro_f1: 0.427 / 0.426; pooled_roc_auc: 0.883 / 0.881
+
+--- Unseen-client generalisation (leave-one-client-out), paired by (held-out client, seed) ---
+held-out balanced accuracy, fedavg (a) vs fedprox (b): a=0.4670±0.1368, b=0.4630±0.1376, diff(b-a)=-0.0040 [95% CI -0.0096, +0.0017], paired t=-1.437 p=0.1615, Wilcoxon W=78.0 p=0.1924, n=30
+held-out balanced accuracy, pooled (a) vs fedavg (b): a=0.4894±0.1525, b=0.4670±0.1368, diff(b-a)=-0.0224 [95% CI -0.0483, +0.0035], paired t=-1.769 p=0.0875, Wilcoxon W=108.0 p=0.0093, n=30
+   Per held-out client (mean over seeds, balanced accuracy):
+     method             fedavg  fedprox  pooled
+     held_out_client                           
+     BCN                 0.274    0.274   0.319
+     HAM_rosendahl       0.375    0.373   0.395
+     HAM_vidir_modern    0.594    0.588   0.579
+     HAM_vidir_molemax   0.541    0.541   0.572
+     HAM_vienna_dias     0.634    0.634   0.723
+     MSK4                0.384    0.368   0.349
+   Note: LOCO pairs within a held-out client share that client's test set, so the pairs are not independent across seeds. Treat these p-values as descriptive.
+
+Interpretation guidance: a difference is called significant only if p < 0.05. Even then, with 5 seeds the evidence is weak, and seed-to-seed variance reflects training randomness only. It says nothing about variance across new hospitals or datasets. A non-significant result means no difference was detected at this power, not that the methods are equivalent. Practical significance is judged separately: a difference below 0.01 in a 0-1 metric is negligible even when p < 0.05 (for example, differences of order 1e-6 caused by a tiny mu).
+
+
+====================================================================================================
+PART 3. STABILITY ACROSS ROUNDS (test round logs)  (source: results/stability/stability_analysis.txt)
+====================================================================================================
+
+POST-HOC stability analysis from existing round logs (no training); see src/evaluation/stability.py
+Profile: full. Metric definitions: module docstring. Values are mean (±SD) over 5 seeds.
+
+Caveats:
+- The primary analysis is exactly the first R rounds of the extended runs (same seeds), so the two are not independent.
+- Heart: at the selected mu = 0.001 FedProx's round logs equal FedAvg's in every round and seed, so the comparison is degenerate.
+- ISIC: dropout randomness depends on the evaluation schedule (docs/error_log.md); re-runs shifted dispersion metrics by about 0.017. No noise floor is available for these stability metrics; treat small differences as unresolved.
+- Clients with a test class of support <= 5 are flagged (small_class_flag): their balanced accuracy moves in coarse steps.
+- p-values: paired t-test by seed (n = 5), Holm-adjusted within each dataset x analysis family of 7 metrics. Exact Wilcoxon cannot go below 0.0625 at n = 5. Descriptive only.
+
+=== Fed-HeartDisease, primary (R=15, tail rounds 8-15), paired by seed (n=5) ===
+client_mean_tail_sd: FedAvg 0.0288±0.0253, FedProx 0.0288±0.0253, diff(b-a) +0.0000 (identical in every seed; no test)
+client_max_tail_sd: FedAvg 0.0740±0.1004, FedProx 0.0740±0.1004, diff(b-a) +0.0000 (identical in every seed; no test)
+client_mean_tail_abs_change: FedAvg 0.0118±0.0076, FedProx 0.0118±0.0076, diff(b-a) +0.0000 (identical in every seed; no test)
+xclient_sd_tail_mean: FedAvg 0.0745±0.0151, FedProx 0.0745±0.0151, diff(b-a) +0.0000 (identical in every seed; no test)
+worst_client_tail_mean: FedAvg 0.6239±0.0463, FedProx 0.6239±0.0463, diff(b-a) +0.0000 (identical in every seed; no test)
+worst_client_tail_sd: FedAvg 0.0509±0.0554, FedProx 0.0509±0.0554, diff(b-a) +0.0000 (identical in every seed; no test)
+worst_client_switches: FedAvg 2.4000±1.6733, FedProx 2.4000±1.6733, diff(b-a) +0.0000 (identical in every seed; no test)
+
+=== Fed-HeartDisease, extended (R=100, tail rounds 51-100), paired by seed (n=5) ===
+client_mean_tail_sd: FedAvg 0.0050±0.0018, FedProx 0.0050±0.0018, diff(b-a) +0.0000 (identical in every seed; no test)
+client_max_tail_sd: FedAvg 0.0094±0.0029, FedProx 0.0094±0.0029, diff(b-a) +0.0000 (identical in every seed; no test)
+client_mean_tail_abs_change: FedAvg 0.0006±0.0002, FedProx 0.0006±0.0002, diff(b-a) +0.0000 (identical in every seed; no test)
+xclient_sd_tail_mean: FedAvg 0.0584±0.0040, FedProx 0.0584±0.0040, diff(b-a) +0.0000 (identical in every seed; no test)
+worst_client_tail_mean: FedAvg 0.6910±0.0090, FedProx 0.6910±0.0090, diff(b-a) +0.0000 (identical in every seed; no test)
+worst_client_tail_sd: FedAvg 0.0044±0.0031, FedProx 0.0044±0.0031, diff(b-a) +0.0000 (identical in every seed; no test)
+worst_client_switches: FedAvg 2.4000±1.6733, FedProx 2.4000±1.6733, diff(b-a) +0.0000 (identical in every seed; no test)
+
+=== Fed-ISIC2019, primary (R=9, tail rounds 5-9), paired by seed (n=5) ===
+client_mean_tail_sd: FedAvg 0.0350±0.0046, FedProx 0.0307±0.0040, diff(b-a) -0.0043 [95% CI -0.0076, -0.0009], t p=0.0249, Holm p=0.1744, Wilcoxon p=0.0625
+client_max_tail_sd: FedAvg 0.0651±0.0100, FedProx 0.0555±0.0059, diff(b-a) -0.0096 [95% CI -0.0207, +0.0015], t p=0.0739, Holm p=0.4432, Wilcoxon p=0.1250
+client_mean_tail_abs_change: FedAvg 0.0360±0.0040, FedProx 0.0341±0.0059, diff(b-a) -0.0019 [95% CI -0.0091, +0.0053], t p=0.5048, Holm p=1.0000, Wilcoxon p=0.4375
+xclient_sd_tail_mean: FedAvg 0.1107±0.0048, FedProx 0.1145±0.0041, diff(b-a) +0.0038 [95% CI -0.0034, +0.0111], t p=0.2147, Holm p=0.9450, Wilcoxon p=0.3125
+worst_client_tail_mean: FedAvg 0.4043±0.0145, FedProx 0.3991±0.0072, diff(b-a) -0.0052 [95% CI -0.0166, +0.0061], t p=0.2700, Holm p=0.9450, Wilcoxon p=0.4375
+worst_client_tail_sd: FedAvg 0.0315±0.0138, FedProx 0.0333±0.0082, diff(b-a) +0.0017 [95% CI -0.0108, +0.0143], t p=0.7199, Holm p=1.0000, Wilcoxon p=1.0000
+worst_client_switches: FedAvg 2.4000±0.8944, FedProx 3.4000±1.1402, diff(b-a) +1.0000 [95% CI -0.7560, +2.7560], t p=0.1890, Holm p=0.9450, Wilcoxon p=0.2500
+
+=== Fed-ISIC2019, extended (R=50, tail rounds 26-50), paired by seed (n=5) ===
+client_mean_tail_sd: FedAvg 0.0369±0.0015, FedProx 0.0384±0.0013, diff(b-a) +0.0015 [95% CI +0.0011, +0.0019], t p=0.0005, Holm p=0.0038, Wilcoxon p=0.0625
+client_max_tail_sd: FedAvg 0.0661±0.0049, FedProx 0.0687±0.0062, diff(b-a) +0.0026 [95% CI -0.0045, +0.0097], t p=0.3690, Holm p=1.0000, Wilcoxon p=0.4375
+client_mean_tail_abs_change: FedAvg 0.0371±0.0011, FedProx 0.0385±0.0023, diff(b-a) +0.0013 [95% CI -0.0019, +0.0046], t p=0.3175, Holm p=1.0000, Wilcoxon p=0.3125
+xclient_sd_tail_mean: FedAvg 0.1075±0.0024, FedProx 0.1077±0.0028, diff(b-a) +0.0002 [95% CI -0.0030, +0.0035], t p=0.8406, Holm p=1.0000, Wilcoxon p=1.0000
+worst_client_tail_mean: FedAvg 0.4266±0.0060, FedProx 0.4227±0.0116, diff(b-a) -0.0039 [95% CI -0.0113, +0.0035], t p=0.2167, Holm p=1.0000, Wilcoxon p=0.3125
+worst_client_tail_sd: FedAvg 0.0313±0.0070, FedProx 0.0366±0.0093, diff(b-a) +0.0053 [95% CI -0.0007, +0.0112], t p=0.0696, Holm p=0.4177, Wilcoxon p=0.1250
+worst_client_switches: FedAvg 20.8000±2.1679, FedProx 18.8000±5.1672, diff(b-a) -2.0000 [95% CI -7.5529, +3.5529], t p=0.3739, Holm p=1.0000, Wilcoxon p=0.4375
+
+--- Per-client tail SD of balanced accuracy (mean over seeds) ---
+strategy                                                                               FedAvg  FedProx (selected mu)
+dataset          analysis client            n_test min_class_support small_class_flag                               
+Fed-HeartDisease extended Cleveland         104    48                False             0.0057                 0.0057
+                          Hungary           89     33                False             0.0073                 0.0073
+                          LongBeachVA       45     10                False             0.0044                 0.0044
+                          Switzerland       16     1                 True              0.0027                 0.0027
+                 primary  Cleveland         104    48                False             0.0137                 0.0137
+                          Hungary           89     33                False             0.0143                 0.0143
+                          LongBeachVA       45     10                False             0.0251                 0.0251
+                          Switzerland       16     1                 True              0.0620                 0.0620
+Fed-ISIC2019     extended BCN               2483   24                False             0.0156                 0.0149
+                          HAM_rosendahl     452    10                False             0.0247                 0.0248
+                          HAM_vidir_modern  672    1                 True              0.0610                 0.0687
+                          HAM_vidir_molemax 791    4                 True              0.0245                 0.0255
+                          HAM_vienna_dias   88     1                 True              0.0575                 0.0530
+                          MSK4              164    49                False             0.0382                 0.0432
+                 primary  BCN               2483   24                False             0.0154                 0.0150
+                          HAM_rosendahl     452    10                False             0.0296                 0.0264
+                          HAM_vidir_modern  672    1                 True              0.0648                 0.0422
+                          HAM_vidir_molemax 791    4                 True              0.0242                 0.0308
+                          HAM_vienna_dias   88     1                 True              0.0380                 0.0343
+                          MSK4              164    49                False             0.0380                 0.0356
+
+
+====================================================================================================
+PART 4. STABILITY AS A FUNCTION OF MU (validation round logs)  (source: results/stability/validation_mu/val_stability_analysis.txt)
+====================================================================================================
+
+POST-HOC stability vs mu on the VALIDATION split, from existing mu-selection round logs (no training, no test data); see src/evaluation/stability.py
+Profile: full. Split: validation held out from each client's training data. Test data not used.
+Selection seeds (n = 3). Tail window = second half of the rounds. Metric definitions: module docstring.
+
+Caveats:
+- Descriptive only: n = 3 seeds, no tests. 'lower k/3' counts the seeds in which FedProx(mu) is below FedAvg.
+- Validation sets are small. Heart Switzerland: 6 cases, all positive (balanced accuracy = recall of the positive class); '__multiclass_only' aggregates exclude such clients.
+- Lower variability at large mu can come from the model barely moving; read it with the performance column.
+- The same seeds produced the mu selection, so this is not independent of that choice.
+- Pairs across client subsets overlap in clients and are not independent.
+
+=== Fed-HeartDisease, all training clients, aggregates over all clients (mean ± SD over 3 seeds) ===
+    mu client_mean_tail_sd client_max_tail_sd xclient_sd_tail_mean worst_client_tail_mean client_mean_val_bacc_tail_mean tail_sd lower vs FedAvg
+FedAvg       0.0249±0.0121      0.0516±0.0244        0.1572±0.0953          0.4426±0.2521                  0.6753±0.0833                        
+ 0.001       0.0249±0.0121      0.0516±0.0244        0.1572±0.0953          0.4426±0.2521                  0.6753±0.0833        0/3 (higher 0/3)
+  0.01       0.0249±0.0121      0.0516±0.0244        0.1572±0.0953          0.4426±0.2521                  0.6753±0.0833        0/3 (higher 0/3)
+   0.1       0.0248±0.0123      0.0511±0.0250        0.1571±0.0951          0.4426±0.2521                  0.6749±0.0839        1/3 (higher 0/3)
+     1       0.0266±0.0116      0.0548±0.0225        0.1572±0.0939          0.4407±0.2497                  0.6728±0.0824        0/3 (higher 3/3)
+    10       0.0257±0.0107      0.0671±0.0200        0.1619±0.0863          0.4108±0.2413                  0.6475±0.0899        1/3 (higher 2/3)
+   100       0.0141±0.0114      0.0333±0.0176        0.1156±0.0518          0.3995±0.2023                  0.5641±0.1161        2/3 (higher 1/3)
+  1000       0.0010±0.0017      0.0039±0.0068        0.1134±0.0379          0.3837±0.1881                  0.5377±0.1240        3/3 (higher 0/3)
+
+=== Fed-HeartDisease, all training clients, aggregates over multi-class validation clients only (mean ± SD over 3 seeds) ===
+    mu client_mean_tail_sd client_max_tail_sd xclient_sd_tail_mean worst_client_tail_mean client_mean_val_bacc_tail_mean tail_sd lower vs FedAvg
+FedAvg       0.0247±0.0063      0.0455±0.0154        0.0905±0.0251          0.6399±0.0374                  0.7384±0.0173                        
+ 0.001       0.0247±0.0063      0.0455±0.0154        0.0905±0.0251          0.6399±0.0374                  0.7384±0.0173        0/3 (higher 0/3)
+  0.01       0.0247±0.0063      0.0455±0.0154        0.0905±0.0251          0.6399±0.0374                  0.7384±0.0173        0/3 (higher 0/3)
+   0.1       0.0245±0.0065      0.0450±0.0162        0.0911±0.0250          0.6383±0.0362                  0.7378±0.0172        1/3 (higher 0/3)
+     1       0.0269±0.0056      0.0496±0.0155        0.0913±0.0244          0.6349±0.0330                  0.7350±0.0131        0/3 (higher 3/3)
+    10       0.0244±0.0084      0.0500±0.0123        0.0944±0.0259          0.6068±0.0372                  0.7059±0.0094        2/3 (higher 1/3)
+   100       0.0188±0.0152      0.0333±0.0176        0.0650±0.0107          0.5095±0.0262                  0.5855±0.0441        2/3 (higher 1/3)
+  1000       0.0013±0.0023      0.0039±0.0068        0.0399±0.0461          0.4884±0.0089                  0.5317±0.0572        3/3 (higher 0/3)
+
+(Fed-ISIC2019: every validation client has more than one class, so only one table is shown.)
+=== Fed-ISIC2019, all training clients, aggregates over all clients (mean ± SD over 3 seeds) ===
+    mu client_mean_tail_sd client_max_tail_sd xclient_sd_tail_mean worst_client_tail_mean client_mean_val_bacc_tail_mean tail_sd lower vs FedAvg
+FedAvg       0.0434±0.0128      0.1082±0.0546        0.1618±0.0114          0.2946±0.0092                  0.4896±0.0140                        
+  0.01       0.0435±0.0130      0.1082±0.0546        0.1618±0.0116          0.2946±0.0092                  0.4897±0.0138        1/3 (higher 2/3)
+   0.1       0.0429±0.0135      0.0985±0.0487        0.1614±0.0096          0.2976±0.0093                  0.4907±0.0122        1/3 (higher 2/3)
+     1       0.0460±0.0105      0.0997±0.0384        0.1557±0.0081          0.2998±0.0171                  0.4838±0.0140        1/3 (higher 2/3)
+    10       0.0678±0.0183      0.1613±0.0494        0.1322±0.0187          0.2554±0.0139                  0.4145±0.0205        0/3 (higher 3/3)
+   100       0.0619±0.0228      0.1159±0.0399        0.0615±0.0076          0.0814±0.0496                  0.1650±0.0608        1/3 (higher 2/3)
+
+=== Across all client subsets (all clients + each leave-one-client-out subset), FedProx(mu) - FedAvg ===
+         dataset    mu  pairs           client_mean_tail_sd          xclient_sd_tail_mean       worst_client_tail_mean client_mean_val_bacc_tail_mean
+Fed-HeartDisease 0.001     15   +0.0000 (lower 0, higher 0)   +0.0000 (lower 0, higher 0)  +0.0000 (lower 0, higher 0)    +0.0000 (lower 0, higher 0)
+Fed-HeartDisease  0.01     15   -0.0000 (lower 1, higher 0)   +0.0001 (lower 0, higher 1)  -0.0002 (lower 1, higher 0)    -0.0001 (lower 1, higher 0)
+Fed-HeartDisease   0.1     15   +0.0003 (lower 2, higher 4)   -0.0000 (lower 4, higher 2)  -0.0004 (lower 2, higher 0)    -0.0007 (lower 6, higher 0)
+Fed-HeartDisease     1     15  +0.0015 (lower 3, higher 12)   -0.0005 (lower 9, higher 6)  -0.0025 (lower 5, higher 1)   -0.0031 (lower 12, higher 3)
+Fed-HeartDisease    10     15   +0.0001 (lower 8, higher 7)   +0.0034 (lower 8, higher 7) -0.0362 (lower 12, higher 0)   -0.0308 (lower 14, higher 1)
+Fed-HeartDisease   100     15  -0.0109 (lower 12, higher 3)  -0.0412 (lower 10, higher 5)  -0.0569 (lower 8, higher 3)   -0.1125 (lower 15, higher 0)
+Fed-HeartDisease  1000     15  -0.0266 (lower 15, higher 0)   -0.0464 (lower 9, higher 6)  -0.0744 (lower 9, higher 3)   -0.1407 (lower 15, higher 0)
+    Fed-ISIC2019  0.01     21 +0.0001 (lower 11, higher 10) +0.0000 (lower 10, higher 11)  -0.0002 (lower 8, higher 5)  -0.0000 (lower 10, higher 11)
+    Fed-ISIC2019   0.1     21  -0.0004 (lower 7, higher 14)  -0.0012 (lower 14, higher 7) +0.0000 (lower 9, higher 11)   -0.0008 (lower 13, higher 8)
+    Fed-ISIC2019     1     21  +0.0060 (lower 6, higher 15)  -0.0009 (lower 14, higher 7) -0.0033 (lower 14, higher 7)   -0.0047 (lower 15, higher 6)
+    Fed-ISIC2019    10     21  +0.0283 (lower 2, higher 19)  -0.0209 (lower 19, higher 2) -0.0432 (lower 20, higher 1)   -0.0655 (lower 21, higher 0)
+    Fed-ISIC2019   100     21  +0.0077 (lower 8, higher 13)  -0.0723 (lower 21, higher 0) -0.2138 (lower 21, higher 0)   -0.3021 (lower 21, higher 0)
+
+
+====================================================================================================
+PART 5. PAIRWISE LABEL JSD AND HETEROGENEITY ASSOCIATION  (source: results/heterogeneity_association/heterogeneity_association.txt)
+====================================================================================================
+
+POST-HOC descriptive heterogeneity analysis from existing outputs (no training)
+Profile: full. Definitions and caveats: module docstring.
+
+Caveats:
+- n = 4 (Heart) and 6 (ISIC) clients. Heart's smallest attainable two-sided p is 0.083, so no Heart association can reach p < 0.05.
+- 48 associations are computed and none is corrected; p-values are descriptive.
+- Heterogeneity is confounded with client size (n_train, see its rows) and with test-set size.
+- Heart FedProx equals FedAvg at the selected mu, so fedprox_minus_fedavg is constant (rho undefined).
+- The dataset-level comparison has 2 points. The datasets also differ in task, model and number of classes.
+
+=== Fed-HeartDisease: pairwise label JSD, training data (log2, 0-1) ===
+             Cleveland  Hungary  Switzerland  LongBeachVA
+Cleveland        0.000    0.005        0.346        0.080
+Hungary          0.005    0.000        0.416        0.121
+Switzerland      0.346    0.416        0.000        0.122
+LongBeachVA      0.080    0.121        0.122        0.000
+
+=== Fed-HeartDisease: per-client heterogeneity and performance (mean over 5 seeds) ===
+     client  n_train  n_test  jsd_vs_rest  mean_pairwise_jsd  feature_mmd2  train_test_label_jsd  fedavg_bacc  fedprox_minus_fedavg  fedavg_minus_local  fedavg_minus_pooled  loco_drop  fedavg_tail_sd
+  Cleveland      199     104        0.008              0.143         0.021                 0.000        0.752                   0.0               0.005               -0.008      0.015           0.006
+    Hungary      172      89        0.034              0.181         0.024                 0.000        0.754                   0.0               0.003               -0.031      0.021           0.007
+Switzerland       30      16        0.322              0.295         0.186                 0.032        0.827                   0.0               0.393               -0.040      0.007           0.003
+LongBeachVA       85      45        0.077              0.108         0.072                 0.000        0.659                   0.0               0.080               -0.013      0.017           0.004
+
+=== Fed-HeartDisease: Spearman rho (exact permutation p) ===
+outcome              fedavg_bacc fedprox_minus_fedavg fedavg_minus_local fedavg_minus_pooled      loco_drop fedavg_tail_sd
+measure                                                                                                                   
+jsd_vs_rest        +0.40 (0.750)            undefined      +0.80 (0.333)       -0.80 (0.333)  -0.40 (0.750)  -0.80 (0.333)
+mean_pairwise_jsd  +1.00 (0.083)            undefined      +0.20 (0.917)       -0.80 (0.333)  -0.40 (0.750)  -0.20 (0.917)
+feature_mmd2       +0.40 (0.750)            undefined      +0.80 (0.333)       -0.80 (0.333)  -0.40 (0.750)  -0.80 (0.333)
+n_train            -0.40 (0.750)            undefined      -0.80 (0.333)       +0.80 (0.333)  +0.40 (0.750)  +0.80 (0.333)
+
+=== Fed-ISIC2019: pairwise label JSD, training data (log2, 0-1) ===
+                     BCN  HAM_vidir_molemax  HAM_vidir_modern  HAM_rosendahl   MSK4  HAM_vienna_dias
+BCN                0.000              0.373             0.086          0.047  0.203            0.219
+HAM_vidir_molemax  0.373              0.000             0.186          0.345  0.217            0.080
+HAM_vidir_modern   0.086              0.186             0.000          0.080  0.065            0.079
+HAM_rosendahl      0.047              0.345             0.080          0.000  0.153            0.236
+MSK4               0.203              0.217             0.065          0.153  0.000            0.112
+HAM_vienna_dias    0.219              0.080             0.079          0.236  0.112            0.000
+
+=== Fed-ISIC2019: per-client heterogeneity and performance (mean over 5 seeds) ===
+           client  n_train  n_test  jsd_vs_rest  mean_pairwise_jsd  feature_mmd2  train_test_label_jsd  fedavg_bacc  fedprox_minus_fedavg  fedavg_minus_local  fedavg_minus_pooled  loco_drop  fedavg_tail_sd
+              BCN     9930    2483        0.112              0.186         0.011                 0.001        0.462                -0.005              -0.052               -0.033      0.188           0.016
+HAM_vidir_molemax     3163     791        0.315              0.240         0.042                 0.001        0.649                -0.013              -0.071               -0.057      0.108           0.024
+ HAM_vidir_modern     2691     672        0.040              0.099         0.015                 0.004        0.590                 0.045               0.023                0.062     -0.003           0.061
+    HAM_rosendahl     1807     452        0.048              0.172         0.037                 0.006        0.426                -0.012              -0.014               -0.024      0.051           0.025
+             MSK4      655     164        0.139              0.150         0.076                 0.013        0.442                -0.020              -0.173               -0.081      0.058           0.038
+  HAM_vienna_dias      351      88        0.131              0.145         0.041                 0.024        0.669                 0.019               0.324               -0.019      0.035           0.058
+
+=== Fed-ISIC2019: Spearman rho (exact permutation p) ===
+outcome              fedavg_bacc fedprox_minus_fedavg fedavg_minus_local fedavg_minus_pooled      loco_drop fedavg_tail_sd
+measure                                                                                                                   
+jsd_vs_rest        +0.31 (0.564)        -0.71 (0.136)      -0.60 (0.242)       -0.77 (0.103)  +0.54 (0.297)  -0.37 (0.497)
+mean_pairwise_jsd  -0.14 (0.803)        -0.60 (0.242)      -0.60 (0.242)       -0.66 (0.175)  +0.89 (0.033)  -0.94 (0.017)
+feature_mmd2       +0.09 (0.919)        -0.71 (0.136)      -0.49 (0.356)       -0.60 (0.242)  +0.03 (1.000)  +0.14 (0.803)
+n_train            -0.09 (0.919)        +0.03 (1.000)      -0.31 (0.564)       -0.14 (0.803)  +0.60 (0.242)  -0.66 (0.175)
+
+=== Dataset level (2 points; description only) ===
+         dataset  n_clients  mean_pairwise_label_jsd_train  max_pairwise_label_jsd_train  mean_jsd_vs_rest  fedavg_client_sd_bacc  fedavg_worst_client_bacc  fedavg_client_mean_bacc  fedavg_client_cv
+Fed-HeartDisease          4                         0.1816                        0.4161            0.1101                 0.0663                    0.6586                   0.7478            0.0887
+    Fed-ISIC2019          6                         0.1654                        0.3733            0.1309                 0.1039                    0.4062                   0.5398            0.1926
+
+
+====================================================================================================
+PART 6. PER-CLIENT 95% CONFIDENCE INTERVALS (test-set sampling)  (source: results/client_uncertainty/client_uncertainty.txt)
+====================================================================================================
+
+POST-HOC test-sampling uncertainty (stratified bootstrap) from saved final checkpoints; inference only, no training
+Profile: full. Stratified bootstrap, B = 2000, seed 20261220; estimates are means over seeds 0-4; percentile 95% CIs. Definitions: module docstring.
+
+Caveats:
+- The CIs cover test-set sampling only, for these trained models. Seed variance is in the main tables.
+- A stratified bootstrap cannot vary a class with 1 test case. Where granularity_exceeds_ci_width is True, the CI understates the uncertainty: one changed case moves the score by more than the CI width.
+- Heart FedProx equals FedAvg at the selected mu, so its paired differences are 0.
+- Local (own client) uses a different model per client; it enters only the per-client tables.
+
+=== Fed-HeartDisease: per-client balanced accuracy, seed mean [95% CI]; granularity ===
+             n_test  min_class_support  granularity_one_case_flip                FedAvg     FedProx(mu=0.001)    Local (own client)                Pooled
+client                                                                                                                                                   
+Cleveland       104                 48                      0.010  0.752 [0.684, 0.815]  0.752 [0.684, 0.815]  0.747 [0.665, 0.827]  0.760 [0.675, 0.841]
+Hungary          89                 33                      0.015  0.754 [0.683, 0.824]  0.754 [0.683, 0.824]  0.751 [0.658, 0.840]  0.785 [0.704, 0.863]
+Switzerland      16                  1                      0.500  0.827 [0.733, 0.920]  0.827 [0.733, 0.920]  0.433 [0.393, 0.467]  0.867 [0.767, 0.967]
+LongBeachVA      45                 10                      0.050  0.659 [0.519, 0.787]  0.659 [0.519, 0.787]  0.579 [0.449, 0.717]  0.671 [0.514, 0.807]
+  CI understates the uncertainty (one-case flip > CI width): Switzerland / FedAvg, Switzerland / FedProx(mu=0.001), Switzerland / Pooled, Switzerland / Local (own client)
+
+=== Fed-HeartDisease: paired per-client differences [95% CI] ===
+comparison  FedAvg minus Local (own client)      FedAvg minus Pooled FedProx(mu=0.001) minus FedAvg
+client                                                                                             
+Cleveland           +0.005 [-0.046, +0.058]  -0.008 [-0.056, +0.041]        +0.000 [+0.000, +0.000]
+Hungary             +0.003 [-0.058, +0.067]  -0.031 [-0.089, +0.029]        +0.000 [+0.000, +0.000]
+Switzerland       +0.393 [+0.300, +0.467] *  -0.040 [-0.113, +0.020]        +0.000 [+0.000, +0.000]
+LongBeachVA         +0.080 [-0.050, +0.213]  -0.013 [-0.074, +0.049]        +0.000 [+0.000, +0.000]
+  (* the CI excludes 0)
+
+=== Fed-HeartDisease: client-wise summaries [95% CI] ===
+  FedAvg: client_mean: +0.7478 [+0.6993, +0.7935]
+  FedAvg: client_sd: +0.0663 [+0.0423, +0.1301]
+  FedAvg: worst: +0.6586 [+0.5186, +0.7263]
+  FedProx(mu=0.001): client_mean: +0.7478 [+0.6993, +0.7935]
+  FedProx(mu=0.001): client_sd: +0.0663 [+0.0423, +0.1301]
+  FedProx(mu=0.001): worst: +0.6586 [+0.5186, +0.7263]
+  Pooled: client_mean: +0.7707 [+0.7143, +0.8242]
+  Pooled: client_sd: +0.0696 [+0.0277, +0.1397]
+  Pooled: worst: +0.6714 [+0.5143, +0.7706]
+  FedProx(mu=0.001) minus FedAvg: client_mean: +0.0000 [+0.0000, +0.0000]
+  FedProx(mu=0.001) minus FedAvg: client_sd: +0.0000 [+0.0000, +0.0000]
+  FedProx(mu=0.001) minus FedAvg: worst: +0.0000 [+0.0000, +0.0000]
+  FedAvg minus Pooled: client_mean: -0.0229 [-0.0527, +0.0054]
+  FedAvg minus Pooled: client_sd: -0.0033 [-0.0323, +0.0319]
+  FedAvg minus Pooled: worst: -0.0129 [-0.0859, +0.0415]
+
+=== Fed-ISIC2019: per-client balanced accuracy, seed mean [95% CI]; granularity ===
+                   n_test  min_class_support  granularity_one_case_flip                FedAvg         FedProx(mu=1)    Local (own client)                Pooled
+client                                                                                                                                                         
+BCN                  2483                 24                      0.005  0.462 [0.427, 0.495]  0.457 [0.424, 0.489]  0.514 [0.478, 0.550]  0.495 [0.457, 0.532]
+HAM_vidir_molemax     791                  4                      0.050  0.649 [0.529, 0.772]  0.637 [0.516, 0.760]  0.720 [0.673, 0.761]  0.706 [0.604, 0.820]
+HAM_vidir_modern      672                  1                      0.143  0.590 [0.540, 0.639]  0.635 [0.586, 0.684]  0.567 [0.518, 0.613]  0.529 [0.476, 0.577]
+HAM_rosendahl         452                 10                      0.014  0.426 [0.380, 0.478]  0.414 [0.372, 0.461]  0.440 [0.388, 0.497]  0.450 [0.395, 0.512]
+MSK4                  164                 49                      0.007  0.442 [0.385, 0.496]  0.422 [0.365, 0.475]  0.615 [0.544, 0.684]  0.523 [0.450, 0.596]
+HAM_vienna_dias        88                  1                      0.250  0.669 [0.532, 0.815]  0.688 [0.553, 0.828]  0.345 [0.270, 0.417]  0.688 [0.600, 0.811]
+  CI understates the uncertainty (one-case flip > CI width): HAM_vidir_modern / FedAvg, HAM_vidir_modern / FedProx(mu=1), HAM_vidir_modern / Pooled, HAM_vienna_dias / Pooled, HAM_vidir_modern / Local (own client), HAM_vienna_dias / Local (own client)
+
+=== Fed-ISIC2019: paired per-client differences [95% CI] ===
+comparison        FedAvg minus Local (own client)        FedAvg minus Pooled FedProx(mu=1) minus FedAvg
+client                                                                                                 
+BCN                     -0.052 [-0.075, -0.029] *  -0.033 [-0.047, -0.018] *    -0.005 [-0.011, +0.002]
+HAM_vidir_molemax         -0.071 [-0.195, +0.059]  -0.057 [-0.112, -0.013] *  -0.013 [-0.020, -0.006] *
+HAM_vidir_modern          +0.023 [-0.018, +0.060]  +0.062 [+0.036, +0.087] *  +0.045 [+0.035, +0.053] *
+HAM_rosendahl             -0.014 [-0.055, +0.029]    -0.024 [-0.056, +0.008]    -0.012 [-0.026, +0.003]
+MSK4                    -0.173 [-0.242, -0.105] *  -0.081 [-0.144, -0.018] *  -0.020 [-0.036, -0.004] *
+HAM_vienna_dias         +0.324 [+0.162, +0.492] *    -0.019 [-0.128, +0.122]    +0.019 [-0.002, +0.044]
+  (* the CI excludes 0)
+
+=== Fed-ISIC2019: client-wise summaries [95% CI] ===
+  FedAvg: client_mean: +0.5398 [+0.5049, +0.5759]
+  FedAvg: client_sd: +0.1039 [+0.0755, +0.1498]
+  FedAvg: worst: +0.4062 [+0.3618, +0.4359]
+  FedProx(mu=1): client_mean: +0.5421 [+0.5079, +0.5777]
+  FedProx(mu=1): client_sd: +0.1164 [+0.0888, +0.1600]
+  FedProx(mu=1): worst: +0.3900 [+0.3487, +0.4205]
+  Pooled: client_mean: +0.5649 [+0.5344, +0.5981]
+  Pooled: client_sd: +0.0974 [+0.0682, +0.1421]
+  Pooled: worst: +0.4496 [+0.3954, +0.4884]
+  FedProx(mu=1) minus FedAvg: client_mean: +0.0023 [-0.0030, +0.0082]
+  FedProx(mu=1) minus FedAvg: client_sd: +0.0125 [+0.0040, +0.0207]
+  FedProx(mu=1) minus FedAvg: worst: -0.0162 [-0.0302, +0.0003]
+  FedAvg minus Pooled: client_mean: -0.0252 [-0.0488, +0.0005]
+  FedAvg minus Pooled: client_sd: +0.0065 [-0.0194, +0.0416]
+  FedAvg minus Pooled: worst: -0.0434 [-0.0795, -0.0123]

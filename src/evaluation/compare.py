@@ -117,10 +117,13 @@ def compare(ds, cfg, profile, log=print):
              "mu was selected on validation data held out from the training sets "
              f"(see results/{key}/fedprox_selected_mu.json). Test data was not used for any selection.", ""]
     stat_rows = []
+    prim_res = []
     for m, desc in ROW_METRICS:
         r = paired([fa[s][m] for s in seeds], [fp[s][m] for s in seeds])
         stat_rows.append({"dataset": dname, "comparison": "FedAvg vs FedProx (primary)", "metric": m, **r})
         lines.append(_fmt(desc, r))
+        prim_res.append((desc, r))
+    lines += _summary(prim_res, "FedAvg", "FedProx")
     # pooled vs FedAvg for context
     po = per_seed["Pooled"]
     lines += ["", f"--- Context: Pooled (a) vs FedAvg (b), paired by seed (same initial weights) ---"]
@@ -139,10 +142,13 @@ def compare(ds, cfg, profile, log=print):
     es = sorted(set(ext["FedAvg"]) & set(ext["FedProx"]))
     if es:
         lines += ["", f"--- Secondary (pre-specified): extended training, R={R} rounds, paired by seed (n={len(es)}) ---"]
+        ext_res = []
         for m, desc in ROW_METRICS[:8]:
             r = paired([ext["FedAvg"][s][m] for s in es], [ext["FedProx"][s][m] for s in es])
             stat_rows.append({"dataset": dname, "comparison": f"FedAvg vs FedProx (extended R={R})", "metric": m, **r})
             lines.append(_fmt(desc, r))
+            ext_res.append((desc, r))
+        lines += _summary(ext_res, "FedAvg", "FedProx")
         lines.append("   Extended-round values (FedAvg / FedProx means): " + "; ".join(
             f"{m}: {np.nanmean([ext['FedAvg'][s][m] for s in es]):.3f} / "
             f"{np.nanmean([ext['FedProx'][s][m] for s in es]):.3f}" for m, _ in ROW_METRICS[:3]))
@@ -178,12 +184,38 @@ def compare(ds, cfg, profile, log=print):
                "client_std_balanced_accuracy"]].to_string(index=False))
 
 
+def _d(x):
+    """Signed difference for display. Display only: every calculation uses full precision.
+    Non-zero values that would print as +0.0000 or -0.0000 at four decimals use scientific notation."""
+    return f"{x:+.3e}" if x != 0 and abs(x) < 5e-5 else f"{x:+.4f}"
+
+
 def _fmt(desc, r):
     if r["n_pairs"] < 2 or np.isnan(r.get("mean_diff_b_minus_a", np.nan)):
         return f"{desc}: not computable ({r.get('note', '')})"
     s = (f"{desc}: a={r['mean_a']:.4f}±{r['std_a']:.4f}, b={r['mean_b']:.4f}±{r['std_b']:.4f}, "
-         f"diff(b-a)={r['mean_diff_b_minus_a']:+.4f}")
+         f"diff(b-a)={_d(r['mean_diff_b_minus_a'])}")
     if r.get("note") == "all paired differences are zero":
         return s + " (identical in every pair to within 1e-6; no test)"
-    return s + (f" [95% CI {r['ci95_low']:+.4f}, {r['ci95_high']:+.4f}], paired t={r['t_stat']:.3f} "
+    return s + (f" [95% CI {_d(r['ci95_low'])}, {_d(r['ci95_high'])}], paired t={r['t_stat']:.3f} "
                 f"p={r['t_p']:.4f}, Wilcoxon W={r['wilcoxon_stat']:.1f} p={r['wilcoxon_p']:.4f}, n={r['n_pairs']}")
+
+
+def _summary(results, name_a="a", name_b="b", tiny=1e-3):
+    """One plain-language line when some metrics are identical in every pair and others differ by less
+    than `tiny` (a very small numerical difference). Run time is excluded. Returns [] otherwise."""
+    same = [d for d, r in results if r.get("note") == "all paired differences are zero"]
+    small = [(d, r) for d, r in results if r.get("note") == "" and not d.lower().startswith("run time")
+             and abs(r["mean_diff_b_minus_a"]) < tiny]
+    if not same or not small:
+        return []
+    out = ["   Summary: identical in every seed pair (to within 1e-6): " + "; ".join(same) + "."]
+    for d, r in small:
+        n = r["n_pairs"]
+        side = (f"entirely above zero: {name_b} is higher" if r["ci95_low"] > 0 else
+                f"entirely below zero: {name_a} is higher" if r["ci95_high"] < 0 else "includes zero")
+        out.append(f"   {d} has a very small numerical difference: mean diff(b-a)={_d(r['mean_diff_b_minus_a'])}, "
+                   f"95% CI [{_d(r['ci95_low'])}, {_d(r['ci95_high'])}] ({side}); paired t p={r['t_p']:.4f}; "
+                   f"exact Wilcoxon p={r['wilcoxon_p']:.4f} (the smallest attainable with n={n} is "
+                   f"{2 / 2 ** n:.4f}). This is far below the 0.01 practical-significance threshold.")
+    return out
