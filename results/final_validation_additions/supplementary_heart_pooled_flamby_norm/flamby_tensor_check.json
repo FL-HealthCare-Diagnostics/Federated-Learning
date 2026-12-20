@@ -1,0 +1,12 @@
+{
+ "train": {
+  "n_flamby": 486,
+  "n_ours": 486,
+  "max_abs_diff_sorted_rows": 0.0
+ },
+ "test": {
+  "n_flamby": 254,
+  "n_ours": 254,
+  "max_abs_diff_sorted_rows": 0.0
+ }
+}

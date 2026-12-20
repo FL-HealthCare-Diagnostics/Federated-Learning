@@ -1,0 +1,107 @@
+{
+ "grad_check_max_abs_error": 0.0,
+ "grad_check_grad_norm": 0.00014871335588395596,
+ "reference_unchanged_after_backward": true,
+ "reference_in_optimizer": "no: model_initial is a deepcopy made inside _prox_local_train and is never passed to the optimizer",
+ "checkpoints": [
+  {
+   "seed": 0,
+   "weights_bit_identical": false,
+   "max_abs_weight_diff": 7.62939453125e-06,
+   "weight_diff_l2": 1.7097794625442475e-05,
+   "weight_l2": 0.5946789979934692,
+   "relative_diff": 2.8751300589280676e-05,
+   "max_abs_test_prob_diff": 1.2695789337158203e-05,
+   "test_prediction_flips": 0,
+   "closest_test_prob_to_threshold": 0.00019553303718566895,
+   "round0_train_loss_diff": 0.0,
+   "max_round_train_loss_diff": 4.349422062399633e-06,
+   "final_round_train_loss_diff": 3.8686603185400514e-06,
+   "recorded_mu_fedprox": 0.001,
+   "recorded_hp_mu": 0.001
+  },
+  {
+   "seed": 1,
+   "weights_bit_identical": false,
+   "max_abs_weight_diff": 7.927417755126953e-06,
+   "weight_diff_l2": 1.5690020518377423e-05,
+   "weight_l2": 0.566670298576355,
+   "relative_diff": 2.768809404303603e-05,
+   "max_abs_test_prob_diff": 1.2099742889404297e-05,
+   "test_prediction_flips": 0,
+   "closest_test_prob_to_threshold": 0.0011133551597595215,
+   "round0_train_loss_diff": 0.0,
+   "max_round_train_loss_diff": 3.4514278050012948e-06,
+   "final_round_train_loss_diff": 3.2060185578552947e-06,
+   "recorded_mu_fedprox": 0.001,
+   "recorded_hp_mu": 0.001
+  },
+  {
+   "seed": 2,
+   "weights_bit_identical": false,
+   "max_abs_weight_diff": 8.806586265563965e-06,
+   "weight_diff_l2": 1.6741645595175214e-05,
+   "weight_l2": 0.5220673084259033,
+   "relative_diff": 3.2067983045430137e-05,
+   "max_abs_test_prob_diff": 1.6421079635620117e-05,
+   "test_prediction_flips": 0,
+   "closest_test_prob_to_threshold": 0.00032642483711242676,
+   "round0_train_loss_diff": 0.0,
+   "max_round_train_loss_diff": 4.04857804259251e-06,
+   "final_round_train_loss_diff": 3.7201392798502653e-06,
+   "recorded_mu_fedprox": 0.001,
+   "recorded_hp_mu": 0.001
+  },
+  {
+   "seed": 3,
+   "weights_bit_identical": false,
+   "max_abs_weight_diff": 7.2605907917022705e-06,
+   "weight_diff_l2": 1.7500051399110816e-05,
+   "weight_l2": 0.6640801429748535,
+   "relative_diff": 2.6352318442645386e-05,
+   "max_abs_test_prob_diff": 1.4096498489379883e-05,
+   "test_prediction_flips": 0,
+   "closest_test_prob_to_threshold": 0.0012034773826599121,
+   "round0_train_loss_diff": 0.0,
+   "max_round_train_loss_diff": 4.381309320899973e-06,
+   "final_round_train_loss_diff": 4.0393797948734544e-06,
+   "recorded_mu_fedprox": 0.001,
+   "recorded_hp_mu": 0.001
+  },
+  {
+   "seed": 4,
+   "weights_bit_identical": false,
+   "max_abs_weight_diff": 7.539987564086914e-06,
+   "weight_diff_l2": 1.5268575225491077e-05,
+   "weight_l2": 0.7487573027610779,
+   "relative_diff": 2.0391888224912778e-05,
+   "max_abs_test_prob_diff": 1.52587890625e-05,
+   "test_prediction_flips": 0,
+   "closest_test_prob_to_threshold": 0.002593398094177246,
+   "round0_train_loss_diff": 0.0,
+   "max_round_train_loss_diff": 3.293463232023619e-06,
+   "final_round_train_loss_diff": 3.0406953867023745e-06,
+   "recorded_mu_fedprox": 0.001,
+   "recorded_hp_mu": 0.001
+  }
+ ],
+ "pilot": {
+  "median_squared_drift_D": 0.0019710203230829393,
+  "median_train_loss_L": 0.6175015456590456,
+  "mu_ref": 626.580597295101,
+  "learning_rate": 0.001,
+  "mu_grid": [
+   1.0,
+   10.0,
+   100.0,
+   1000.0
+  ]
+ },
+ "magnitude": {
+  "typical_end_of_round_drift_norm": 0.044396174644702656,
+  "proximal_grad_norm_at_typical_drift": 4.439617464470266e-05,
+  "per_step_parameter_change_lr_x_grad": 4.4396174644702656e-08,
+  "proximal_term_value_at_typical_drift": 9.855101615414697e-07,
+  "ratio_to_median_train_loss": 1.5959638780979192e-06
+ }
+}

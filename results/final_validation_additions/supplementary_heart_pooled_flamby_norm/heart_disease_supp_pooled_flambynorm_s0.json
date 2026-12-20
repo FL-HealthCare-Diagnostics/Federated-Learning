@@ -1,0 +1,120 @@
+{
+ "experiment_id": "heart_disease_supp_pooled_flambynorm_s0",
+ "label": "SUPPLEMENTARY: pooled baseline with FLamby pooled-mode normalisation",
+ "profile": "full",
+ "dataset": "Fed-HeartDisease",
+ "method": "pooled",
+ "seed": 0,
+ "train_clients": [
+  "Cleveland",
+  "Hungary",
+  "Switzerland",
+  "LongBeachVA"
+ ],
+ "n_train_samples": 486,
+ "hyperparameters": {
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "batch_size": 4,
+  "epochs": 50,
+  "source": "FLamby common.py: LR, BATCH_SIZE, NUM_EPOCHS_POOLED, Optimizer"
+ },
+ "normalisation": "pooled training statistics (FLamby FedHeartDisease(pooled=True))",
+ "environment": {
+  "python": "3.12.4",
+  "os": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+  "torch": "2.16.0+cpu",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "sklearn": "1.10.0",
+  "scipy": "1.18.1",
+  "flamby_commit": "edacf54d5211520583b0133d55ac39b6fda8324b",
+  "device": "cpu",
+  "torch_threads": 8
+ },
+ "start_time": "2026-12-20T12:23:59",
+ "eval_A_pooled_norm": {
+  "pooled": {
+   "accuracy": 0.7913385826771654,
+   "balanced_accuracy": 0.7910072612176504,
+   "roc_auc": 0.8817104201576366,
+   "ece": 0.051569075763636216,
+   "macro_f1": 0.7910762784201133
+  },
+  "per_client": {
+   "Cleveland": {
+    "n": 104,
+    "accuracy": 0.7692307692307693,
+    "balanced_accuracy": 0.7678571428571428,
+    "roc_auc": 0.8679315476190476,
+    "ece": 0.08946750707064682
+   },
+   "Hungary": {
+    "n": 89,
+    "accuracy": 0.797752808988764,
+    "balanced_accuracy": 0.777056277056277,
+    "roc_auc": 0.8755411255411255,
+    "ece": 0.05623539560212847
+   },
+   "Switzerland": {
+    "n": 16,
+    "accuracy": 0.8125,
+    "balanced_accuracy": 0.9,
+    "roc_auc": 0.9333333333333333,
+    "ece": 0.18324992433190346
+   },
+   "LongBeachVA": {
+    "n": 45,
+    "accuracy": 0.8222222222222222,
+    "balanced_accuracy": 0.6357142857142857,
+    "roc_auc": 0.7771428571428571,
+    "ece": 0.13713139328691692
+   }
+  }
+ },
+ "eval_B_per_centre_norm": {
+  "pooled": {
+   "accuracy": 0.7480314960629921,
+   "balanced_accuracy": 0.7477812946068392,
+   "roc_auc": 0.8153664742754297,
+   "ece": 0.0735556680588125,
+   "macro_f1": 0.7477812946068392
+  },
+  "per_client": {
+   "Cleveland": {
+    "n": 104,
+    "accuracy": 0.7788461538461539,
+    "balanced_accuracy": 0.78125,
+    "roc_auc": 0.8601190476190476,
+    "ece": 0.09477554313623564
+   },
+   "Hungary": {
+    "n": 89,
+    "accuracy": 0.7640449438202247,
+    "balanced_accuracy": 0.7813852813852814,
+    "roc_auc": 0.8733766233766235,
+    "ece": 0.07180980546923166
+   },
+   "Switzerland": {
+    "n": 16,
+    "accuracy": 0.75,
+    "balanced_accuracy": 0.8666666666666667,
+    "roc_auc": 0.9333333333333333,
+    "ece": 0.20474302954971793
+   },
+   "LongBeachVA": {
+    "n": 45,
+    "accuracy": 0.6444444444444445,
+    "balanced_accuracy": 0.7,
+    "roc_auc": 0.7514285714285713,
+    "ece": 0.2290316452479197
+   }
+  }
+ },
+ "final_epoch_train_loss": 0.4191573959027157,
+ "checkpoint": "results/final_validation_additions/supplementary_heart_pooled_flamby_norm/checkpoints/heart_disease_supp_pooled_flambynorm_s0.pt",
+ "end_time": "2026-12-20T12:24:03",
+ "duration_seconds": 3.66,
+ "status": "completed"
+}

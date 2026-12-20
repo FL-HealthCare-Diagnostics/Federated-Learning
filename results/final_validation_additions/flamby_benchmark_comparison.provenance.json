@@ -1,0 +1,32 @@
+{
+ "heart_disease": {
+  "seeds": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "lr": {
+   "FedAvg100": 0.001,
+   "FedProx100": 0.001,
+   "Pooled Training": 0.001
+  },
+  "fedprox_mu": 0.01
+ },
+ "isic2019": {
+  "seeds": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "lr": {
+   "FedAvg100": 0.01,
+   "FedProx100": 0.01,
+   "Pooled Training": 0.0005
+  },
+  "fedprox_mu": 0.001
+ }
+}

@@ -9,6 +9,13 @@ dependencies that this project does not use (opacus, umap-learn, tensorboard, pr
 |---|---|---|---|
 | `flamby/datasets/fed_heart_disease/dataset.py` line 90 | `np.NaN` changed to `np.nan` | NumPy 2.x removed the `np.NaN` alias | None: they are the same float NaN object |
 
+## Protocol differences from FLamby (FLamby code unchanged)
+- **Heart pooled baseline normalisation:** this project standardises every client with its own training statistics
+  for all methods, including pooled training. FLamby's pooled mode (`FedHeartDisease(pooled=True)`) uses pooled-training
+  statistics. Scientific effect: the pooled baseline is not FLamby's pooled protocol; see `docs/methodology.md` §2.
+- **ISIC backbone:** frozen EfficientNet-B0 with a trained head on cached features, instead of FLamby's full
+  fine-tuning (`docs/methodology.md`).
+
 ## Download-script substitutions (FLamby code unchanged)
 - **Heart:** `scripts/download_heart.py` replaces FLamby's interactive `download.py`. It uses the same URLs and FLamby's published MD5 hashes, and writes the same FLamby config keys.
 - **ISIC 2019:** FLamby's URL `isic-challenge-data.s3.amazonaws.com/2019/` now serves a
