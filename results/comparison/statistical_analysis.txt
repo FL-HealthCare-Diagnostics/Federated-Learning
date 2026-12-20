@@ -4,12 +4,14 @@ mu was selected on validation data held out from the training sets (see results/
 Balanced accuracy (pooled test): a=0.7219±0.0167, b=0.7219±0.0167, diff(b-a)=+0.0000 (identical in every pair to within 1e-6; no test)
 Macro F1 (pooled test): a=0.7204±0.0163, b=0.7204±0.0163, diff(b-a)=+0.0000 (identical in every pair to within 1e-6; no test)
 ROC-AUC (pooled test): a=0.7892±0.0130, b=0.7892±0.0130, diff(b-a)=+0.0000 (identical in every pair to within 1e-6; no test)
-ECE (pooled test): a=0.0779±0.0146, b=0.0779±0.0146, diff(b-a)=+0.0000 [95% CI +0.0000, +0.0000], paired t=7.213 p=0.0020, Wilcoxon W=0.0 p=0.0625, n=5
+ECE (pooled test): a=0.0779±0.0146, b=0.0779±0.0146, diff(b-a)=+2.532e-06 [95% CI +1.557e-06, +3.506e-06], paired t=7.213 p=0.0020, Wilcoxon W=0.0 p=0.0625, n=5
 Mean client balanced accuracy: a=0.7478±0.0172, b=0.7478±0.0172, diff(b-a)=+0.0000 (identical in every pair to within 1e-6; no test)
 Std of client balanced accuracy (lower = more uniform): a=0.0663±0.0195, b=0.0663±0.0195, diff(b-a)=+0.0000 (identical in every pair to within 1e-6; no test)
 Worst-client balanced accuracy: a=0.6586±0.0439, b=0.6586±0.0439, diff(b-a)=+0.0000 (identical in every pair to within 1e-6; no test)
 Worst-client ROC-AUC (clients with defined AUC): a=0.7189±0.0160, b=0.7189±0.0160, diff(b-a)=+0.0000 (identical in every pair to within 1e-6; no test)
 Run time incl. per-round evaluation (s): a=3.1254±0.6021, b=4.9584±0.7203, diff(b-a)=+1.8330 [95% CI +0.9183, +2.7477], paired t=5.564 p=0.0051, Wilcoxon W=0.0 p=0.0625, n=5
+   Summary: identical in every seed pair (to within 1e-6): Balanced accuracy (pooled test); Macro F1 (pooled test); ROC-AUC (pooled test); Mean client balanced accuracy; Std of client balanced accuracy (lower = more uniform); Worst-client balanced accuracy; Worst-client ROC-AUC (clients with defined AUC).
+   ECE (pooled test) has a very small numerical difference: mean diff(b-a)=+2.532e-06, 95% CI [+1.557e-06, +3.506e-06] (entirely above zero: FedProx is higher); paired t p=0.0020; exact Wilcoxon p=0.0625 (the smallest attainable with n=5 is 0.0625). This is far below the 0.01 practical-significance threshold.
 
 --- Context: Pooled (a) vs FedAvg (b), paired by seed (same initial weights) ---
 Balanced accuracy (pooled test): a=0.7269±0.0017, b=0.7219±0.0167, diff(b-a)=-0.0050 [95% CI -0.0271, +0.0170], paired t=-0.632 p=0.5619, Wilcoxon W=5.0 p=0.6250, n=5
@@ -24,7 +26,7 @@ Worst-client balanced accuracy: a=0.6714±0.0000, b=0.6586±0.0439, diff(b-a)=-0
 Balanced accuracy (pooled test): a=0.7424±0.0021, b=0.7424±0.0021, diff(b-a)=+0.0000 (identical in every pair to within 1e-6; no test)
 Macro F1 (pooled test): a=0.7423±0.0021, b=0.7423±0.0021, diff(b-a)=+0.0000 (identical in every pair to within 1e-6; no test)
 ROC-AUC (pooled test): a=0.8076±0.0017, b=0.8076±0.0017, diff(b-a)=+0.0000 (identical in every pair to within 1e-6; no test)
-ECE (pooled test): a=0.0596±0.0105, b=0.0596±0.0105, diff(b-a)=-0.0000 (identical in every pair to within 1e-6; no test)
+ECE (pooled test): a=0.0596±0.0105, b=0.0596±0.0105, diff(b-a)=-1.006e-07 (identical in every pair to within 1e-6; no test)
 Mean client balanced accuracy: a=0.7771±0.0041, b=0.7771±0.0041, diff(b-a)=+0.0000 (identical in every pair to within 1e-6; no test)
 Std of client balanced accuracy (lower = more uniform): a=0.0596±0.0057, b=0.0596±0.0057, diff(b-a)=+0.0000 (identical in every pair to within 1e-6; no test)
 Worst-client balanced accuracy: a=0.6886±0.0064, b=0.6886±0.0064, diff(b-a)=+0.0000 (identical in every pair to within 1e-6; no test)
