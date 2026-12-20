@@ -145,8 +145,12 @@ results are identical to FedAvg's to the reported precision.
 | FedProx (μ = 0.001) | 0.722 ± 0.017 | 0.789 ± 0.013 | 0.078 ± 0.015 | 0.748 ± 0.017 | 0.066 | 0.659 ± 0.044 (LongBeachVA) |
 | Local (own client) | n/a | n/a | n/a | 0.628 ± 0.014 | 0.134 | 0.433 ± 0.062 (Switzerland) |
 
-- **FedAvg vs FedProx:** no difference. The differences are of order 1e-6, caused by the tiny μ, and counted as
-  zero.
+- **FedAvg vs FedProx:** no practical difference. Every label-based metric (balanced accuracy, F1, ROC-AUC, worst
+  client) is identical. ECE differs by +2.5e-6 (95% CI 1.6e-6 to 3.5e-6; paired t p = 0.002; Wilcoxon p = 0.0625, the
+  minimum attainable with n = 5). This is detectable only because it is perfectly consistent across seeds, and it is
+  practically negligible. At the validation-selected μ = 0.001 the proximal term is about 1e-6 of the loss, so FedProx
+  reduces to FedAvg; FLamby's own benchmark (μ = 0.01) shows FedProx identical to FedAvg on Heart as well
+  (`results/final_validation_additions/fedprox_heart_validation.md`).
 - **Pooled vs FedAvg:**
   - Pooled has higher mean client balanced accuracy, by 0.023 (paired t p = 0.040).
   - Pooled is better calibrated, with ECE lower by 0.022 (p = 0.015).

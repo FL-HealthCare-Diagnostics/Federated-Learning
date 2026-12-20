@@ -31,6 +31,14 @@ differential privacy and does not prevent leakage through model updates. Nothing
   drop rows still missing a value (920 to 740 records), one-hot encode cp and restecg (drop-first; 13 features),
   and standardise **per client with that client's own training statistics**. No test data and no other
   client's data is used. Our reimplementation matches FLamby's normalised tensors exactly (maximum absolute difference 0.0).
+  - **Pooled baseline (deviation from FLamby's pooled mode):** the pooled model is trained on the concatenation of these
+    per-client-standardised features, so every method sees identical inputs. FLamby's `FedHeartDisease(pooled=True)`
+    instead standardises with pooled-training statistics, for both training and its "Pooled Test". Pooled results are
+    therefore not directly comparable with FLamby's pooled benchmark (pooled-test accuracy 0.728 here vs 0.795 in
+    FLamby's shipped results; see `results/final_validation_additions/final_experiment_audit.md`, F3). A supplementary
+    run with FLamby's pooled normalisation (`results/final_validation_additions/supplementary_heart_pooled_flamby_norm/`)
+    reproduces FLamby's pooled-test accuracy (0.796 ± 0.003 vs 0.795 ± 0.003). It leaves mean client balanced accuracy
+    almost unchanged (0.774 vs 0.771) but lowers the worst client, LongBeachVA (0.636 vs 0.671).
 - **ISIC preprocessing** (FLamby): resize so the shorter side is 224 px and apply Shades-of-Grey colour constancy.
   Training uses FLamby's augmentations (random scale, rotation, brightness/contrast, flip, affine shear,
   random crop to 200, coarse dropout, ImageNet normalisation). Test images get CenterCrop(200) and
@@ -171,6 +179,11 @@ attacks on individual client updates are not evaluated.
 ## 11. Reproducibility
 - Fixed seeds and seeded DataLoader generators; `num_workers=0` in training; `torch.use_deterministic_algorithms`.
 - CPU only, with controlled thread count (`FLH_TORCH_THREADS`, default 8).
+  - Recording artefact: the run record captures the thread count when it is created, before `set_seed()` sets it. The
+    first run in each fresh process therefore records the machine default (10) although it trained with 8 threads
+    (9 of 566 records).
+  - The post-hoc μ-sensitivity records (`*_sens_*`) do not store `train_clients`, `round_log` or a checkpoint; they
+    train on all clients.
 - Each run's JSON record holds its config, environment (Python, OS, library versions, FLamby commit),
   timings, metrics and checkpoint path.
 - Identical results are expected on this software stack. They are not guaranteed across CPUs, thread counts or

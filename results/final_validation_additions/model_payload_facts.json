@@ -1,0 +1,22 @@
+{
+ "heart_disease": {
+  "d_parameters": 14,
+  "trainable": 14,
+  "tensor_shapes": "[(1, 13), (1,)]",
+  "dtype": "torch.float32",
+  "bytes_per_parameter": 4,
+  "buffers": 0,
+  "raw_payload_bytes": 56,
+  "torch_save_state_dict_bytes": 1957
+ },
+ "isic2019": {
+  "d_parameters": 10248,
+  "trainable": 10248,
+  "tensor_shapes": "[(8, 1280), (8,)]",
+  "dtype": "torch.float32",
+  "bytes_per_parameter": 4,
+  "buffers": 0,
+  "raw_payload_bytes": 40992,
+  "torch_save_state_dict_bytes": 42853
+ }
+}
