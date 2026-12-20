@@ -1,10 +1,10 @@
 dataset,analysis,strategy,rounds_R,clients_per_round_K,transmitted_parameters_d,bytes_per_parameter_b,estimated_total_bytes,estimated_total_MB,per_client_per_round_upload_bytes,serialized_payload_bytes_measured_in_memory,estimated_total_MB_serialized_payload,local_updates_per_round,note
-Fed-HeartDisease,primary (FLamby budget),FedAvg,2,4,14,4,896,0.000896,56,1957.0,0.031312,5.0,"estimated, not measured network traffic"
-Fed-HeartDisease,primary (FLamby budget),FedProx(mu=0.001),2,4,14,4,896,0.000896,56,1957.0,0.031312,5.0,"estimated, not measured network traffic"
-Fed-HeartDisease,secondary (extended rounds),FedAvg,3,4,14,4,1344,0.001344,56,1957.0,0.046968,5.0,"estimated, not measured network traffic"
-Fed-HeartDisease,secondary (extended rounds),FedProx(mu=0.001),3,4,14,4,1344,0.001344,56,1957.0,0.046968,5.0,"estimated, not measured network traffic"
 Fed-ISIC2019,primary (FLamby budget),FedAvg,2,6,10248,4,983808,0.983808,40992,42853.0,1.028472,5.0,"estimated, not measured network traffic"
 Fed-ISIC2019,primary (FLamby budget),FedProx(mu=0.0001),2,6,10248,4,983808,0.983808,40992,42853.0,1.028472,5.0,"estimated, not measured network traffic"
 Fed-ISIC2019,secondary (extended rounds),FedAvg,3,6,10248,4,1475712,1.475712,40992,42853.0,1.542708,5.0,"estimated, not measured network traffic"
 Fed-ISIC2019,secondary (extended rounds),FedProx(mu=0.0001),3,6,10248,4,1475712,1.475712,40992,42853.0,1.542708,5.0,"estimated, not measured network traffic"
 Fed-ISIC2019,hypothetical: full EfficientNet-B0 fine-tuning (not run),FedAvg or FedProx,2,6,4017796,4,385708416,385.708416,16071184,,,,reference only: what transmitting the whole model would cost
+Fed-HeartDisease,primary (FLamby budget),FedAvg,2,4,14,4,896,0.000896,56,1957.0,0.031312,5.0,"estimated, not measured network traffic"
+Fed-HeartDisease,primary (FLamby budget),FedProx(mu=0.001),2,4,14,4,896,0.000896,56,1957.0,0.031312,5.0,"estimated, not measured network traffic"
+Fed-HeartDisease,secondary (extended rounds),FedAvg,3,4,14,4,1344,0.001344,56,1957.0,0.046968,5.0,"estimated, not measured network traffic"
+Fed-HeartDisease,secondary (extended rounds),FedProx(mu=0.001),3,4,14,4,1344,0.001344,56,1957.0,0.046968,5.0,"estimated, not measured network traffic"

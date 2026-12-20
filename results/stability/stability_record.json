@@ -1,0 +1,71 @@
+{
+  "experiment_id": "stability_posthoc_2026-12-20",
+  "label": "POST-HOC stability analysis from existing round logs (no training); see src/evaluation/stability.py",
+  "profile": "full",
+  "purpose": "per-client temporal stability, FedAvg vs FedProx (research question, stability part)",
+  "config": {
+    "tail_window": "rounds R//2+1..R",
+    "small_class_support": 5,
+    "seed_metrics": [
+      "client_mean_tail_sd",
+      "client_max_tail_sd",
+      "client_mean_tail_abs_change",
+      "xclient_sd_tail_mean",
+      "worst_client_tail_mean",
+      "worst_client_tail_sd",
+      "worst_client_switches"
+    ],
+    "client_metrics": [
+      "tail_sd",
+      "tail_mean_abs_change",
+      "tail_range",
+      "frac_rounds_decreasing",
+      "peak_minus_final"
+    ],
+    "tests": "paired t (by seed) and exact Wilcoxon; Holm within dataset x analysis"
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "training": "none (reads existing logs only)",
+  "inputs_sha256": {
+    "results\\heart_disease\\fedavg_log.csv": "f905ef5a8c3b3baff4076e591406874968b55ac28e15b957ddc7d9fa2eed7fc7",
+    "results\\heart_disease\\fedprox_log.csv": "f3e89ae53ef9e5b7f3534efd33ec8c10166975b9e354782541eafdd2027e2b35",
+    "results\\heart_disease\\fedavg_extended_log.csv": "38c49d2add43eed19a72299dea14b4e61502380fd908a72574467f6a4d8829a2",
+    "results\\heart_disease\\fedprox_extended_log.csv": "e9b1a7718f11896d12b1aa88c09a58cd3e47a352cf0159e5a252ad21708c6dc8",
+    "results\\isic2019\\fedavg_log.csv": "f7acc5f210f7cd2c4c10ee364f1ea97c4062efe78e383a1bc2df9db6d5978569",
+    "results\\isic2019\\fedprox_log.csv": "c619abd41041eb50c801a0a5a9a2a069e3a0d55a8dc3d282a414b5168fbd680f",
+    "results\\isic2019\\fedavg_extended_log.csv": "43942ef7818f23cbf6c9c4946404c43147bc185c8fb7a0b58676aa323f40edaa",
+    "results\\isic2019\\fedprox_extended_log.csv": "6b9b42474fc09f87dde0e0b4a3892303fdb300d3c807f1decc78dbee7fb31f88"
+  },
+  "environment": {
+    "python": "3.12.4",
+    "os": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "torch": "2.16.0+cpu",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "sklearn": "1.10.0",
+    "scipy": "1.18.1",
+    "flamby_commit": "edacf54d5211520583b0133d55ac39b6fda8324b",
+    "device": "cpu",
+    "torch_threads": 10
+  },
+  "start_time": "2026-12-20T07:31:24",
+  "end_time": "2026-12-20T07:31:24",
+  "duration_seconds": 0.49,
+  "outputs": [
+    "client_stability_summary.csv",
+    "per_client_stability.csv",
+    "per_round_cross_client.csv",
+    "per_seed_stability.csv",
+    "seed_stability_summary.csv",
+    "stability_analysis.txt",
+    "stability_tests.csv"
+  ],
+  "status": "completed"
+}

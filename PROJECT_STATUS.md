@@ -25,6 +25,15 @@ _Last updated: 2026-12-18 14:55 (session 2)_
   inference, post-hoc μ sensitivity, LOCO, figures.
 - Run unattended by `scripts/continue_isic.ps1`, 12:30–14:47.
 
+## Post-hoc audit follow-up (2026-12-20)
+- Read-only audit done. Step 1: ISIC client-SD claim qualified in FINAL_PROJECT_REPORT §6.2/§6.5 and the checklist.
+- Step 2: `python -m src.evaluation.stability` writes `results/stability/` (no training). Tests: 28 pass.
+- Step 3: `python -m src.evaluation.stability validation` writes `results/stability/validation_mu/` (246 runs, no training).
+- Step 4: `python -m src.evaluation.heterogeneity_association` writes `results/heterogeneity_association/` (no training). Tests: 31 pass.
+- Step 5: `python -m src.evaluation.client_uncertainty` writes `results/client_uncertainty/` (inference only). Tests: 34 pass.
+- Steps 1-5 of the audit plan are done. FINAL_PROJECT_REPORT.md updated (section 6.8; H1/H2 answers in section 7). Not yet committed. Optional
+  retraining (R1/R3) only with user approval.
+
 ## Current phase
 **Complete.** Results and interpretation: `FINAL_PROJECT_REPORT.md`. Status per requirement:
 `FINAL_COMPLETION_CHECKLIST.md`. Tests: 23 passed. Nothing has been pushed or published.

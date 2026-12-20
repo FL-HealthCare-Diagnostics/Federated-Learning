@@ -1,0 +1,3 @@
+label,dataset,n_clients,mean_pairwise_label_jsd_train,max_pairwise_label_jsd_train,mean_jsd_vs_rest,fedavg_client_sd_bacc,fedavg_worst_client_bacc,fedavg_client_mean_bacc,fedavg_client_cv
+POST-HOC descriptive heterogeneity analysis from existing outputs (no training),Fed-HeartDisease,4,0.1815855364174623,0.4161026036823342,0.11014217778102944,0.06634286268459537,0.6585714285714286,0.7478179112554112,0.0887152630153258
+POST-HOC descriptive heterogeneity analysis from existing outputs (no training),Fed-ISIC2019,6,0.16544568790835154,0.37334375816323034,0.13092731040494843,0.10394194224063129,0.4061919667067289,0.5397668865529228,0.1925682082953046

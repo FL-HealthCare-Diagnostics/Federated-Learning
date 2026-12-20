@@ -175,3 +175,57 @@ attacks on individual client updates are not evaluated.
   timings, metrics and checkpoint path.
 - Identical results are expected on this software stack. They are not guaranteed across CPUs, thread counts or
   library versions, because the order of floating-point reductions can differ.
+
+## 12. Post-hoc additions after the 2026-12-20 audit
+These were added after all experiments had finished, following a read-only audit. No training was run.
+- **ISIC client-spread claim qualified.** The primary FedProx-vs-FedAvg client-SD difference (+0.0125,
+  p = 0.047, uncorrected) is smaller than the shift caused by dropout randomness alone. Re-runs that changed only
+  the evaluation schedule moved FedAvg's client SD by 0.017 and reversed the sign of the difference. It is
+  reported as not robust (FINAL_PROJECT_REPORT §6.2 and §6.5).
+- **Per-client temporal stability** (`src/evaluation/stability.py`, outputs in `results/stability/`). The
+  analysis is computed from the existing per-round logs of the primary and extended runs.
+  - Tail window: rounds R//2+1..R.
+  - Per client: the tail SD, mean absolute round-to-round change and range of test balanced accuracy, the
+    fraction of rounds that decrease, and the drop from the client's peak to the final round.
+  - Per seed: the mean and maximum client tail SD, the cross-client SD and worst-client score over the tail, and
+    the number of times the worst client changes identity.
+  - FedAvg vs FedProx is compared paired by seed, with Holm adjustment within each dataset x analysis family.
+  - The metrics were defined before they were computed. All outputs are labelled post hoc.
+  - Clients with a test class of support <= 5 are flagged.
+  - Caveats: the primary logs are the first R rounds of the extended runs, so the two are not independent. The
+    Heart comparison is degenerate at the selected mu.
+
+- **Stability as a function of μ, on validation data** (`python -m src.evaluation.stability validation`,
+  outputs in `results/stability/validation_mu/`). The analysis is computed from the per-round validation logs of
+  the 246 existing μ-selection runs: every μ in the grid, 3 selection seeds, all clients and every
+  leave-one-client-out subset. Test data is not used.
+  - The metrics and tail window are the same as for the test-split analysis.
+  - Each μ is compared with FedAvg by paired differences and sign counts. No hypothesis tests are run, because
+    n = 3.
+  - Aggregates are repeated excluding clients whose validation set has a single class (Heart Switzerland: 6
+    cases, all positive).
+  - Caveat: the same seeds produced the μ selection, so this is not independent of that choice.
+- **Pairwise label JSD and the heterogeneity-performance association**
+  (`python -m src.evaluation.heterogeneity_association`, outputs in `results/heterogeneity_association/`).
+  - The client x client label JSD matrices (log2) are computed from the training and test label counts.
+  - Spearman rho with exact permutation p-values relates 4 per-client measures to 6 per-client outcomes, within
+    each dataset:
+    - Measures: JSD vs rest, mean pairwise JSD, feature MMD², and n_train as a confounder.
+    - Outcomes: FedAvg balanced accuracy, FedProx minus FedAvg, FedAvg minus local, FedAvg minus pooled, the LOCO
+      drop, and the tail SD from the extended run.
+  - These were fixed before computing anything.
+  - The results are descriptive only: n = 4 and 6, 48 uncorrected associations, and no Heart association can
+    reach p < 0.05.
+  - The dataset-level comparison has 2 points and is a description only.
+- **Per-client test-sampling uncertainty** (`python -m src.evaluation.client_uncertainty`, outputs in
+  `results/client_uncertainty/`). This is inference only, from the saved final checkpoints of the primary FedAvg,
+  FedProx, Pooled and Local runs (seeds 0-4).
+  - Every recomputed per-client balanced accuracy reproduced its run record (200 model x client evaluations).
+  - Stratified bootstrap: B = 2000, seed 20261220, the same resamples shared across models so differences are
+    paired, percentile 95% CIs.
+  - The CIs describe test-set sampling only, conditional on these trained models. Seed and dropout-RNG noise are
+    not included.
+  - Each client also gets a granularity: the jump in balanced accuracy when one case of its smallest test class
+    flips. Where it exceeds the CI width (Heart Switzerland; ISIC HAM_vidir_modern and, for some models,
+    HAM_vienna_dias), the CI understates the uncertainty.
+  - Test predictions are saved in `test_predictions.npz`.

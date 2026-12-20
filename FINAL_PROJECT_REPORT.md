@@ -1,6 +1,6 @@
 # Final project report: Federated Learning for Privacy-Preserving Healthcare Diagnostics
 
-Batch AIML-B07, VVIT. Report date: 2026-12-18.
+Batch AIML-B07, VVIT. Report date: 2026-12-18. Updated 2026-12-20: post-hoc audit analyses, section 6.8.
 
 **Sources.** Every number here comes from a file in `results/`, written by a real run of this repository's
 pipeline in the **full** profile. Smoke-profile outputs (`results/_smoke/`) were used only to test the code and are
@@ -24,6 +24,15 @@ data are non-IID? The comparison uses two FLamby datasets with natural centre pa
 Performance is measured globally (pooled test set), per client, and for the worst client. The comparison also
 covers communication cost and convergence.
 
+The client-level part of the question is how client data differences affect cross-client variance, worst-client
+accuracy and per-client stability across rounds, and whether FedProx gives more stable client-wise performance
+than FedAvg. It comes with two hypotheses:
+- **H1:** greater client heterogeneity may be associated with larger client-wise performance variation.
+- **H2:** FedProx may give more stable client-wise performance than FedAvg in some heterogeneous settings.
+
+Section 6.8 addresses them with post-hoc analyses of the existing outputs. No additional training was run for
+them.
+
 ## 2. What was done
 | Component | Status | Profile |
 |---|---|---|
@@ -43,6 +52,7 @@ covers communication cost and convergence.
 | ISIC lesion-disjoint sensitivity analysis | Done | full |
 | Post-hoc μ sensitivity on test data (descriptive only) | Done | full |
 | Tests (`pytest`), smoke pipeline for both datasets | Pass | smoke |
+| Post-hoc client stability, pairwise JSD, heterogeneity association, per-client CIs (no training; section 6.8) | Done | full |
 
 ## 3. Data (Phase 3)
 Both datasets use the official FLamby partitions without change.
@@ -178,9 +188,14 @@ The validation gain of μ = 1 over FedAvg (+0.008) was within the seed spread.
   - No significant difference in pooled balanced accuracy: diff −0.0065, 95 % CI [−0.0150, +0.0019], p = 0.099.
   - No significant difference in mean client balanced accuracy (+0.002, p = 0.78) or worst-client balanced
     accuracy (−0.016, p = 0.30).
-  - FedProx has lower ROC-AUC, by 0.0054 (p = 0.0002), and a slightly larger spread across clients (+0.0125,
-    p = 0.047). Both differences are statistically detectable but of practically negligible size (< 0.01) or
-    borderline.
+  - FedProx has lower ROC-AUC, by 0.0054 (p = 0.0002). The difference is practically negligible (< 0.01) but
+    reproducible: the post-hoc re-runs (section 6.5) give −0.005 to −0.006 in every seed.
+  - FedProx also shows a larger spread across clients in these runs (+0.0125, p = 0.047, uncorrected for the
+    9 metrics tested). **This difference is not robust, and is not evidence that FedProx is less stable:**
+    - It is smaller than the shift caused by dropout randomness alone. Re-running FedAvg with the same seeds and
+      configuration, changing only how often evaluation runs, moved its client SD from 0.104 to 0.121.
+    - In those re-runs the sign reverses: FedProx 0.120 vs FedAvg 0.121.
+    - See section 6.5 and `docs/error_log.md`.
   - **The validation advantage of μ = 1 did not carry over to the test set.**
 - **Pooled vs FedAvg:**
   - Pooled is better on pooled-test balanced accuracy, by 0.061 (p = 0.008), and on ROC-AUC, by 0.023
@@ -259,9 +274,14 @@ HAM_vienna_dias 0.01. The scores below are balanced accuracy on the held-out cen
   - The lower spread across clients at large μ comes from all clients doing worse, not from fairer performance.
   - No μ improves the worst client. On the test set, as on validation, FedProx offers no benefit at this budget.
   - These runs evaluate only at the end of training, while the primary runs evaluate every round. Evaluation
-    advances PyTorch's global RNG, which changes the dropout masks of the ISIC head, so the μ = 0 and μ = 1 rows
-    differ from the primary FedAvg and FedProx results by 0.003–0.006 (`docs/error_log.md`).
-  - Comparisons within each analysis remain exactly paired. The gap is a useful measure of training noise.
+    advances PyTorch's global RNG, which changes the dropout masks of the ISIC head (`docs/error_log.md`).
+    - Pooled-test balanced accuracy of the μ = 0 and μ = 1 rows differs from the primary FedAvg and FedProx
+      results by 0.003–0.007.
+    - The client-dispersion metrics shift more. FedAvg's client SD is 0.121 here vs 0.104 in the primary runs
+      (per seed up to +0.041), and its worst client is 0.390 vs 0.406.
+  - Comparisons within each analysis remain exactly paired. The gap is a useful measure of training noise. A
+    FedProx-vs-FedAvg difference in client spread or worst-client score smaller than about 0.02 cannot be told
+    apart from this noise.
 
 These analyses were added after μ was selected. They were not used to choose μ.
 
@@ -291,6 +311,105 @@ per-sample loss, where 0.5 means no signal.
 This single weak attack finds little membership signal against these low-capacity models. That does not show
 privacy: stronger attacks, and access to client updates, are not evaluated, and no formal guarantee is given.
 
+### 6.8 Client heterogeneity and stability (post-hoc, added 2026-12-20; no training)
+These analyses followed a read-only audit of the finished results. They reuse existing round logs, run records and
+checkpoints. The metrics were defined before they were computed. Definitions are in `docs/methodology.md` section
+12 and in each module's docstring. All values are descriptive.
+
+**(a) Stability across rounds, test split** (`results/stability/`, `src/evaluation/stability.py`). For each client
+and seed, stability is the SD of test balanced accuracy over the second half of the rounds, the "tail SD"; lower
+means more stable. FedAvg and FedProx are paired by seed (n = 5), with Holm adjustment over 7 metrics.
+- **Heart:** FedProx's per-round per-client logs are identical to FedAvg's in every round and seed (μ = 0.001), so
+  the comparison is degenerate.
+- **ISIC, 9 rounds (tail rounds 5–9):**
+  - Mean client tail SD: FedAvg 0.035 ± 0.005, FedProx 0.031 ± 0.004 (diff −0.004, paired t p = 0.025,
+    Holm p = 0.17).
+  - Worst client over the tail: 0.404 vs 0.399.
+  - Cross-client SD over the tail: 0.111 vs 0.115.
+- **ISIC, 50 rounds (tail rounds 26–50):**
+  - The direction of the tail-SD difference reverses: 0.0369 vs 0.0384 (diff +0.0015, Holm p = 0.004). This is
+    statistically detectable but practically negligible.
+  - Worst client: 0.427 vs 0.423. Cross-client SD: 0.108 vs 0.108.
+  - The 9-round logs are the first 9 rounds of these same runs, so the two windows are not independent.
+- **Per client:** the clients that fluctuate most are those whose test set has a class with 1 test case
+  (50-round runs: HAM_vidir_modern, tail SD 0.06–0.07; HAM_vienna_dias 0.05–0.06). BCN, the largest client, has a
+  tail SD of about 0.015.
+
+**(b) Stability as a function of μ, validation split** (`results/stability/validation_mu/`). This uses the
+existing μ-selection runs: every μ, 3 seeds, all clients and every leave-one-client-out subset. Test data is not
+used. No tests are run at n = 3. Heart aggregates exclude Switzerland, whose 6 validation cases are all positive.
+
+| | μ | Mean client tail SD | Cross-client SD (tail) | Worst client (tail) | Mean client balanced accuracy (tail) |
+|---|---|---|---|---|---|
+| Heart | FedAvg | 0.025 | 0.091 | 0.640 | 0.738 |
+| Heart | 1 | 0.027 (higher in 3/3 seeds) | 0.091 | 0.635 | 0.735 |
+| Heart | 10 | 0.024 | 0.094 | 0.607 | 0.706 |
+| Heart | 100 | 0.019 | 0.065 | 0.510 | 0.586 |
+| Heart | 1000 | 0.001 | 0.040 | 0.488 | 0.532 |
+| ISIC | FedAvg | 0.043 | 0.162 | 0.295 | 0.490 |
+| ISIC | 1 | 0.046 | 0.156 | 0.300 | 0.484 |
+| ISIC | 10 | 0.068 (higher in 3/3 seeds) | 0.132 | 0.255 | 0.415 |
+| ISIC | 100 | 0.062 | 0.062 | 0.081 | 0.165 |
+
+- For μ ≤ 0.1 (not shown) every column in the table is within 0.003 of FedAvg.
+- No μ reduces fluctuation or cross-client spread while keeping performance.
+- Where variability falls (Heart μ ≥ 100, ISIC cross-client SD at μ ≥ 10), mean and worst-client accuracy fall
+  with it. The model barely leaves its starting point, or every client gets worse.
+- Across all client subsets, μ = 1 raises the ISIC client tail SD in 15 of 21 (subset, seed) pairs, and μ = 10
+  in 19 of 21.
+
+**(c) Pairwise label divergence and the heterogeneity association** (`results/heterogeneity_association/`).
+Spearman correlations are computed within each dataset, with exact permutation p-values. There are 48
+associations, none corrected. With 4 clients, Heart's smallest attainable p is 0.083.
+- **Pairwise label JSD (training data):**
+  - Heart: Switzerland is the outlier (0.12–0.42 to the other hospitals); Cleveland–Hungary is 0.005.
+  - ISIC: the largest values involve HAM_vidir_molemax (up to 0.37, vs BCN) and BCN (0.37 vs molemax, 0.20–0.22
+    vs MSK4 and HAM_vienna_dias).
+- **The most heterogeneous clients are not the worst-performing ones.**
+  - Switzerland (JSD vs the other clients 0.32) has FedAvg balanced accuracy 0.827. HAM_vidir_molemax (0.32) has
+    0.649.
+  - The lowest-scoring clients span the range of label heterogeneity:
+    - Heart: LongBeachVA 0.659 (JSD vs the other clients 0.077).
+    - ISIC: HAM_rosendahl 0.426 (0.048), MSK4 0.442 (0.139), BCN 0.462 (0.112).
+  - The link to the benefit of FL over local training is inconsistent:
+    - Heart: the most heterogeneous client gains the most (Switzerland +0.39; ρ = +0.80, p = 0.33).
+    - ISIC: the association is negative (ρ = −0.60, p = 0.24). HAM_vidir_molemax (−0.07) and MSK4 (−0.17) do
+      better with their own local models, while HAM_vienna_dias gains +0.32.
+    - What predicts a large FL gain is a client too small or too single-class to train alone, rather than label
+      divergence as such.
+- **ISIC associations:**
+  - FedProx's gain over FedAvg tends to be *smaller* on clients whose labels differ more from the rest
+    (ρ = −0.71, p = 0.14).
+  - Mean pairwise JSD correlates with the drop when the client is held out (ρ = +0.89, p = 0.033) and,
+    negatively, with tail SD (ρ = −0.94, p = 0.017). Neither survives correction.
+  - The tail-SD result is plausibly confounded by single-case test classes.
+- **Dataset level (2 points):**
+  - Mean pairwise label JSD is similar: Heart 0.18, ISIC 0.17.
+  - Cross-client variation differs: FedAvg client SD 0.066 vs 0.104, coefficient of variation 0.09 vs 0.19.
+  - Label divergence does not account for this difference. The datasets also differ in task, model and number of
+    classes.
+
+**(d) Per-client test-sampling uncertainty** (`results/client_uncertainty/`). This is inference only, from the
+saved final checkpoints. All 200 recomputed per-client values matched their run records. The method is a
+stratified bootstrap (2000 resamples) shared across methods, with percentile 95% CIs, over 5-seed means. The CIs
+cover test-set sampling only, not training noise.
+- **Heart:**
+  - The client test sets are too small to separate the methods. LongBeachVA (FedAvg) is 0.659 [0.519, 0.787],
+    and the worst client is 0.659 [0.519, 0.726].
+  - FedAvg and pooled training differ for no client.
+  - Switzerland's CI [0.733, 0.920] understates its uncertainty: with one negative test case, a single changed
+    prediction moves its balanced accuracy by 0.5.
+- **ISIC, FedProx minus FedAvg per client:**
+  - HAM_vidir_molemax −0.013 [−0.020, −0.006]; MSK4 −0.020 [−0.036, −0.004].
+  - HAM_vidir_modern +0.045 [+0.035, +0.053], but this gain comes from one image. The client's single AK test case
+    is classified correctly in 4 of 5 FedProx seeds and 2 of 5 FedAvg seeds, worth about +0.057. The other classes
+    net slightly negative.
+- **ISIC client-wise summaries:**
+  - The FedProx-minus-FedAvg client SD is +0.0125 [+0.004, +0.021] for test sampling. It is still not robust,
+    because training randomness alone moves this quantity by about 0.017 and reversed its sign (section 6.5).
+  - Worst client: −0.016 [−0.030, +0.000].
+  - FedAvg's worst client is below pooled training's: −0.043 [−0.080, −0.012].
+
 ## 7. Answers to the research question
 1. **FedProx vs FedAvg.** On these two non-IID benchmarks, at FLamby's training budgets, validation-selected
    FedProx did not improve global, mean-client or worst-client performance over FedAvg.
@@ -307,6 +426,23 @@ privacy: stronger attacks, and access to client updates, are not evaluated, and 
    and HAM_vienna_dias (ISIC). It can hurt a client with a narrow label distribution (MSK4).
 4. **Worst client.** The worst client is consistent across methods: LongBeachVA for Heart, HAM_rosendahl for ISIC.
    Neither FL method closes the worst-client gap to pooled training.
+5. **H1 (heterogeneity and client-wise variation): not supported by these data.** The evidence is post hoc and
+   descriptive (section 6.8c).
+   - Within each dataset, the most label-heterogeneous clients are not the worst-performing ones.
+   - No association between a heterogeneity measure and an outcome survives correction. With 4 and 6 clients,
+     these data could only detect very strong effects.
+   - Across the two datasets, label divergence is similar (mean pairwise JSD 0.18 vs 0.17), yet ISIC's
+     cross-client variation is about 1.6 times Heart's. Label divergence does not explain the difference.
+   - With two datasets that differ in task and model, this cannot be tested.
+6. **H2 (FedProx more stable than FedAvg): no evidence for it** (sections 6.5 and 6.8a, b, d).
+   - Heart: at the validation-selected μ the two are identical. On validation data, no μ from 0.001 to 1000
+     reduces per-client fluctuation or cross-client spread without lowering accuracy.
+   - ISIC: the mean per-client fluctuation of FedProx (μ = 1) and FedAvg differs by at most 0.004 and changes sign
+     between the 9-round and 50-round windows. None of the other stability metrics differs significantly after
+     Holm adjustment.
+   - FedProx's larger primary client SD (+0.0125) lies within the training noise.
+   - Its one per-client gain (HAM_vidir_modern) rests on a single test image.
+   - The reductions in spread seen at large μ come from every client performing worse.
 
 ## 8. Limitations
 - **Simulation.** All clients run on one machine. There is no real network, no stragglers, and no client dropout
@@ -323,6 +459,12 @@ privacy: stronger attacks, and access to client updates, are not evaluated, and 
   from population shift.
 - **Heart data:** Switzerland's single-class training set, chol = 0 coded as missing, and small client sizes
   (Switzerland test set n = 16).
+- **Coarse per-client metrics.** Some clients have test classes with a single case: Heart Switzerland (one
+  negative), ISIC HAM_vidir_modern (AK) and HAM_vienna_dias (VASC). For these clients one changed prediction moves
+  balanced accuracy by 0.14–0.5. Their worst-client, variance and stability values are therefore fragile, and the
+  bootstrap CIs understate their uncertainty (section 6.8d).
+- **Post-hoc client-level analyses** (section 6.8) were added after the results were known. They have few clients
+  (4 and 6), few seeds (5 on test, 3 on validation), and many uncorrected comparisons.
 - **No privacy guarantee.** FedProx and FedAvg are not differential privacy. The membership-inference test is one
   weak attack.
 - **No clinical validation.** The models are research artefacts and must not be used for diagnosis.
@@ -338,13 +480,19 @@ privacy: stronger attacks, and access to client updates, are not evaluated, and 
 - **μ selection additions:** a training-data range pilot, the μ ≤ 1/lr stability cap and the boundary-extension
   rule. These were added before any test result was seen. The ISIC validation split is grouped by lesion.
 - **Added analyses, all labelled as such:** pre-specified extended rounds, post-hoc μ sensitivity, and
-  lesion-disjoint re-scoring.
+  lesion-disjoint re-scoring. After the 2026-12-20 audit, four more were added, none of which trains a model:
+  - per-client stability across rounds
+  - stability as a function of μ on validation
+  - pairwise label JSD and the heterogeneity association
+  - per-client bootstrap CIs
+
+  The same audit qualified the ISIC client-SD finding (sections 6.2 and 6.5).
 - **Module layout:** baseline and federated training are shared modules (`src/common/experiments.py`,
   `src/common/federated.py`) rather than per-dataset `baseline.py` / `federated_training.py` files.
 
 ## 10. Outstanding items
 - All planned experiments, mandatory and optional, finished in the full configuration.
-- `pytest` passes (23 tests).
+- `pytest` passes (34 tests: 23 original and 11 for the post-hoc analyses).
 - `docs/deliverables_check.md` finds no missing required file.
 - See `FINAL_COMPLETION_CHECKLIST.md` for the item-by-item status. Section D there lists the work that was
   deliberately not done (full fine-tuning, training on a lesion-disjoint split, differential privacy).

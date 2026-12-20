@@ -59,9 +59,13 @@ Automatically generated file check: `docs/deliverables_check.md` (`python -m src
   earlier.
 - `pytest`: 23 passed.
 - `docs/deliverables_check.md`: no required file missing.
-- Known issue, explained and documented: the ISIC post-hoc sensitivity runs differ from the primary runs by
-  0.003–0.006, because evaluation frequency changes the dropout RNG stream (`docs/error_log.md`). Pairing within
-  each analysis is unaffected.
+- Known issue, explained and documented: the ISIC post-hoc sensitivity runs differ from the primary runs, because
+  evaluation frequency changes the dropout RNG stream (`docs/error_log.md`). Pairing within each analysis is
+  unaffected.
+  - Pooled-test balanced accuracy differs by 0.003–0.007.
+  - For FedAvg, client SD and worst-client balanced accuracy differ by about 0.017 (5-seed means). This is larger than the primary
+    FedProx-vs-FedAvg client-SD difference (+0.0125), which is therefore reported as not robust (audit of
+    2026-12-20; FINAL_PROJECT_REPORT §6.2 and §6.5).
 
 ## D. Not done, or done only partially (by design or because of hardware)
 - **Full EfficientNet-B0 fine-tuning (ISIC).** Infeasible on this CPU: 28.9 s per step, about 43 h per FL run.

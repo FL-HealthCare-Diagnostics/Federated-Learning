@@ -1,0 +1,67 @@
+{
+  "experiment_id": "heterogeneity_association_posthoc_2026-12-20",
+  "label": "POST-HOC descriptive heterogeneity analysis from existing outputs (no training)",
+  "profile": "full",
+  "purpose": "pairwise label JSD; client-level heterogeneity vs performance/stability (H1, H2)",
+  "config": {
+    "measures": [
+      "jsd_vs_rest",
+      "mean_pairwise_jsd",
+      "feature_mmd2",
+      "n_train"
+    ],
+    "outcomes": [
+      "fedavg_bacc",
+      "fedprox_minus_fedavg",
+      "fedavg_minus_local",
+      "fedavg_minus_pooled",
+      "loco_drop",
+      "fedavg_tail_sd"
+    ],
+    "association": "Spearman, exact permutation p",
+    "stability_source": "results/stability/per_client_stability.csv, extended, FedAvg"
+  },
+  "training": "none",
+  "inputs_sha256": {
+    "results\\comparison\\client_wise_comparison.csv": "94a512e1ca69328de46284dee8da397be66c0a86fb1cfef1d053b3ca557fba97",
+    "results\\stability\\per_client_stability.csv": "1a6683f9985f306161ee6a1b2ad1f7aa48afbd827c8e56d9da5435896e24aa75",
+    "results\\comparison\\final_comparison.csv": "7b8de9394c9a6b588d183f46561f6aaf27fbb4fe987a5a3512bfc3fd2a0c2d66",
+    "results\\heart_disease\\heterogeneity_report.csv": "9a99d30d7e8654c2368d3ccee19b78e66058ef6afb34b7fd2daa452ceb3505d8",
+    "results\\heart_disease\\runs\\heart_disease_fedavg_s0.json": "d0463c44a12f7ed168f9e5cb9e0e9dadd04c4d55dc522bb07c1ebc6b4aa4b243",
+    "results\\heart_disease\\loco_results.csv": "aca72718b8a653cc34badd578039822c8c09594a1760024606df1c165c270dff",
+    "results\\isic2019\\heterogeneity_report.csv": "3c8f1b5b37b0d6a17c49f233b9293e0ebe53b105dc4946d7772a02e662be255a",
+    "results\\isic2019\\runs\\isic2019_fedavg_s0.json": "22a1bf6616a527b5620d4c6b8fb5c45bf61796de7fb9b2e484134bf0dd547b5b",
+    "results\\isic2019\\loco_results.csv": "39ac3b57338abee679d429cbc2d774e02367ff1119379343c17763f37df0b4f7"
+  },
+  "environment": {
+    "python": "3.12.4",
+    "os": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "torch": "2.16.0+cpu",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "sklearn": "1.10.0",
+    "scipy": "1.18.1",
+    "flamby_commit": "edacf54d5211520583b0133d55ac39b6fda8324b",
+    "device": "cpu",
+    "torch_threads": 10
+  },
+  "start_time": "2026-12-20T07:36:58",
+  "end_time": "2026-12-20T07:37:02",
+  "duration_seconds": 3.711,
+  "outputs": [
+    "associations_spearman.csv",
+    "client_heterogeneity_performance.csv",
+    "dataset_level_summary.csv",
+    "heart_disease_label_counts_test.csv",
+    "heart_disease_label_counts_train.csv",
+    "heart_disease_pairwise_jsd_test.csv",
+    "heart_disease_pairwise_jsd_train.csv",
+    "heterogeneity_association.txt",
+    "isic2019_label_counts_test.csv",
+    "isic2019_label_counts_train.csv",
+    "isic2019_pairwise_jsd_test.csv",
+    "isic2019_pairwise_jsd_train.csv"
+  ],
+  "status": "completed"
+}
