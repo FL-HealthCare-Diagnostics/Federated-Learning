@@ -43,7 +43,15 @@ From the repository root:
 .\.venv\Scripts\python.exe -m streamlit run frontend/app.py
 ```
 
+or use the shortcut script (like `npm run dev`; starts headless and opens the browser,
+`-Port 8600` or `-NoBrowser` are optional):
+
+```powershell
+.\scripts\dashboard.ps1
+```
+
 or, with the virtual environment activated, `streamlit run frontend/app.py`.
+On the first direct `streamlit run`, Streamlit may ask for an e-mail address in the terminal: press Enter to skip.
 Streamlit prints a local address (normally http://localhost:8501); open it in a browser.
 Stop the app with Ctrl+C in the terminal.
 
