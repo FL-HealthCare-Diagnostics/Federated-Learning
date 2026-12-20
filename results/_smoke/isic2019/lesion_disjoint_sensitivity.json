@@ -1,0 +1,94 @@
+{
+  "subset": {
+    "n_test_full": 4650,
+    "n_test_lesion_disjoint": 1584,
+    "n_excluded": 3066,
+    "per_client_full": [
+      2483,
+      791,
+      672,
+      452,
+      164,
+      88
+    ],
+    "per_client_lesion_disjoint": [
+      182,
+      790,
+      185,
+      229,
+      159,
+      39
+    ],
+    "class_counts_full": [
+      853,
+      2242,
+      674,
+      155,
+      476,
+      55,
+      52,
+      143
+    ],
+    "class_counts_lesion_disjoint": [
+      121,
+      1088,
+      120,
+      30,
+      173,
+      13,
+      13,
+      26
+    ]
+  },
+  "description": "ISIC lesion-disjoint sensitivity analysis (evaluation only).\n\nThe official FLamby split puts 3,066 test images in the same lesion as at least one training\nimage (2,302 shared lesion IDs). That is possible evaluation leakage: images of the same lesion\nlook alike. The official-split results stay the primary results. Here, as a sensitivity analysis,\nthe same trained models (same checkpoints, no retraining) are re-scored on the lesion-disjoint\ntest subset: test images whose lesion_id appears in no training image. A large drop would point\nto leakage inflating the official scores.\n\nCaveats: the subset changes the test population, including class mix and centres. The model is\nalso unchanged, so the analysis measures leakage in evaluation, not what a lesion-disjoint\ntraining split would achieve. Retraining on a lesion-disjoint split was not done, because it\nwould no longer be the official benchmark partition.\n",
+  "summary_mean": {
+    "FedAvg": {
+      "full_pooled_balanced_accuracy": 0.282041849250465,
+      "disjoint_pooled_balanced_accuracy": 0.27018773730590506,
+      "full_pooled_macro_f1": 0.20384888976574553,
+      "disjoint_pooled_macro_f1": 0.21317161778847465,
+      "full_pooled_roc_auc": 0.7383945127733629,
+      "disjoint_pooled_roc_auc": 0.7183586751374269,
+      "full_worst_client_balanced_accuracy": 0.2551387669909547,
+      "disjoint_worst_client_balanced_accuracy": 0.15693170234454637,
+      "disjoint_bacc_BCN": 0.21214708561020038,
+      "disjoint_bacc_HAM_vidir_molemax": 0.37877651733640966,
+      "disjoint_bacc_HAM_vidir_modern": 0.15693170234454637,
+      "disjoint_bacc_HAM_rosendahl": 0.33984593837535015,
+      "disjoint_bacc_MSK4": 0.34930942073799215,
+      "disjoint_bacc_HAM_vienna_dias": 0.32471264367816094
+    },
+    "FedProx(mu=0.0001)": {
+      "full_pooled_balanced_accuracy": 0.282041849250465,
+      "disjoint_pooled_balanced_accuracy": 0.27018773730590506,
+      "full_pooled_macro_f1": 0.20384888976574553,
+      "disjoint_pooled_macro_f1": 0.21317161778847465,
+      "full_pooled_roc_auc": 0.7383946210500361,
+      "disjoint_pooled_roc_auc": 0.718358419097968,
+      "full_worst_client_balanced_accuracy": 0.2551387669909547,
+      "disjoint_worst_client_balanced_accuracy": 0.15693170234454637,
+      "disjoint_bacc_BCN": 0.21214708561020038,
+      "disjoint_bacc_HAM_vidir_molemax": 0.37877651733640966,
+      "disjoint_bacc_HAM_vidir_modern": 0.15693170234454637,
+      "disjoint_bacc_HAM_rosendahl": 0.33984593837535015,
+      "disjoint_bacc_MSK4": 0.34930942073799215,
+      "disjoint_bacc_HAM_vienna_dias": 0.32471264367816094
+    },
+    "Pooled": {
+      "full_pooled_balanced_accuracy": 0.4329344351685047,
+      "disjoint_pooled_balanced_accuracy": 0.4368647685288061,
+      "full_pooled_macro_f1": 0.3834787881751787,
+      "disjoint_pooled_macro_f1": 0.36824627096063295,
+      "full_pooled_roc_auc": 0.8492323814825664,
+      "disjoint_pooled_roc_auc": 0.8675287814749323,
+      "full_worst_client_balanced_accuracy": 0.3552788216916524,
+      "disjoint_worst_client_balanced_accuracy": 0.287855920586224,
+      "disjoint_bacc_BCN": 0.287855920586224,
+      "disjoint_bacc_HAM_vidir_molemax": 0.5557884167574612,
+      "disjoint_bacc_HAM_vidir_modern": 0.5084825979321392,
+      "disjoint_bacc_HAM_rosendahl": 0.3423839418808459,
+      "disjoint_bacc_MSK4": 0.4735106163677593,
+      "disjoint_bacc_HAM_vienna_dias": 0.6954022988505747
+    }
+  }
+}

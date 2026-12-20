@@ -1,0 +1,49 @@
+label,dataset,measure,outcome,n_clients,spearman_rho,exact_perm_p_two_sided,note,min_attainable_p
+POST-HOC descriptive heterogeneity analysis from existing outputs (no training),Fed-HeartDisease,jsd_vs_rest,fedavg_bacc,4,0.39999999999999997,0.75,,0.08333333333333333
+POST-HOC descriptive heterogeneity analysis from existing outputs (no training),Fed-HeartDisease,jsd_vs_rest,fedprox_minus_fedavg,4,,,constant outcome (FedProx identical to FedAvg),0.08333333333333333
+POST-HOC descriptive heterogeneity analysis from existing outputs (no training),Fed-HeartDisease,jsd_vs_rest,fedavg_minus_local,4,0.7999999999999999,0.3333333333333333,,0.08333333333333333
+POST-HOC descriptive heterogeneity analysis from existing outputs (no training),Fed-HeartDisease,jsd_vs_rest,fedavg_minus_pooled,4,-0.7999999999999999,0.3333333333333333,,0.08333333333333333
+POST-HOC descriptive heterogeneity analysis from existing outputs (no training),Fed-HeartDisease,jsd_vs_rest,loco_drop,4,-0.39999999999999997,0.75,,0.08333333333333333
+POST-HOC descriptive heterogeneity analysis from existing outputs (no training),Fed-HeartDisease,jsd_vs_rest,fedavg_tail_sd,4,-0.7999999999999999,0.3333333333333333,,0.08333333333333333
+POST-HOC descriptive heterogeneity analysis from existing outputs (no training),Fed-HeartDisease,mean_pairwise_jsd,fedavg_bacc,4,1.0,0.08333333333333333,,0.08333333333333333
+POST-HOC descriptive heterogeneity analysis from existing outputs (no training),Fed-HeartDisease,mean_pairwise_jsd,fedprox_minus_fedavg,4,,,constant outcome (FedProx identical to FedAvg),0.08333333333333333
+POST-HOC descriptive heterogeneity analysis from existing outputs (no training),Fed-HeartDisease,mean_pairwise_jsd,fedavg_minus_local,4,0.19999999999999998,0.9166666666666666,,0.08333333333333333
+POST-HOC descriptive heterogeneity analysis from existing outputs (no training),Fed-HeartDisease,mean_pairwise_jsd,fedavg_minus_pooled,4,-0.7999999999999999,0.3333333333333333,,0.08333333333333333
+POST-HOC descriptive heterogeneity analysis from existing outputs (no training),Fed-HeartDisease,mean_pairwise_jsd,loco_drop,4,-0.39999999999999997,0.75,,0.08333333333333333
+POST-HOC descriptive heterogeneity analysis from existing outputs (no training),Fed-HeartDisease,mean_pairwise_jsd,fedavg_tail_sd,4,-0.19999999999999998,0.9166666666666666,,0.08333333333333333
+POST-HOC descriptive heterogeneity analysis from existing outputs (no training),Fed-HeartDisease,feature_mmd2,fedavg_bacc,4,0.39999999999999997,0.75,,0.08333333333333333
+POST-HOC descriptive heterogeneity analysis from existing outputs (no training),Fed-HeartDisease,feature_mmd2,fedprox_minus_fedavg,4,,,constant outcome (FedProx identical to FedAvg),0.08333333333333333
+POST-HOC descriptive heterogeneity analysis from existing outputs (no training),Fed-HeartDisease,feature_mmd2,fedavg_minus_local,4,0.7999999999999999,0.3333333333333333,,0.08333333333333333
+POST-HOC descriptive heterogeneity analysis from existing outputs (no training),Fed-HeartDisease,feature_mmd2,fedavg_minus_pooled,4,-0.7999999999999999,0.3333333333333333,,0.08333333333333333
+POST-HOC descriptive heterogeneity analysis from existing outputs (no training),Fed-HeartDisease,feature_mmd2,loco_drop,4,-0.39999999999999997,0.75,,0.08333333333333333
+POST-HOC descriptive heterogeneity analysis from existing outputs (no training),Fed-HeartDisease,feature_mmd2,fedavg_tail_sd,4,-0.7999999999999999,0.3333333333333333,,0.08333333333333333
+POST-HOC descriptive heterogeneity analysis from existing outputs (no training),Fed-HeartDisease,n_train,fedavg_bacc,4,-0.39999999999999997,0.75,,0.08333333333333333
+POST-HOC descriptive heterogeneity analysis from existing outputs (no training),Fed-HeartDisease,n_train,fedprox_minus_fedavg,4,,,constant outcome (FedProx identical to FedAvg),0.08333333333333333
+POST-HOC descriptive heterogeneity analysis from existing outputs (no training),Fed-HeartDisease,n_train,fedavg_minus_local,4,-0.7999999999999999,0.3333333333333333,,0.08333333333333333
+POST-HOC descriptive heterogeneity analysis from existing outputs (no training),Fed-HeartDisease,n_train,fedavg_minus_pooled,4,0.7999999999999999,0.3333333333333333,,0.08333333333333333
+POST-HOC descriptive heterogeneity analysis from existing outputs (no training),Fed-HeartDisease,n_train,loco_drop,4,0.39999999999999997,0.75,,0.08333333333333333
+POST-HOC descriptive heterogeneity analysis from existing outputs (no training),Fed-HeartDisease,n_train,fedavg_tail_sd,4,0.7999999999999999,0.3333333333333333,,0.08333333333333333
+POST-HOC descriptive heterogeneity analysis from existing outputs (no training),Fed-ISIC2019,jsd_vs_rest,fedavg_bacc,6,0.3142857142857143,0.5638888888888889,,0.002777777777777778
+POST-HOC descriptive heterogeneity analysis from existing outputs (no training),Fed-ISIC2019,jsd_vs_rest,fedprox_minus_fedavg,6,-0.7142857142857143,0.1361111111111111,,0.002777777777777778
+POST-HOC descriptive heterogeneity analysis from existing outputs (no training),Fed-ISIC2019,jsd_vs_rest,fedavg_minus_local,6,-0.6,0.24166666666666667,,0.002777777777777778
+POST-HOC descriptive heterogeneity analysis from existing outputs (no training),Fed-ISIC2019,jsd_vs_rest,fedavg_minus_pooled,6,-0.7714285714285715,0.10277777777777777,,0.002777777777777778
+POST-HOC descriptive heterogeneity analysis from existing outputs (no training),Fed-ISIC2019,jsd_vs_rest,loco_drop,6,0.5428571428571429,0.2972222222222222,,0.002777777777777778
+POST-HOC descriptive heterogeneity analysis from existing outputs (no training),Fed-ISIC2019,jsd_vs_rest,fedavg_tail_sd,6,-0.3714285714285715,0.49722222222222223,,0.002777777777777778
+POST-HOC descriptive heterogeneity analysis from existing outputs (no training),Fed-ISIC2019,mean_pairwise_jsd,fedavg_bacc,6,-0.14285714285714288,0.8027777777777778,,0.002777777777777778
+POST-HOC descriptive heterogeneity analysis from existing outputs (no training),Fed-ISIC2019,mean_pairwise_jsd,fedprox_minus_fedavg,6,-0.6,0.24166666666666667,,0.002777777777777778
+POST-HOC descriptive heterogeneity analysis from existing outputs (no training),Fed-ISIC2019,mean_pairwise_jsd,fedavg_minus_local,6,-0.6,0.24166666666666667,,0.002777777777777778
+POST-HOC descriptive heterogeneity analysis from existing outputs (no training),Fed-ISIC2019,mean_pairwise_jsd,fedavg_minus_pooled,6,-0.6571428571428573,0.175,,0.002777777777777778
+POST-HOC descriptive heterogeneity analysis from existing outputs (no training),Fed-ISIC2019,mean_pairwise_jsd,loco_drop,6,0.8857142857142858,0.03333333333333333,,0.002777777777777778
+POST-HOC descriptive heterogeneity analysis from existing outputs (no training),Fed-ISIC2019,mean_pairwise_jsd,fedavg_tail_sd,6,-0.942857142857143,0.016666666666666666,,0.002777777777777778
+POST-HOC descriptive heterogeneity analysis from existing outputs (no training),Fed-ISIC2019,feature_mmd2,fedavg_bacc,6,0.08571428571428573,0.9194444444444444,,0.002777777777777778
+POST-HOC descriptive heterogeneity analysis from existing outputs (no training),Fed-ISIC2019,feature_mmd2,fedprox_minus_fedavg,6,-0.7142857142857143,0.1361111111111111,,0.002777777777777778
+POST-HOC descriptive heterogeneity analysis from existing outputs (no training),Fed-ISIC2019,feature_mmd2,fedavg_minus_local,6,-0.48571428571428577,0.35555555555555557,,0.002777777777777778
+POST-HOC descriptive heterogeneity analysis from existing outputs (no training),Fed-ISIC2019,feature_mmd2,fedavg_minus_pooled,6,-0.6,0.24166666666666667,,0.002777777777777778
+POST-HOC descriptive heterogeneity analysis from existing outputs (no training),Fed-ISIC2019,feature_mmd2,loco_drop,6,0.028571428571428574,1.0,,0.002777777777777778
+POST-HOC descriptive heterogeneity analysis from existing outputs (no training),Fed-ISIC2019,feature_mmd2,fedavg_tail_sd,6,0.14285714285714288,0.8027777777777778,,0.002777777777777778
+POST-HOC descriptive heterogeneity analysis from existing outputs (no training),Fed-ISIC2019,n_train,fedavg_bacc,6,-0.08571428571428573,0.9194444444444444,,0.002777777777777778
+POST-HOC descriptive heterogeneity analysis from existing outputs (no training),Fed-ISIC2019,n_train,fedprox_minus_fedavg,6,0.028571428571428574,1.0,,0.002777777777777778
+POST-HOC descriptive heterogeneity analysis from existing outputs (no training),Fed-ISIC2019,n_train,fedavg_minus_local,6,-0.3142857142857143,0.5638888888888889,,0.002777777777777778
+POST-HOC descriptive heterogeneity analysis from existing outputs (no training),Fed-ISIC2019,n_train,fedavg_minus_pooled,6,-0.14285714285714288,0.8027777777777778,,0.002777777777777778
+POST-HOC descriptive heterogeneity analysis from existing outputs (no training),Fed-ISIC2019,n_train,loco_drop,6,0.6,0.24166666666666667,,0.002777777777777778
+POST-HOC descriptive heterogeneity analysis from existing outputs (no training),Fed-ISIC2019,n_train,fedavg_tail_sd,6,-0.6571428571428573,0.175,,0.002777777777777778

@@ -1,0 +1,236 @@
+{
+  "checks": {
+    "train_index_matches_flamby_split_rowwise": true,
+    "test_index_matches_flamby_split_rowwise": true,
+    "images_in_both_train_and_test_index": 0,
+    "train_rows": 18597,
+    "test_rows": 4650,
+    "train_per_client": [
+      9930,
+      3163,
+      2691,
+      1807,
+      655,
+      351
+    ],
+    "test_per_client": [
+      2483,
+      791,
+      672,
+      452,
+      164,
+      88
+    ],
+    "labels_range": [
+      0,
+      7
+    ],
+    "client_counts_match_integrity_report": true,
+    "file_train_clean": {
+      "complete": true,
+      "shape": [
+        18597,
+        1280
+      ],
+      "dtype": "float32",
+      "finite": true,
+      "all_zero_rows": 0
+    },
+    "file_test": {
+      "complete": true,
+      "shape": [
+        4650,
+        1280
+      ],
+      "dtype": "float32",
+      "finite": true,
+      "all_zero_rows": 0
+    },
+    "file_train_aug_00": {
+      "complete": true,
+      "shape": [
+        18597,
+        1280
+      ],
+      "dtype": "float32",
+      "finite": true,
+      "all_zero_rows": 0
+    },
+    "file_train_aug_01": {
+      "complete": true,
+      "shape": [
+        18597,
+        1280
+      ],
+      "dtype": "float32",
+      "finite": true,
+      "all_zero_rows": 0
+    },
+    "file_train_aug_02": {
+      "complete": true,
+      "shape": [
+        18597,
+        1280
+      ],
+      "dtype": "float32",
+      "finite": true,
+      "all_zero_rows": 0
+    },
+    "file_train_aug_03": {
+      "complete": true,
+      "shape": [
+        18597,
+        1280
+      ],
+      "dtype": "float32",
+      "finite": true,
+      "all_zero_rows": 0
+    },
+    "file_train_aug_04": {
+      "complete": true,
+      "shape": [
+        18597,
+        1280
+      ],
+      "dtype": "float32",
+      "finite": true,
+      "all_zero_rows": 0
+    },
+    "file_train_aug_05": {
+      "complete": true,
+      "shape": [
+        18597,
+        1280
+      ],
+      "dtype": "float32",
+      "finite": true,
+      "all_zero_rows": 0
+    },
+    "file_train_aug_06": {
+      "complete": true,
+      "shape": [
+        18597,
+        1280
+      ],
+      "dtype": "float32",
+      "finite": true,
+      "all_zero_rows": 0
+    },
+    "file_train_aug_07": {
+      "complete": true,
+      "shape": [
+        18597,
+        1280
+      ],
+      "dtype": "float32",
+      "finite": true,
+      "all_zero_rows": 0
+    },
+    "file_train_aug_08": {
+      "complete": true,
+      "shape": [
+        18597,
+        1280
+      ],
+      "dtype": "float32",
+      "finite": true,
+      "all_zero_rows": 0
+    },
+    "file_train_aug_09": {
+      "complete": true,
+      "shape": [
+        18597,
+        1280
+      ],
+      "dtype": "float32",
+      "finite": true,
+      "all_zero_rows": 0
+    },
+    "training_feature_rows_identical_to_a_test_row": {
+      "train_clean": 17,
+      "train_aug_00": 0,
+      "train_aug_01": 0,
+      "train_aug_02": 0,
+      "train_aug_03": 0,
+      "train_aug_04": 0,
+      "train_aug_05": 0,
+      "train_aug_06": 0,
+      "train_aug_07": 0,
+      "train_aug_08": 0,
+      "train_aug_09": 0
+    },
+    "mean_l2_aug_view_vs_clean": [
+      9.355907440185547,
+      9.353194236755371,
+      8.585945129394531,
+      6.333945274353027,
+      6.514413356781006,
+      7.926761627197266,
+      8.547416687011719,
+      8.636975288391113,
+      9.279810905456543,
+      8.033624649047852
+    ],
+    "mean_l2_view0_vs_view1": 10.63947868347168,
+    "mean_l2_norm_clean": 13.288520812988281,
+    "spot_check_max_abs_diff": {
+      "test": 0.0,
+      "train_clean": 0.0,
+      "train_aug_00": 0.0,
+      "train_aug_09": 0.0
+    },
+    "validation_split": {
+      "0": {
+        "n_fit": 7943,
+        "n_val": 1987,
+        "rows_disjoint": true,
+        "rows_cover_client": true,
+        "lesion_disjoint": true,
+        "val_fraction": 0.2001
+      },
+      "1": {
+        "n_fit": 2530,
+        "n_val": 633,
+        "rows_disjoint": true,
+        "rows_cover_client": true,
+        "lesion_disjoint": true,
+        "val_fraction": 0.2001
+      },
+      "2": {
+        "n_fit": 2152,
+        "n_val": 539,
+        "rows_disjoint": true,
+        "rows_cover_client": true,
+        "lesion_disjoint": true,
+        "val_fraction": 0.2003
+      },
+      "3": {
+        "n_fit": 1445,
+        "n_val": 362,
+        "rows_disjoint": true,
+        "rows_cover_client": true,
+        "lesion_disjoint": true,
+        "val_fraction": 0.2003
+      },
+      "4": {
+        "n_fit": 524,
+        "n_val": 131,
+        "rows_disjoint": true,
+        "rows_cover_client": true,
+        "lesion_disjoint": true,
+        "val_fraction": 0.2
+      },
+      "5": {
+        "n_fit": 281,
+        "n_val": 70,
+        "rows_disjoint": true,
+        "rows_cover_client": true,
+        "lesion_disjoint": true,
+        "val_fraction": 0.1994
+      }
+    },
+    "augmented_views_share_row_index": "views are arrays aligned to train_index rows; a row's views are only reachable through that row's index"
+  },
+  "errors": [],
+  "passed": true
+}

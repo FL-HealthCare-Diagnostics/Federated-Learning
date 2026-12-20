@@ -1,0 +1,71 @@
+{
+  "experiment_id": "heart_disease_loco-fedavg_hold-Cleveland_s4",
+  "dataset": "Fed-HeartDisease",
+  "model": "FLamby Baseline: logistic regression, Linear(13,1)+sigmoid",
+  "loss": "BCELoss",
+  "profile": "full",
+  "config_file": "configs\\heart_config.json",
+  "eval_split": "test",
+  "method": "fedavg",
+  "mu": null,
+  "seed": 4,
+  "held_out_client": "Cleveland",
+  "train_clients": [
+    "Hungary",
+    "Switzerland",
+    "LongBeachVA"
+  ],
+  "purpose": "unseen-client generalisation (leave-one-client-out)",
+  "hyperparameters": {
+    "optimizer": "SGD",
+    "learning_rate": 0.001,
+    "batch_size": 4,
+    "num_updates": 100,
+    "nrounds": 15,
+    "participation": "all clients every round"
+  },
+  "status": "completed",
+  "environment": {
+    "python": "3.12.4",
+    "os": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "torch": "2.16.0+cpu",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "sklearn": "1.10.0",
+    "scipy": "1.18.1",
+    "flamby_commit": "edacf54d5211520583b0133d55ac39b6fda8324b",
+    "device": "cpu",
+    "torch_threads": 8
+  },
+  "start_time": "2026-12-18T10:22:20",
+  "held_out_metrics": {
+    "n": 104,
+    "n_classes_present": 2,
+    "accuracy": 0.7307692307692307,
+    "balanced_accuracy": 0.7336309523809523,
+    "precision": 0.6851851851851852,
+    "recall": 0.7708333333333334,
+    "f1": 0.7254901960784313,
+    "macro_f1": 0.7306696263411024,
+    "roc_auc": 0.825892857142857,
+    "ece": 0.09226594808009952,
+    "tn": 39,
+    "fp": 17,
+    "fn": 11,
+    "tp": 37,
+    "confusion_matrix": [
+      [
+        39,
+        17
+      ],
+      [
+        11,
+        37
+      ]
+    ],
+    "loss": 0.5400848984718323
+  },
+  "end_time": "2026-12-18T10:22:22",
+  "duration_seconds": 1.755
+}

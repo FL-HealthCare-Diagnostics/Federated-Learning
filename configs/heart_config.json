@@ -1,0 +1,84 @@
+{
+  "dataset": "fed_heart_disease",
+  "description": "Hyperparameters follow FLamby's published benchmark (flamby/datasets/fed_heart_disease/common.py and flamby/config_heart_disease.json). Only the FedProx mu is selected by us, on validation data.",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "selection_seeds": [
+    0,
+    1,
+    2
+  ],
+  "validation": {
+    "fraction": 0.2,
+    "seed": 2026
+  },
+  "pooled": {
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "batch_size": 4,
+    "epochs": 50,
+    "source": "FLamby common.py: LR, BATCH_SIZE, NUM_EPOCHS_POOLED, Optimizer"
+  },
+  "federated": {
+    "optimizer": "SGD",
+    "learning_rate": 0.001,
+    "batch_size": 4,
+    "num_updates": 100,
+    "nrounds": 15,
+    "participation": "all clients every round",
+    "source": "FLamby config_heart_disease.json (FedAvg/FedProx lr, SGD); num_updates=100 and nrounds=get_nb_max_rounds(100) as in fed_benchmark.py"
+  },
+  "fedprox": {
+    "mu_grid": null,
+    "mu_grid_rule": "set from the training-data pilot, see results/heart_disease/mu_range_pilot.json",
+    "selection_metric": "val_client_mean_balanced_accuracy",
+    "tie_break": "smaller mu"
+  },
+  "profiles": {
+    "smoke": {
+      "seeds": [
+        0
+      ],
+      "selection_seeds": [
+        0
+      ],
+      "pooled": {
+        "epochs": 1
+      },
+      "federated": {
+        "nrounds": 2,
+        "num_updates": 5
+      },
+      "extended_rounds": {
+        "nrounds": 3,
+        "seeds": [
+          0
+        ]
+      }
+    },
+    "dev": {
+      "seeds": [
+        0
+      ],
+      "selection_seeds": [
+        0
+      ]
+    }
+  },
+  "extended_rounds": {
+    "nrounds": 100,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "purpose": "Pre-specified secondary sensitivity analysis (fixed on 2026-12-18 before any test result was seen): FedAvg and FedProx(mu*) run for more rounds, to check whether the conclusions at FLamby's round budget depend on incomplete convergence. The primary endpoint remains the FLamby budget."
+  }
+}

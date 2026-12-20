@@ -1,0 +1,57 @@
+POST-HOC stability vs mu on the VALIDATION split, from existing mu-selection round logs (no training, no test data); see src/evaluation/stability.py
+Profile: full. Split: validation held out from each client's training data. Test data not used.
+Selection seeds (n = 3). Tail window = second half of the rounds. Metric definitions: module docstring.
+
+Caveats:
+- Descriptive only: n = 3 seeds, no tests. 'lower k/3' counts the seeds in which FedProx(mu) is below FedAvg.
+- Validation sets are small. Heart Switzerland: 6 cases, all positive (balanced accuracy = recall of the positive class); '__multiclass_only' aggregates exclude such clients.
+- Lower variability at large mu can come from the model barely moving; read it with the performance column.
+- The same seeds produced the mu selection, so this is not independent of that choice.
+- Pairs across client subsets overlap in clients and are not independent.
+
+=== Fed-HeartDisease, all training clients, aggregates over all clients (mean ± SD over 3 seeds) ===
+    mu client_mean_tail_sd client_max_tail_sd xclient_sd_tail_mean worst_client_tail_mean client_mean_val_bacc_tail_mean tail_sd lower vs FedAvg
+FedAvg       0.0249±0.0121      0.0516±0.0244        0.1572±0.0953          0.4426±0.2521                  0.6753±0.0833                        
+ 0.001       0.0249±0.0121      0.0516±0.0244        0.1572±0.0953          0.4426±0.2521                  0.6753±0.0833        0/3 (higher 0/3)
+  0.01       0.0249±0.0121      0.0516±0.0244        0.1572±0.0953          0.4426±0.2521                  0.6753±0.0833        0/3 (higher 0/3)
+   0.1       0.0248±0.0123      0.0511±0.0250        0.1571±0.0951          0.4426±0.2521                  0.6749±0.0839        1/3 (higher 0/3)
+     1       0.0266±0.0116      0.0548±0.0225        0.1572±0.0939          0.4407±0.2497                  0.6728±0.0824        0/3 (higher 3/3)
+    10       0.0257±0.0107      0.0671±0.0200        0.1619±0.0863          0.4108±0.2413                  0.6475±0.0899        1/3 (higher 2/3)
+   100       0.0141±0.0114      0.0333±0.0176        0.1156±0.0518          0.3995±0.2023                  0.5641±0.1161        2/3 (higher 1/3)
+  1000       0.0010±0.0017      0.0039±0.0068        0.1134±0.0379          0.3837±0.1881                  0.5377±0.1240        3/3 (higher 0/3)
+
+=== Fed-HeartDisease, all training clients, aggregates over multi-class validation clients only (mean ± SD over 3 seeds) ===
+    mu client_mean_tail_sd client_max_tail_sd xclient_sd_tail_mean worst_client_tail_mean client_mean_val_bacc_tail_mean tail_sd lower vs FedAvg
+FedAvg       0.0247±0.0063      0.0455±0.0154        0.0905±0.0251          0.6399±0.0374                  0.7384±0.0173                        
+ 0.001       0.0247±0.0063      0.0455±0.0154        0.0905±0.0251          0.6399±0.0374                  0.7384±0.0173        0/3 (higher 0/3)
+  0.01       0.0247±0.0063      0.0455±0.0154        0.0905±0.0251          0.6399±0.0374                  0.7384±0.0173        0/3 (higher 0/3)
+   0.1       0.0245±0.0065      0.0450±0.0162        0.0911±0.0250          0.6383±0.0362                  0.7378±0.0172        1/3 (higher 0/3)
+     1       0.0269±0.0056      0.0496±0.0155        0.0913±0.0244          0.6349±0.0330                  0.7350±0.0131        0/3 (higher 3/3)
+    10       0.0244±0.0084      0.0500±0.0123        0.0944±0.0259          0.6068±0.0372                  0.7059±0.0094        2/3 (higher 1/3)
+   100       0.0188±0.0152      0.0333±0.0176        0.0650±0.0107          0.5095±0.0262                  0.5855±0.0441        2/3 (higher 1/3)
+  1000       0.0013±0.0023      0.0039±0.0068        0.0399±0.0461          0.4884±0.0089                  0.5317±0.0572        3/3 (higher 0/3)
+
+(Fed-ISIC2019: every validation client has more than one class, so only one table is shown.)
+=== Fed-ISIC2019, all training clients, aggregates over all clients (mean ± SD over 3 seeds) ===
+    mu client_mean_tail_sd client_max_tail_sd xclient_sd_tail_mean worst_client_tail_mean client_mean_val_bacc_tail_mean tail_sd lower vs FedAvg
+FedAvg       0.0434±0.0128      0.1082±0.0546        0.1618±0.0114          0.2946±0.0092                  0.4896±0.0140                        
+  0.01       0.0435±0.0130      0.1082±0.0546        0.1618±0.0116          0.2946±0.0092                  0.4897±0.0138        1/3 (higher 2/3)
+   0.1       0.0429±0.0135      0.0985±0.0487        0.1614±0.0096          0.2976±0.0093                  0.4907±0.0122        1/3 (higher 2/3)
+     1       0.0460±0.0105      0.0997±0.0384        0.1557±0.0081          0.2998±0.0171                  0.4838±0.0140        1/3 (higher 2/3)
+    10       0.0678±0.0183      0.1613±0.0494        0.1322±0.0187          0.2554±0.0139                  0.4145±0.0205        0/3 (higher 3/3)
+   100       0.0619±0.0228      0.1159±0.0399        0.0615±0.0076          0.0814±0.0496                  0.1650±0.0608        1/3 (higher 2/3)
+
+=== Across all client subsets (all clients + each leave-one-client-out subset), FedProx(mu) - FedAvg ===
+         dataset    mu  pairs           client_mean_tail_sd          xclient_sd_tail_mean       worst_client_tail_mean client_mean_val_bacc_tail_mean
+Fed-HeartDisease 0.001     15   +0.0000 (lower 0, higher 0)   +0.0000 (lower 0, higher 0)  +0.0000 (lower 0, higher 0)    +0.0000 (lower 0, higher 0)
+Fed-HeartDisease  0.01     15   -0.0000 (lower 1, higher 0)   +0.0001 (lower 0, higher 1)  -0.0002 (lower 1, higher 0)    -0.0001 (lower 1, higher 0)
+Fed-HeartDisease   0.1     15   +0.0003 (lower 2, higher 4)   -0.0000 (lower 4, higher 2)  -0.0004 (lower 2, higher 0)    -0.0007 (lower 6, higher 0)
+Fed-HeartDisease     1     15  +0.0015 (lower 3, higher 12)   -0.0005 (lower 9, higher 6)  -0.0025 (lower 5, higher 1)   -0.0031 (lower 12, higher 3)
+Fed-HeartDisease    10     15   +0.0001 (lower 8, higher 7)   +0.0034 (lower 8, higher 7) -0.0362 (lower 12, higher 0)   -0.0308 (lower 14, higher 1)
+Fed-HeartDisease   100     15  -0.0109 (lower 12, higher 3)  -0.0412 (lower 10, higher 5)  -0.0569 (lower 8, higher 3)   -0.1125 (lower 15, higher 0)
+Fed-HeartDisease  1000     15  -0.0266 (lower 15, higher 0)   -0.0464 (lower 9, higher 6)  -0.0744 (lower 9, higher 3)   -0.1407 (lower 15, higher 0)
+    Fed-ISIC2019  0.01     21 +0.0001 (lower 11, higher 10) +0.0000 (lower 10, higher 11)  -0.0002 (lower 8, higher 5)  -0.0000 (lower 10, higher 11)
+    Fed-ISIC2019   0.1     21  -0.0004 (lower 7, higher 14)  -0.0012 (lower 14, higher 7) +0.0000 (lower 9, higher 11)   -0.0008 (lower 13, higher 8)
+    Fed-ISIC2019     1     21  +0.0060 (lower 6, higher 15)  -0.0009 (lower 14, higher 7) -0.0033 (lower 14, higher 7)   -0.0047 (lower 15, higher 6)
+    Fed-ISIC2019    10     21  +0.0283 (lower 2, higher 19)  -0.0209 (lower 19, higher 2) -0.0432 (lower 20, higher 1)   -0.0655 (lower 21, higher 0)
+    Fed-ISIC2019   100     21  +0.0077 (lower 8, higher 13)  -0.0723 (lower 21, higher 0) -0.2138 (lower 21, higher 0)   -0.3021 (lower 21, higher 0)

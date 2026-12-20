@@ -1,0 +1,198 @@
+{
+  "experiment_id": "isic2019_loco-pooled_hold-BCN_s3",
+  "dataset": "Fed-ISIC2019",
+  "model": "FLamby Baseline (EfficientNet-B0, ImageNet) with frozen backbone; trained head = Dropout(0.2) + Linear(1280, 8)",
+  "loss": "FLamby BaselineLoss (class-weighted focal loss, gamma=2)",
+  "profile": "full",
+  "config_file": "configs\\isic_config.json",
+  "eval_split": "test",
+  "method": "pooled",
+  "mu": null,
+  "seed": 3,
+  "held_out_client": "BCN",
+  "train_clients": [
+    "HAM_vidir_molemax",
+    "HAM_vidir_modern",
+    "HAM_rosendahl",
+    "MSK4",
+    "HAM_vienna_dias"
+  ],
+  "purpose": "unseen-client generalisation (leave-one-client-out)",
+  "hyperparameters": {
+    "optimizer": "Adam",
+    "learning_rate": 0.0005,
+    "batch_size": 64,
+    "epochs": 20
+  },
+  "status": "completed",
+  "environment": {
+    "python": "3.12.4",
+    "os": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "torch": "2.16.0+cpu",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "sklearn": "1.10.0",
+    "scipy": "1.18.1",
+    "flamby_commit": "edacf54d5211520583b0133d55ac39b6fda8324b",
+    "device": "cpu",
+    "torch_threads": 8
+  },
+  "start_time": "2026-12-18T13:40:48",
+  "held_out_metrics": {
+    "n": 2483,
+    "n_classes_present": 8,
+    "accuracy": 0.36488119210632297,
+    "balanced_accuracy": 0.32452283175797725,
+    "macro_precision": 0.3097136533968928,
+    "macro_recall": 0.32452283175797725,
+    "macro_f1": 0.22911147688141684,
+    "n_zero_division_classes": 0,
+    "roc_auc": 0.7764446477606974,
+    "auc_n_classes": 8,
+    "ece": 0.09373289958824807,
+    "per_class": {
+      "MEL": {
+        "precision": 0.5862068965517241,
+        "recall": 0.35294117647058826,
+        "f1": 0.4406047516198704,
+        "support": 578,
+        "auc": 0.7288736615535514
+      },
+      "NV": {
+        "precision": 0.6825613079019074,
+        "recall": 0.594306049822064,
+        "f1": 0.6353836398224477,
+        "support": 843,
+        "auc": 0.8267211324248473
+      },
+      "BCC": {
+        "precision": 0.625,
+        "recall": 0.05319148936170213,
+        "f1": 0.09803921568627451,
+        "support": 564,
+        "auc": 0.8101404765336556
+      },
+      "AK": {
+        "precision": 0.1891891891891892,
+        "recall": 0.05343511450381679,
+        "f1": 0.08333333333333333,
+        "support": 131,
+        "auc": 0.7726411175157086
+      },
+      "BKL": {
+        "precision": 0.16097560975609757,
+        "recall": 0.6139534883720931,
+        "f1": 0.25507246376811593,
+        "support": 215,
+        "auc": 0.718463147532915
+      },
+      "DF": {
+        "precision": 0.04195804195804196,
+        "recall": 0.4444444444444444,
+        "f1": 0.07667731629392971,
+        "support": 27,
+        "auc": 0.7798437688502835
+      },
+      "VASC": {
+        "precision": 0.08181818181818182,
+        "recall": 0.375,
+        "f1": 0.13432835820895522,
+        "support": 24,
+        "auc": 0.8688152365460214
+      },
+      "SCC": {
+        "precision": 0.11,
+        "recall": 0.10891089108910891,
+        "f1": 0.10945273631840796,
+        "support": 101,
+        "auc": 0.7060586411285964
+      }
+    },
+    "confusion_matrix": [
+      [
+        204,
+        105,
+        6,
+        4,
+        184,
+        30,
+        27,
+        18
+      ],
+      [
+        85,
+        501,
+        4,
+        1,
+        203,
+        33,
+        10,
+        6
+      ],
+      [
+        27,
+        77,
+        30,
+        16,
+        201,
+        129,
+        40,
+        44
+      ],
+      [
+        6,
+        9,
+        1,
+        7,
+        59,
+        33,
+        3,
+        13
+      ],
+      [
+        19,
+        23,
+        4,
+        3,
+        132,
+        17,
+        9,
+        8
+      ],
+      [
+        1,
+        8,
+        1,
+        0,
+        4,
+        12,
+        1,
+        0
+      ],
+      [
+        1,
+        7,
+        0,
+        0,
+        1,
+        6,
+        9,
+        0
+      ],
+      [
+        5,
+        4,
+        2,
+        6,
+        36,
+        26,
+        11,
+        11
+      ]
+    ],
+    "loss": 17.068353552324755
+  },
+  "end_time": "2026-12-18T13:41:02",
+  "duration_seconds": 13.715
+}

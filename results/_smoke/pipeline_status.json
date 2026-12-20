@@ -1,0 +1,141 @@
+{
+  "baselines": {
+    "heart": {
+      "status": "passed",
+      "time": "2026-12-18T15:09:03",
+      "duration_seconds": 8.3
+    },
+    "isic": {
+      "status": "passed",
+      "time": "2026-12-18T12:30:51",
+      "duration_seconds": 6.8
+    }
+  },
+  "select_mu": {
+    "heart": {
+      "status": "passed",
+      "time": "2026-12-18T15:09:12",
+      "duration_seconds": 8.1
+    },
+    "isic": {
+      "status": "passed",
+      "time": "2026-12-18T12:31:06",
+      "duration_seconds": 15.5
+    }
+  },
+  "federated": {
+    "heart": {
+      "status": "passed",
+      "time": "2026-12-18T15:09:21",
+      "duration_seconds": 6.6
+    },
+    "isic": {
+      "status": "passed",
+      "time": "2026-12-18T12:31:16",
+      "duration_seconds": 9.4
+    }
+  },
+  "loco": {
+    "heart": {
+      "status": "passed",
+      "time": "2026-12-18T15:09:29",
+      "duration_seconds": 5.4
+    },
+    "isic": {
+      "status": "passed",
+      "time": "2026-12-18T12:33:03",
+      "duration_seconds": 107.0
+    }
+  },
+  "sensitivity": {
+    "heart": {
+      "status": "passed",
+      "time": "2026-12-18T15:09:38",
+      "duration_seconds": 8.1
+    },
+    "isic": {
+      "status": "passed",
+      "time": "2026-12-18T12:33:16",
+      "duration_seconds": 13.1
+    }
+  },
+  "evaluate": {
+    "heart": {
+      "status": "passed",
+      "time": "2026-12-18T15:09:41",
+      "duration_seconds": 1.7
+    },
+    "isic": {
+      "status": "passed",
+      "time": "2026-12-18T12:33:16",
+      "duration_seconds": 0.1
+    }
+  },
+  "communication": {
+    "heart": {
+      "status": "passed",
+      "time": "2026-12-18T15:09:46",
+      "duration_seconds": 4.6
+    },
+    "isic": {
+      "status": "passed",
+      "time": "2026-12-18T12:33:18",
+      "duration_seconds": 2.0
+    }
+  },
+  "compare": {
+    "heart": {
+      "status": "passed",
+      "time": "2026-12-18T15:09:49",
+      "duration_seconds": 1.8
+    },
+    "isic": {
+      "status": "passed",
+      "time": "2026-12-18T12:33:18",
+      "duration_seconds": 0.1
+    }
+  },
+  "privacy": {
+    "heart": {
+      "status": "passed",
+      "time": "2026-12-18T15:09:54",
+      "duration_seconds": 4.3
+    },
+    "isic": {
+      "status": "passed",
+      "time": "2026-12-18T12:33:19",
+      "duration_seconds": 1.1
+    }
+  },
+  "heterogeneity": {
+    "heart": {
+      "status": "passed",
+      "time": "2026-12-18T15:08:54",
+      "duration_seconds": 5.4
+    },
+    "isic": {
+      "status": "passed",
+      "time": "2026-12-18T12:30:44",
+      "duration_seconds": 10.1
+    }
+  },
+  "figures": {
+    "heart": {
+      "status": "passed",
+      "time": "2026-12-18T15:09:57",
+      "duration_seconds": 2.8
+    },
+    "isic": {
+      "status": "passed",
+      "time": "2026-12-18T12:33:23",
+      "duration_seconds": 2.0
+    }
+  },
+  "lesion_sensitivity": {
+    "isic": {
+      "status": "passed",
+      "time": "2026-12-18T12:33:21",
+      "duration_seconds": 1.5
+    }
+  }
+}

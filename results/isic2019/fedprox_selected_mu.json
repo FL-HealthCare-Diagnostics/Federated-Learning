@@ -1,0 +1,56 @@
+{
+  "selected_mu": 1.0,
+  "grid": [
+    0.01,
+    0.1,
+    1.0,
+    10.0,
+    100.0
+  ],
+  "selection_metric": "val_client_mean_balanced_accuracy",
+  "selection_seeds": [
+    0,
+    1,
+    2
+  ],
+  "tie_break": "smaller mu",
+  "data": "validation split held out from each client's training data; test data not used",
+  "summary": {
+    "fedavg|nan": {
+      "val_client_mean_balanced_accuracy_mean": 0.5025392397905765,
+      "val_client_mean_balanced_accuracy_std": 0.024216655978553617,
+      "val_client_worst_balanced_accuracy_mean": 0.2837685719630164,
+      "val_client_worst_balanced_accuracy_std": 0.037004743786297756
+    },
+    "fedprox|0.01": {
+      "val_client_mean_balanced_accuracy_mean": 0.5026942744400953,
+      "val_client_mean_balanced_accuracy_std": 0.023657638566079466,
+      "val_client_worst_balanced_accuracy_mean": 0.2830109962054407,
+      "val_client_worst_balanced_accuracy_std": 0.03575070760477305
+    },
+    "fedprox|0.1": {
+      "val_client_mean_balanced_accuracy_mean": 0.507643380512465,
+      "val_client_mean_balanced_accuracy_std": 0.026820209717851515,
+      "val_client_worst_balanced_accuracy_mean": 0.29282489629711855,
+      "val_client_worst_balanced_accuracy_std": 0.041090686471644926
+    },
+    "fedprox|1.0": {
+      "val_client_mean_balanced_accuracy_mean": 0.5102985350583488,
+      "val_client_mean_balanced_accuracy_std": 0.029066737996644627,
+      "val_client_worst_balanced_accuracy_mean": 0.31776022331577886,
+      "val_client_worst_balanced_accuracy_std": 0.030374452969770187
+    },
+    "fedprox|10.0": {
+      "val_client_mean_balanced_accuracy_mean": 0.4488239741809175,
+      "val_client_mean_balanced_accuracy_std": 0.040550375955226065,
+      "val_client_worst_balanced_accuracy_mean": 0.27290222637444855,
+      "val_client_worst_balanced_accuracy_std": 0.008782281359610622
+    },
+    "fedprox|100.0": {
+      "val_client_mean_balanced_accuracy_mean": 0.19220925621785467,
+      "val_client_mean_balanced_accuracy_std": 0.03917775616461979,
+      "val_client_worst_balanced_accuracy_mean": 0.11209693084693084,
+      "val_client_worst_balanced_accuracy_std": 0.07344790364399285
+    }
+  }
+}

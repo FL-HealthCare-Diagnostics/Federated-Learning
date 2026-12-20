@@ -1,0 +1,39 @@
+{
+  "experiment_id": "client_uncertainty_posthoc_2026-12-20",
+  "label": "POST-HOC test-sampling uncertainty (stratified bootstrap) from saved final checkpoints; inference only, no training",
+  "profile": "full",
+  "purpose": "per-client and client-wise-summary CIs for test-set sampling (audit step 5)",
+  "config": {
+    "bootstrap": "stratified by class within client",
+    "B": 2000,
+    "seed": 20261220,
+    "models": "primary FedAvg, FedProx(selected mu), Pooled, Local; seeds 0-4",
+    "sanity_check": "recomputed per-client balanced accuracy == run record (tol 1e-9)"
+  },
+  "n_model_client_evaluations_reproduced": 200,
+  "training": "none (inference from final checkpoints)",
+  "environment": {
+    "python": "3.12.4",
+    "os": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "torch": "2.16.0+cpu",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "sklearn": "1.10.0",
+    "scipy": "1.18.1",
+    "flamby_commit": "edacf54d5211520583b0133d55ac39b6fda8324b",
+    "device": "cpu",
+    "torch_threads": 4
+  },
+  "start_time": "2026-12-20T07:41:01",
+  "end_time": "2026-12-20T07:41:05",
+  "duration_seconds": 3.952,
+  "outputs": [
+    "client_summary_ci.csv",
+    "client_uncertainty.txt",
+    "per_client_ci.csv",
+    "per_client_paired_diff_ci.csv",
+    "test_predictions.npz"
+  ],
+  "status": "completed"
+}

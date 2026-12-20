@@ -1,0 +1,29 @@
+{
+  "description": "Training-data-only pilot that sets the FedProx mu search range. FedAvg was run on the fit split (validation held out). mu_ref = 2*L/D is the mu at which the proximal term mu/2*||w-w_t||^2 equals the training loss for a typical end-of-round drift. The grid spans powers of ten from 10^(floor(log10 mu_ref)-2) to 10^(ceil(log10 mu_ref)+1), so the proximal term ranges from negligible (about 1%) to dominant (about 10x), capped at mu <= 1/lr for SGD stability (lr*mu > 1 makes the proximal step overshoot the global model).",
+  "seed": 0,
+  "median_squared_drift_D": 9.182164319554431e-06,
+  "median_train_loss_L": 0.7604614775051776,
+  "drift_per_client_round": [
+    1.2460934088132092e-05,
+    1.0224940397485227e-05,
+    8.762117090554966e-06,
+    5.44268436897255e-06,
+    2.772035270481865e-05,
+    8.7231470615734e-06,
+    8.555920999242517e-06,
+    9.602211548553896e-06
+  ],
+  "train_loss_per_round": [
+    0.7613105632595181,
+    0.7596123917508371
+  ],
+  "mu_ref": 165638.83002740238,
+  "learning_rate": 0.001,
+  "mu_stability_cap": 1000.0,
+  "mu_grid": [
+    1.0,
+    10.0,
+    100.0,
+    1000.0
+  ]
+}

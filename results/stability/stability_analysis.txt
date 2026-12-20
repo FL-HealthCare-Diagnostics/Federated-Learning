@@ -1,0 +1,69 @@
+POST-HOC stability analysis from existing round logs (no training); see src/evaluation/stability.py
+Profile: full. Metric definitions: module docstring. Values are mean (±SD) over 5 seeds.
+
+Caveats:
+- The primary analysis is exactly the first R rounds of the extended runs (same seeds), so the two are not independent.
+- Heart: at the selected mu = 0.001 FedProx's round logs equal FedAvg's in every round and seed, so the comparison is degenerate.
+- ISIC: dropout randomness depends on the evaluation schedule (docs/error_log.md); re-runs shifted dispersion metrics by about 0.017. No noise floor is available for these stability metrics; treat small differences as unresolved.
+- Clients with a test class of support <= 5 are flagged (small_class_flag): their balanced accuracy moves in coarse steps.
+- p-values: paired t-test by seed (n = 5), Holm-adjusted within each dataset x analysis family of 7 metrics. Exact Wilcoxon cannot go below 0.0625 at n = 5. Descriptive only.
+
+=== Fed-HeartDisease, primary (R=15, tail rounds 8-15), paired by seed (n=5) ===
+client_mean_tail_sd: FedAvg 0.0288±0.0253, FedProx 0.0288±0.0253, diff(b-a) +0.0000 (identical in every seed; no test)
+client_max_tail_sd: FedAvg 0.0740±0.1004, FedProx 0.0740±0.1004, diff(b-a) +0.0000 (identical in every seed; no test)
+client_mean_tail_abs_change: FedAvg 0.0118±0.0076, FedProx 0.0118±0.0076, diff(b-a) +0.0000 (identical in every seed; no test)
+xclient_sd_tail_mean: FedAvg 0.0745±0.0151, FedProx 0.0745±0.0151, diff(b-a) +0.0000 (identical in every seed; no test)
+worst_client_tail_mean: FedAvg 0.6239±0.0463, FedProx 0.6239±0.0463, diff(b-a) +0.0000 (identical in every seed; no test)
+worst_client_tail_sd: FedAvg 0.0509±0.0554, FedProx 0.0509±0.0554, diff(b-a) +0.0000 (identical in every seed; no test)
+worst_client_switches: FedAvg 2.4000±1.6733, FedProx 2.4000±1.6733, diff(b-a) +0.0000 (identical in every seed; no test)
+
+=== Fed-HeartDisease, extended (R=100, tail rounds 51-100), paired by seed (n=5) ===
+client_mean_tail_sd: FedAvg 0.0050±0.0018, FedProx 0.0050±0.0018, diff(b-a) +0.0000 (identical in every seed; no test)
+client_max_tail_sd: FedAvg 0.0094±0.0029, FedProx 0.0094±0.0029, diff(b-a) +0.0000 (identical in every seed; no test)
+client_mean_tail_abs_change: FedAvg 0.0006±0.0002, FedProx 0.0006±0.0002, diff(b-a) +0.0000 (identical in every seed; no test)
+xclient_sd_tail_mean: FedAvg 0.0584±0.0040, FedProx 0.0584±0.0040, diff(b-a) +0.0000 (identical in every seed; no test)
+worst_client_tail_mean: FedAvg 0.6910±0.0090, FedProx 0.6910±0.0090, diff(b-a) +0.0000 (identical in every seed; no test)
+worst_client_tail_sd: FedAvg 0.0044±0.0031, FedProx 0.0044±0.0031, diff(b-a) +0.0000 (identical in every seed; no test)
+worst_client_switches: FedAvg 2.4000±1.6733, FedProx 2.4000±1.6733, diff(b-a) +0.0000 (identical in every seed; no test)
+
+=== Fed-ISIC2019, primary (R=9, tail rounds 5-9), paired by seed (n=5) ===
+client_mean_tail_sd: FedAvg 0.0350±0.0046, FedProx 0.0307±0.0040, diff(b-a) -0.0043 [95% CI -0.0076, -0.0009], t p=0.0249, Holm p=0.1744, Wilcoxon p=0.0625
+client_max_tail_sd: FedAvg 0.0651±0.0100, FedProx 0.0555±0.0059, diff(b-a) -0.0096 [95% CI -0.0207, +0.0015], t p=0.0739, Holm p=0.4432, Wilcoxon p=0.1250
+client_mean_tail_abs_change: FedAvg 0.0360±0.0040, FedProx 0.0341±0.0059, diff(b-a) -0.0019 [95% CI -0.0091, +0.0053], t p=0.5048, Holm p=1.0000, Wilcoxon p=0.4375
+xclient_sd_tail_mean: FedAvg 0.1107±0.0048, FedProx 0.1145±0.0041, diff(b-a) +0.0038 [95% CI -0.0034, +0.0111], t p=0.2147, Holm p=0.9450, Wilcoxon p=0.3125
+worst_client_tail_mean: FedAvg 0.4043±0.0145, FedProx 0.3991±0.0072, diff(b-a) -0.0052 [95% CI -0.0166, +0.0061], t p=0.2700, Holm p=0.9450, Wilcoxon p=0.4375
+worst_client_tail_sd: FedAvg 0.0315±0.0138, FedProx 0.0333±0.0082, diff(b-a) +0.0017 [95% CI -0.0108, +0.0143], t p=0.7199, Holm p=1.0000, Wilcoxon p=1.0000
+worst_client_switches: FedAvg 2.4000±0.8944, FedProx 3.4000±1.1402, diff(b-a) +1.0000 [95% CI -0.7560, +2.7560], t p=0.1890, Holm p=0.9450, Wilcoxon p=0.2500
+
+=== Fed-ISIC2019, extended (R=50, tail rounds 26-50), paired by seed (n=5) ===
+client_mean_tail_sd: FedAvg 0.0369±0.0015, FedProx 0.0384±0.0013, diff(b-a) +0.0015 [95% CI +0.0011, +0.0019], t p=0.0005, Holm p=0.0038, Wilcoxon p=0.0625
+client_max_tail_sd: FedAvg 0.0661±0.0049, FedProx 0.0687±0.0062, diff(b-a) +0.0026 [95% CI -0.0045, +0.0097], t p=0.3690, Holm p=1.0000, Wilcoxon p=0.4375
+client_mean_tail_abs_change: FedAvg 0.0371±0.0011, FedProx 0.0385±0.0023, diff(b-a) +0.0013 [95% CI -0.0019, +0.0046], t p=0.3175, Holm p=1.0000, Wilcoxon p=0.3125
+xclient_sd_tail_mean: FedAvg 0.1075±0.0024, FedProx 0.1077±0.0028, diff(b-a) +0.0002 [95% CI -0.0030, +0.0035], t p=0.8406, Holm p=1.0000, Wilcoxon p=1.0000
+worst_client_tail_mean: FedAvg 0.4266±0.0060, FedProx 0.4227±0.0116, diff(b-a) -0.0039 [95% CI -0.0113, +0.0035], t p=0.2167, Holm p=1.0000, Wilcoxon p=0.3125
+worst_client_tail_sd: FedAvg 0.0313±0.0070, FedProx 0.0366±0.0093, diff(b-a) +0.0053 [95% CI -0.0007, +0.0112], t p=0.0696, Holm p=0.4177, Wilcoxon p=0.1250
+worst_client_switches: FedAvg 20.8000±2.1679, FedProx 18.8000±5.1672, diff(b-a) -2.0000 [95% CI -7.5529, +3.5529], t p=0.3739, Holm p=1.0000, Wilcoxon p=0.4375
+
+--- Per-client tail SD of balanced accuracy (mean over seeds) ---
+strategy                                                                               FedAvg  FedProx (selected mu)
+dataset          analysis client            n_test min_class_support small_class_flag                               
+Fed-HeartDisease extended Cleveland         104    48                False             0.0057                 0.0057
+                          Hungary           89     33                False             0.0073                 0.0073
+                          LongBeachVA       45     10                False             0.0044                 0.0044
+                          Switzerland       16     1                 True              0.0027                 0.0027
+                 primary  Cleveland         104    48                False             0.0137                 0.0137
+                          Hungary           89     33                False             0.0143                 0.0143
+                          LongBeachVA       45     10                False             0.0251                 0.0251
+                          Switzerland       16     1                 True              0.0620                 0.0620
+Fed-ISIC2019     extended BCN               2483   24                False             0.0156                 0.0149
+                          HAM_rosendahl     452    10                False             0.0247                 0.0248
+                          HAM_vidir_modern  672    1                 True              0.0610                 0.0687
+                          HAM_vidir_molemax 791    4                 True              0.0245                 0.0255
+                          HAM_vienna_dias   88     1                 True              0.0575                 0.0530
+                          MSK4              164    49                False             0.0382                 0.0432
+                 primary  BCN               2483   24                False             0.0154                 0.0150
+                          HAM_rosendahl     452    10                False             0.0296                 0.0264
+                          HAM_vidir_modern  672    1                 True              0.0648                 0.0422
+                          HAM_vidir_molemax 791    4                 True              0.0242                 0.0308
+                          HAM_vienna_dias   88     1                 True              0.0380                 0.0343
+                          MSK4              164    49                False             0.0380                 0.0356
